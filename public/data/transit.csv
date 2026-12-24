@@ -1,0 +1,7 @@
+proxy,method,trials_per_class,threshold,false_positives,recovered
+Aligned,Equal,20000,1.291512,199,8770
+Aligned,Weighted,20000,0.803458,198,17487
+Uninformative,Equal,20000,1.335255,147,8084
+Uninformative,Weighted,20000,1.335255,147,8084
+Reversed,Equal,20000,1.300408,179,8554
+Reversed,Weighted,20000,2.882846,202,1676

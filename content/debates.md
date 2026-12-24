@@ -1,0 +1,45 @@
+# Open questions and debates
+
+The positions below grew out of discussions with [Muqarrab Ali](/muqarrab-ali). Each is an edited reconstruction of an argument and its objections. The counterarguments are editorial and have not been attributed to outside reviewers.
+
+## Can consciousness exist without change? {#change}
+
+**D-01 · Open philosophical question**
+
+**Initial claim.** A stone may have an elementary form of experience even if it cannot describe it. Imagine removing every interaction, memory update and internal change while keeping the stone in existence.
+
+**Objection.** A system that cannot pass from one state to another cannot register a contrast or remember a moment. What distinguishes a constant experience from its absence?
+
+**Revision.** Separate the claim that a property exists from the claim that a system can detect or report it. A static property might be conceivable even if it produces no accessible evidence.
+
+**What would move the debate forward?** Give two accounts that predict different outcomes when change resumes. If every possible record is identical, explain what grounds the distinction.
+
+[Read the essay](/consciousness) · [Respond to D-01](REPO/issues/new?template=argument.md&title=D-01%20) · [View responses](REPO/issues?q=is%3Aissue%20D-01%20in%3Atitle)
+
+## When do many experiences form one? {#combination}
+
+**D-02 · Open philosophical question**
+
+**Initial claim.** Elementary contributions might add up, as salt accumulates in a pot. A mountain could contain more of a hypothetical property than a brain while experiencing the world in a different way.
+
+**Objection.** Adding storage capacities tells us nothing about who reads the files. A sum remains unchanged when a system is dismantled into disconnected parts.
+
+**Revision.** Keep quantity, integration, the number of subjects and the ability to report states separate. Compare systems that have the same constituents but different connections.
+
+**What would move the debate forward?** Specify a rule that counts subjects in a connected system and again after a connection is cut. Explain why that rule predicts an experience.
+
+[Read the hypothesis](/experience) · [Respond to D-02](REPO/issues/new?template=argument.md&title=D-02%20) · [View responses](REPO/issues?q=is%3Aissue%20D-02%20in%3Atitle)
+
+## Does a saved conversation preserve an instruction? {#memory}
+
+**D-03 · Open empirical question**
+
+**Initial claim.** A second agent that can access every message should know which rule currently applies.
+
+**Objection.** A transcript can preserve the old instruction alongside its replacement. A model may act on whichever is easier to retrieve.
+
+**Revision.** Compare transcript-only handoffs with a structured record of active and superseded instructions. Keep information, tool permissions and budgets comparable.
+
+**What would move the debate forward?** Replicate the protocol on unseen tasks. Report mistakes, unauthorized actions and costs even if the structured record offers no advantage.
+
+[Read the protocol](/continuity) · [Respond to D-03](REPO/issues/new?template=argument.md&title=D-03%20) · [View responses](REPO/issues?q=is%3Aissue%20D-03%20in%3Atitle)

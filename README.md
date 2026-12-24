@@ -1,0 +1,43 @@
+# Appearinity Open Research
+
+[Research library](https://research.appearinity.com/#research) · [Debates](https://research.appearinity.com/debates) · [Data](https://research.appearinity.com/data) · [RSS](https://research.appearinity.com/feed.xml)
+
+Source, papers and reproducible studies for the free research publication of Appearinity Private Limited. The first edition covers AI systems, cognition, fundamental physics and astronomy. These AI-assisted working drafts have not undergone independent peer review.
+
+## Reproduce the computational studies
+
+Use Python 3.11. The studies run offline and use only the standard library. Run from a fresh copy because the scripts regenerate their matching CSVs.
+
+```sh
+python3 public/data/handoff.py
+python3 public/data/transit.py
+python3 public/models.py
+cd public
+sha256sum --check checksums.txt
+```
+
+- [AR-11](content/handoff.md) evaluates checks for a checkout specification using deliberately faulty programs. [210 rows](public/data/handoff.csv) include correct controls. No live AI model or customer data was used.
+- [AR-12](content/transit.md) compares signal recovery with different noise estimates. [Counts and cutoffs](public/data/transit.csv) come from synthetic draws. No astronomical observation or discovery is claimed.
+
+## Build and test
+
+The checked-in static publication is in public/. Source articles and figures are in content/. The following steps rebuild the HTML, social cards and PDF editions and exercise the site in a browser.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python build.py
+python render.py
+python test.py
+python preview.py
+```
+
+Open http://127.0.0.1:8000/ for a local preview. The renderer uses Google Chrome if installed and otherwise uses Playwright Chromium. Set CHROME_PATH to select a specific browser. PDF metadata and raster output may differ across systems. The source data can be checked independently.
+
+## Cite and contribute
+
+Each paper links to its PDF, BibTeX record and disclosure. Find the corresponding files in [public/papers](public/papers). See [CONTRIBUTING.md](CONTRIBUTING.md) to report a correction, respond to a debate, replicate a result or propose a new study. Only reviewed publication snapshots are released here. Production credentials and deployment history are kept separate.
+
+Original code is [MIT licensed](LICENSE). Original publication text, illustrations and generated study data are CC BY 4.0. Read [RIGHTS.md](RIGHTS.md) for exclusions and third-party license details.

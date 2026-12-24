@@ -1,0 +1,20 @@
+# Muqarrab Ali
+
+Founder of [Appearinity Private Limited](https://appearinity.com/) and originator of the questions behind Appearinity Research.
+
+## Research interests
+
+How does a system preserve an instruction, recognize a mistake or integrate information into a single perspective? Ali’s work at Appearinity connects the practical design of AI agents with questions about perception, consciousness and physical explanation.
+
+## Contributions
+
+Ali proposed the thought experiments on elementary experience, the last observer and the static stone. The research journal develops these discussions into essays and proposed tests with AI assistance. Appearinity Research takes editorial responsibility for the published texts, code and corrections.
+
+- [Can experiences combine into a single point of view?](/experience)
+- [The limits of an outside observer](/silence)
+- [Consciousness and the limits of observation](/consciousness)
+- [Debate on experience without change](/debates#change)
+
+## Affiliation and interests
+
+Ali founded the company that develops Appearinity Workspace and OIDUTS IDE. The company has a commercial interest in agent reliability. Questions, corrections and replication reports are welcome through our [contribution channels](/contribute).

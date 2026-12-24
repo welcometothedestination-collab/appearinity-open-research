@@ -1,0 +1,72 @@
+<div id="safar-calcs">
+  <h3>One journey, two clocks</h3>
+  <div class="text-muted text-small">1 kg probe · 1 g acceleration and braking · flat spacetime</div>
+  <div class="viz-controls">
+    <label class="form-label">Journey
+      <select class="form-select" id="flight-length">
+        <option value="4.24">4.24 light-years</option>
+        <option value="exact">Peak 299,792 km/s</option>
+        <option value="1000000" selected>1 million light-years</option>
+        <option value="1000000000">1 billion light-years</option>
+      </select>
+    </label>
+    <label class="form-label">Graph
+      <select class="form-select" id="flight-var">
+        <option value="0">Speed · % of c</option>
+        <option value="1">Kinetic energy · J</option>
+        <option value="2">Momentum · kg m/s</option>
+        <option value="3">Earth time · years</option>
+        <option value="4">Rest mass · kg</option>
+        <option value="5">Total energy · J</option>
+      </select>
+    </label>
+  </div>
+  <div class="text-small tabular-nums" id="flight-heading"></div>
+  <svg role="img" aria-label="Selected quantity over time aboard the probe" width="100%" height="206" style="display:block"></svg>
+  <label class="form-label">Time aboard · <output class="tabular-nums"></output>
+    <input class="form-range" type="range" min="0" max="1000" step="1" value="500" aria-label="Elapsed time aboard the probe">
+  </label>
+  <div class="card tabular-nums" aria-live="polite">
+    <div id="flight-time"></div>
+    <div id="flight-speed"></div>
+    <div id="flight-ep" class="text-small"></div>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('safar-calcs'),q=s=>root.querySelector(s),d=q('#flight-length'),v=q('#flight-var'),p=q('input'),chart=q('svg'),c=299792458,R=c/9.80665/31557600
+const num=(x,digits=2)=>x.toLocaleString('en-US',{maximumFractionDigits:digits}),sci=x=>x===0?'0':x.toExponential(3).replace('e+','e')
+function draw(){
+ const peak=d.value==='exact'?Math.atanh(299792000/c):Math.acosh(1+Number(d.value)/(2*R)),dist=2*R*(Math.cosh(peak)-1),T=2*R*Math.sinh(peak),tau=2*R*peak,f=+p.value/1000,i=+v.value
+ function at(x){
+  const a=2*peak*Math.min(x,1-x),k=2*Math.sinh(a/2)**2*c*c
+  return [100*Math.tanh(a),k,c*Math.sinh(a),x<=0.5?R*Math.sinh(a):T-R*Math.sinh(a),1,k+c*c]
+ }
+ const now=at(f),delta=2*c/(Math.exp(4*peak*Math.min(f,1-f))+1)
+ const speed=delta<0.01?'c − '+sci(delta)+' m/s':num((c-delta)/1000,6)+' km/s'
+ q('#flight-heading').textContent=num(dist,3)+' ly · '+(f===0?'Start':f===1?'Arrival':f===0.5?'Midpoint':f<0.5?'Accelerating':'Braking')
+ q('output').textContent=num(f*tau,3)+' / '+num(tau,3)+' years'
+ p.setAttribute('aria-valuetext',num(f*tau,3)+' years')
+ q('#flight-time').textContent='Earth '+num(now[3],3)+' years  ·  Probe '+num(tau*f,3)+' years'
+ q('#flight-speed').textContent='Speed '+speed+'  ·  γ '+num(now[5]/(c*c),3)
+ q('#flight-ep').textContent='Kinetic energy '+sci(now[1])+' J  ·  Momentum '+sci(now[2])+' kg m/s'
+ const w=chart.clientWidth||350,l=w<420?67:81,r=w-14,top=20,b=160,ymax=i===0?100:i===3?T:i===4?1.2:at(.5)[i],X=x=>l+(r-l)*x,Y=y=>b-(b-top)*y/ymax
+ const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="currentColor" font-size="11">'+s+'</text>'
+ let html=''
+ for(let j=0;j<=4;j++){
+ const value=j*ymax/4,y=Y(value)
+ html+='<path d="M'+l+' '+y+' H'+r+'" stroke="currentColor" opacity=".15"/>'+label(l-7,y+4,value>=10000?value.toExponential(1).replace('e+','e'):num(value,2),'end')
+ if(w>=420||j%2===0)html+=label(X(j/4),177,num(tau*j/4,2),j===4?'end':'middle')
+ }
+ html+=label((l+r)/2,199,'Time aboard (years)')
+ const path=Array.from({length:401},(_,j)=>(j?'L':'M')+X(j/400)+' '+Y(at(j/400)[i])).join(' ')
+ html+='<path d="M'+X(.5)+' '+top+' V'+b+'" stroke="currentColor" opacity=".35" stroke-dasharray="4 4"/><path d="'+path+'" fill="none" stroke="var(--viz-series-1)" stroke-width="2.6"/><path d="M'+X(f)+' '+top+' V'+b+'" stroke="var(--viz-series-2)" stroke-dasharray="3 2"/><circle cx="'+X(f)+'" cy="'+Y(now[i])+'" r="5" fill="var(--viz-series-2)"/>'
+ chart.innerHTML=html
+ chart.setAttribute('aria-label',v.selectedOptions[0].textContent+' · time aboard '+num(tau*f,3)+' years')
+}
+draw()
+new ResizeObserver(draw).observe(chart)
+root.addEventListener('input',draw)
+root.addEventListener('change',draw)
+})()
+</script>

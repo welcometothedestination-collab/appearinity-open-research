@@ -1,0 +1,32 @@
+<figure>
+<figcaption>The light cone at one light-year</figcaption>
+<svg role="img" aria-label="Time runs upward. A probe at 0.8c stays inside the cone. A hypothetical signal at 4c lies outside it." viewBox="0 0 410 272">
+<path d="M50 12H360L205 167L298 260H112L205 167Z" fill="var(--tint)"/>
+<path d="M50 12L298 260M360 12L112 260" stroke="var(--viz-series-1)" stroke-width="2" fill="none"/>
+<path d="M12 167H398M205 263V5" stroke="currentColor" opacity=".5"/>
+<path d="M205 167L305 42M205 167L305 142" stroke="var(--viz-series-2)" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+<g fill="var(--viz-series-2)"><circle cx="305" cy="42" r="4"/><circle cx="305" cy="142" r="4"/></g>
+<g fill="currentColor" font-size="15"><text x="126" y="36">Future</text><text x="212" y="22">ct ↑</text><text x="144" y="193">Start</text><text x="311" y="43">0.8c</text><text x="321" y="81">Light</text><text x="315" y="147">4c ?</text><text x="328" y="187">x →</text><text x="138" y="251">Past</text><text x="23" y="122">Spacelike</text></g>
+</svg>
+<label>Signal speed u <select id="us"><option value=".8">0.8c</option><option value="1">c</option><option value="4" selected>4c</option><option value="1000">1,000c</option><option value="1000000">1,000,000c</option></select></label>
+<label>Observer speed V &nbsp; <output id="vsval"></output><input aria-label="Observer speed" type="range" min="0" max="0.99" step="0.000001" value="0.8" id="vs"></label>
+<div class="choices"><button id="sim">Set Δt′ to zero</button><button id="earth">Earth frame</button><button id="bob">0.8c frame</button></div>
+<div id="order" class="card" aria-live="polite"></div>
+<small>The diagram shows two fixed examples. The controls change the calculated time interval. A negative value means that the moving observer assigns an earlier time to arrival.</small>
+</figure>
+<script>
+{
+const $=s=>document.getElementById(s),u=$('us'),v=$('vs')
+function calc(){
+ let a=+u.value,b=+v.value,t=(1/a-b)/Math.sqrt((1-b)*(1+b))
+ $('sim').disabled=a<=1
+ $('vsval').textContent=b+'c'
+ $('order').textContent='Δt′ = '+Number(t.toPrecision(6))+' years · '+(t===0?'Simultaneous events':t<0?'Arrival first':'Departure first')
+}
+$('sim').onclick=()=>{v.value=1/u.value;calc()}
+$('bob').onclick=()=>{v.value=.8;calc()}
+$('earth').onclick=()=>{v.value=0;calc()}
+u.onchange=v.oninput=calc
+calc()
+}
+</script>

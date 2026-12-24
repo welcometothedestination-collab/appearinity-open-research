@@ -1,0 +1,26 @@
+<figure id="red">
+<figcaption>The same helium line at emission and detection</figcaption>
+<label>Redshift z &nbsp; <output id="zz"></output><input aria-label="Redshift" id="zslider" type="range" min="0" max="99" step="0.1" value="10.6"></label>
+<div class="choices"><button data-z="0">Lab</button><button data-z="9">z = 9</button><button data-z="10.6">Hebe</button><button data-z="99">z = 99</button></div>
+<svg viewBox="0 0 480 132" role="img" aria-label="Comparison of emitted and observed wavelengths">
+<g fill="currentColor" font-size="16"><text x="0" y="31">Then</text><text x="0" y="98">Now</text></g>
+<g fill="none" stroke-width="2.4"><path id="labline" stroke="var(--viz-series-1)"/><path id="skyline" stroke="var(--viz-series-2)"/></g>
+</svg>
+<div class="card" aria-live="polite" id="redresults"></div>
+<small>Both waves use the same horizontal scale. The colors distinguish the two curves. Amplitudes are illustrative.</small>
+</figure>
+<script>
+{
+const z=document.getElementById('zslider'),wave=n=>Array.from({length:841},(_,j)=>(j?'L':'M')+(60+j/2)+' '+((n===0?29:96)-20*Math.sin(2*Math.PI*12*(j/840)/(n||1)))).join(' ')
+document.getElementById('labline').setAttribute('d',wave(0))
+function doRed(){
+ const factor=1+Number(z.value)
+ document.getElementById('zz').textContent=z.value
+ document.getElementById('skyline').setAttribute('d',wave(factor))
+ document.getElementById('redresults').textContent='164 nm → '+(164*factor).toFixed(1)+' nm  ·  '+(1239.841984/164/factor).toFixed(3)+' eV  ·  '+(100/factor).toFixed(2)+'% of the original energy'
+}
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{z.value=b.dataset.z;doRed()})
+z.oninput=doRed
+doRed()
+}
+</script>

@@ -1,0 +1,25 @@
+<div class="article"><div class="label">Physics</div><h1>Interactive experiments</h1><p class="intro">Change one assumption at a time. These calculations illustrate predictions of physical models. The figures are not new observations.</p>
+<section class="exp" id="flight"><h2>Travel time at constant acceleration</h2><p>A 1 kg probe starts and ends at rest. Its accelerometer reads 1 g. It reverses thrust halfway through the journey. Assume flat spacetime, stationary endpoints, no fuel constraint and no cosmic expansion.</p>
+<label>Distance (light-years)<select id="trip"><option>4.24</option><option>100</option><option value="1000000" selected>1,000,000</option><option value="1000000000">1,000,000,000</option></select></label>
+<label>Elapsed time aboard the probe <input type="range" min="0" max="1000" value="500" id="step"></label>
+<output id="tr" aria-live="polite"></output>
+<svg viewBox="0 0 560 156" role="img" aria-label="Earth and probe time as fractions of their respective final readings"><g font-size="15" fill="#132553"><text x="0" y="33">Earth</text><text x="0" y="100">Probe</text></g><path d="M70 28H550M70 94H550" stroke="#e7edfb" stroke-width="24"/><path id="e" stroke="#234ddd" stroke-width="24"/><path id="p" stroke="#458777" stroke-width="24"/><text x="70" y="144" fill="#4b5972" font-size="14">Fraction of each clock’s final reading</text></svg>
+<a class="back" href="/guide#safar-calcs">Plot energy, momentum and speed in the field guide →</a></section>
+<section class="exp" id="shift"><h2>Cosmological redshift</h2><p>Use a 164 nm helium line. Try z = 10.6 for the early galaxy Hebe or z = 99 for a mathematical example.</p><label>Cosmological redshift <input id="z" type="range" min="0" max="99" step=".1" value="10.6"></label><output id="ph" aria-live="polite"></output><p>Observed wavelength = 164 nm × (1 + z). The energy per photon falls by the same factor.</p><a class="back" href="/light">Read the derivation →</a></section>
+<section class="exp" id="signal"><h2>The order of events</h2><p>Place two events one light-year apart. Compare their order from a moving inertial frame. Choices above c are hypothetical signals, with no known physical transmitter.</p>
+<label>Signal speed<select id="u"><option value=".8">0.8c</option><option value="1">c</option><option selected value="4">4c</option><option value="1000">1,000c</option><option value="1000000">1,000,000c</option></select></label>
+<label>Observer velocity as a fraction of c<input id="v" type="range" max="0.99" min="0" step=".000001" value=".8"></label><output id="msg" aria-live="polite"></output><p>A negative interval reverses the coordinate order of spacelike events. A causal loop requires a return path as well.</p><a class="back" href="/guide#h8">Explore the light cone and return signal →</a></section>
+<div class="end"><a class="back" href="/models.py" download>Download Python model ↓</a><a class="back" href="/#research">Research library</a></div></div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),val=id=>Number(el(id).value),fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:4})
+function calculate(){
+const c=299792458,r=c/9.80665/31557600,a=Math.acosh(1+val('trip')/(2*r)),f=val('step')/1000,b=2*a*Math.min(f,1-f),T=2*r*Math.sinh(a),t=f<=.5?r*Math.sinh(b):T-r*Math.sinh(b)
+el('tr').textContent='Earth '+fmt(t)+' yr · Probe '+fmt(2*r*a*f)+' yr · Kinetic energy '+(2*Math.sinh(b/2)**2*c*c).toExponential(3)+' J'
+el('e').setAttribute('d','M70 28h'+480*t/T);el('p').setAttribute('d','M70 94h'+480*f)
+let z=val('z'),v=val('v'),dt=(1/val('u')-v)/Math.sqrt(1-v*v)
+el('ph').textContent='z = '+z+' · '+fmt(164*(1+z))+' nm · '+fmt(100/(1+z))+'% of original energy'
+el('msg').textContent='v = '+v+'c · Δt′ = '+Number(dt.toPrecision(6))+' years · '+(dt<0?'Arrival first':dt===0?'Simultaneous':'Departure first')
+}document.addEventListener('input',calculate);calculate()
+})()
+</script>

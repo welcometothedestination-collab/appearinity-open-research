@@ -1,0 +1,178 @@
+{
+  "handoff": {
+    "title": "Which mistakes survive a passing test?",
+    "desc": "We compared three test suites on 180 faulty checkout implementations. Only the suite that checked state and permissions detected all six fault types.",
+    "ident": "AR-11",
+    "kind": "checks",
+    "typ": "Computational study",
+    "url": "https://research.appearinity.com/handoff"
+  },
+  "transit": {
+    "title": "When weighting a signal backfires",
+    "desc": "In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.",
+    "ident": "AR-12",
+    "kind": "signal",
+    "typ": "Simulation",
+    "url": "https://research.appearinity.com/transit"
+  },
+  "experience": {
+    "title": "Can experiences combine into a single point of view?",
+    "desc": "A thought experiment explores what a simple sum leaves out of a theory of consciousness.",
+    "ident": "AR-01",
+    "kind": "mind",
+    "typ": "Hypothesis",
+    "url": "https://research.appearinity.com/experience"
+  },
+  "continuity": {
+    "title": "Memory across AI model switches",
+    "desc": "Can an agent switch models, apply a revised instruction and respect the limits of its authority?",
+    "ident": "AR-02",
+    "kind": "agent",
+    "typ": "Protocol",
+    "url": "https://research.appearinity.com/continuity"
+  },
+  "life": {
+    "title": "The search for an atmosphere on TRAPPIST-1 e",
+    "desc": "Can we separate a rocky planet’s atmosphere from the changing surface of its star?",
+    "ident": "AR-08",
+    "kind": "life",
+    "typ": "Research proposal",
+    "url": "https://research.appearinity.com/life"
+  },
+  "light": {
+    "title": "How cosmic expansion changes light",
+    "desc": "A distant helium signal reveals how light can lose energy while retaining evidence of its source.",
+    "ident": "AR-03",
+    "kind": "space",
+    "typ": "Field note",
+    "url": "https://research.appearinity.com/light"
+  },
+  "consciousness": {
+    "title": "Consciousness and the limits of observation",
+    "desc": "Could experience exist without change? The last guest in a hotel helps us examine the limits of observation.",
+    "ident": "AR-10",
+    "kind": "inner",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/consciousness"
+  },
+  "loop": {
+    "title": "A system that studies itself",
+    "desc": "How the study of self-reference suggests a test for an AI agent’s ability to detect its own mistakes.",
+    "ident": "AR-09",
+    "kind": "loop",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/loop"
+  },
+  "gravity": {
+    "title": "Testing the quantum nature of gravity",
+    "desc": "A wave, a detector click and an entanglement experiment answer three different questions.",
+    "ident": "AR-06",
+    "kind": "cosmos",
+    "typ": "Field note",
+    "url": "https://research.appearinity.com/gravity"
+  },
+  "time": {
+    "title": "One journey, two clocks",
+    "desc": "Compare the time aboard a spacecraft with the time on Earth over a journey of a million light-years.",
+    "ident": "AR-04",
+    "kind": "time",
+    "typ": "Thought experiment",
+    "url": "https://research.appearinity.com/time"
+  },
+  "silence": {
+    "title": "The limits of an outside observer",
+    "desc": "What can an observer infer about another system’s experience from its physical response?",
+    "ident": "AR-05",
+    "kind": "belief",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/silence"
+  },
+  "water": {
+    "title": "What ice crystal studies measured",
+    "desc": "How experimental controls affect the interpretation of human judgments about ice crystals.",
+    "ident": "AR-07",
+    "kind": "water",
+    "typ": "Critical review",
+    "url": "https://research.appearinity.com/water"
+  },
+  "index": {
+    "title": "The nature of intelligence",
+    "desc": "Explore intelligence, physics and perception through free studies, open debates and reproducible models.",
+    "ident": null,
+    "kind": "mind",
+    "typ": "",
+    "url": "https://research.appearinity.com/"
+  },
+  "experiments": {
+    "title": "Interactive experiments",
+    "desc": "Adjust speed, distance and redshift to compare clocks, photon energies and the order of events.",
+    "ident": "",
+    "kind": "time",
+    "typ": "",
+    "url": "https://research.appearinity.com/experiments"
+  },
+  "about": {
+    "title": "About the journal",
+    "desc": "Our standards for publication, review and corrections.",
+    "ident": null,
+    "kind": "mind",
+    "typ": "",
+    "url": "https://research.appearinity.com/about"
+  },
+  "data": {
+    "title": "Data and code",
+    "desc": "Download scripts and reproducible tables for each computational study.",
+    "ident": null,
+    "kind": "agent",
+    "typ": "",
+    "url": "https://research.appearinity.com/data"
+  },
+  "contribute": {
+    "title": "Contribute to the research",
+    "desc": "Submit a correction, propose a test or replicate a published result.",
+    "ident": null,
+    "kind": "loop",
+    "typ": "",
+    "url": "https://research.appearinity.com/contribute"
+  },
+  "updates": {
+    "title": "Publication history",
+    "desc": "Review changes, editions and published corrections.",
+    "ident": null,
+    "kind": "water",
+    "typ": "",
+    "url": "https://research.appearinity.com/updates"
+  },
+  "muqarrab-ali": {
+    "title": "Muqarrab Ali",
+    "desc": "Founder of Appearinity Private Limited and originator of the journal’s research questions.",
+    "ident": null,
+    "kind": "belief",
+    "typ": "",
+    "url": "https://research.appearinity.com/muqarrab-ali"
+  },
+  "debates": {
+    "title": "Open questions and debates",
+    "desc": "Explore competing arguments and propose a response.",
+    "ident": null,
+    "kind": "loop",
+    "typ": "",
+    "url": "https://research.appearinity.com/debates"
+  },
+  "programs": {
+    "title": "Research programs",
+    "desc": "Explore our work on AI, consciousness, fundamental physics and astronomy.",
+    "ident": null,
+    "kind": "cosmos",
+    "typ": "",
+    "url": "https://research.appearinity.com/programs"
+  },
+  "guide": {
+    "title": "A field guide to the universe",
+    "desc": "Explore light, spacetime, quantum physics and the search for life in 13 chapters with interactive models and primary sources.",
+    "ident": "AR-G01",
+    "kind": "cosmos",
+    "typ": "Field guide",
+    "url": "https://research.appearinity.com/guide"
+  }
+}

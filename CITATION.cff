@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Use this reference for the software. Cite individual papers using their BibTeX records."
+title: "Appearinity Open Research"
+authors:
+  - name: "Appearinity Research"
+version: "1.0.0"
+date-released: 2026-12-24
+url: "https://research.appearinity.com/"
+repository-code: "https://github.com/welcometothedestination-collab/appearinity-open-research"
+license: MIT
