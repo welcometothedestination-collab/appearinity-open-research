@@ -72,7 +72,12 @@ foot=f'''<footer><div class="wrap">
 <div><b>Journal</b><a href="/about">Research standards</a><a href="/muqarrab-ali">Founder profile</a><a href="/updates">Revision history</a><a href="/feed.xml">RSS feed ↗</a></div></div>
 <div class="row legal"><span>© 2026 Appearinity Private Limited</span><a href="/contribute#reuse-and-attribution">Text and data · CC BY 4.0</a><a href="/LICENSE.txt">Code · MIT</a><a href="mailto:contact@appearinity.com">Contact ↗</a></div></div></footer>'''
 catalog={}
-org={"@type":"Organization","name":"Appearinity Research","url":base+"/about"}
+company={"@type":"Organization","@id":"https://appearinity.com/#organization",
+         "name":"Appearinity Private Limited","url":"https://appearinity.com/"}
+org={"@type":"Organization","@id":base+"/#organization","name":"Appearinity Research",
+     "url":base+"/","parentOrganization":company,"sameAs":[repo]}
+css_version=hashlib.sha256((out/'site.css').read_bytes()).hexdigest()[:10]
+js_version=hashlib.sha256((out/'figures.js').read_bytes()).hexdigest()[:10]
 def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
     path='' if slug=='index' else slug
     url=base+'/'+path
@@ -82,19 +87,20 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
     if slug=='index':
         meta.update({'@type':'WebSite','name':'Appearinity Research'})
     if slug=='muqarrab-ali':
-        meta.update({'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Muqarrab Ali','jobTitle':'Founder','worksFor':{'@type':'Organization','name':'Appearinity Private Limited'}}})
+        meta.update({'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Muqarrab Ali','jobTitle':'Founder','worksFor':company}})
     if ident:
         meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':date,'version':'1.0','articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
     if slug=='404':
         image=base+'/social/index.jpg'
+        meta['image']=image
         tags.update({'robots':'noindex','twitter:image':image})
     else:
         catalog[slug]=dict(title=title,desc=desc,ident=ident,kind=kind,typ=typ,url=url)
     og={'title':title+' · Appearinity Research','url':url,'description':desc,'image':image,'image:width':'1200','image:height':'630','image:alt':title,'type':'article' if ident else 'website','site_name':'Appearinity Research'}
     fields=''.join(f'<meta name="{k}" content="{escape(v)}">' for k,v in tags.items())+''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in og.items())
     (out/(slug+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} — Appearinity Research</title>{fields}
-<link rel="canonical" href="{url}"><link rel="alternate" type="application/rss+xml" title="Appearinity Research" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css?v=3"><script type="application/ld+json">{json.dumps(meta,ensure_ascii=False)}</script><script src="/figures.js?v=3" defer></script></head>
+<link rel="canonical" href="{url}"><link rel="alternate" type="application/rss+xml" title="Appearinity Research" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css?v={css_version}"><script type="application/ld+json">{json.dumps(meta,ensure_ascii=False)}</script><script src="/figures.js?v={js_version}" defer></script></head>
 <body>{head}<main id="main">{body}</main>{foot}</body></html>''')
 
 def md(slug):
@@ -158,14 +164,14 @@ home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label
 <section class="wrap" id="research"><div class="row"><h2>Research library</h2><label class="lookup"><span class="sr">Search papers</span><input id="query" type="search" placeholder="Search publications" autocomplete="off"></label></div><div class="row filter"><div class="options" aria-label="Filter by topic">'''
 for topic in ['All', *programs]:
     home+=f'<button data-topic="{topic}" aria-pressed="{str(topic=="All").lower()}">{topic}</button>'
-home+='</div><span id="count" role="status">12 publications</span></div><div class="grid">'
-order=[11,12,1,2,8,3,10,9,6,4,5,7]
+home+=f'</div><span id="count" role="status">{len(items)} publications</span></div><div class="grid">'
+order=range(1,len(items)+1)
 for i,num in enumerate(order):
     slug,kind,cat,typ,title,desc=items[num-1]
     ident=f'AR-{num:02}'
     art=f'<canvas aria-hidden="true" data-shape="{kind}"></canvas>'
     m=f'<div class="meta">{cat}<span>{typ}</span></div>'
-    home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><span class="txt">Read {typ.lower()} {arrow}</span></a>'
+    home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><div class="paper-date"><time datetime="{date}">{stamp}</time><span>Working draft</span></div><span class="txt">Read {typ.lower()} {arrow}</span></a>'
     body=md(slug)
     if slug in ('handoff','transit'):
         body=body.replace('<p>{{results}}</p>',results(slug))

@@ -1,20 +1,4 @@
 {
-  "handoff": {
-    "title": "Which mistakes survive a passing test?",
-    "desc": "We compared three test suites on 180 faulty checkout implementations. Only the suite that checked state and permissions detected all six fault types.",
-    "ident": "AR-11",
-    "kind": "checks",
-    "typ": "Computational study",
-    "url": "https://research.appearinity.com/handoff"
-  },
-  "transit": {
-    "title": "When weighting a signal backfires",
-    "desc": "In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.",
-    "ident": "AR-12",
-    "kind": "signal",
-    "typ": "Simulation",
-    "url": "https://research.appearinity.com/transit"
-  },
   "experience": {
     "title": "Can experiences combine into a single point of view?",
     "desc": "A thought experiment explores what a simple sum leaves out of a theory of consciousness.",
@@ -31,14 +15,6 @@
     "typ": "Protocol",
     "url": "https://research.appearinity.com/continuity"
   },
-  "life": {
-    "title": "The search for an atmosphere on TRAPPIST-1 e",
-    "desc": "Can we separate a rocky planet’s atmosphere from the changing surface of its star?",
-    "ident": "AR-08",
-    "kind": "life",
-    "typ": "Research proposal",
-    "url": "https://research.appearinity.com/life"
-  },
   "light": {
     "title": "How cosmic expansion changes light",
     "desc": "A distant helium signal reveals how light can lose energy while retaining evidence of its source.",
@@ -46,30 +22,6 @@
     "kind": "space",
     "typ": "Field note",
     "url": "https://research.appearinity.com/light"
-  },
-  "consciousness": {
-    "title": "Consciousness and the limits of observation",
-    "desc": "Could experience exist without change? The last guest in a hotel helps us examine the limits of observation.",
-    "ident": "AR-10",
-    "kind": "inner",
-    "typ": "Essay",
-    "url": "https://research.appearinity.com/consciousness"
-  },
-  "loop": {
-    "title": "A system that studies itself",
-    "desc": "How the study of self-reference suggests a test for an AI agent’s ability to detect its own mistakes.",
-    "ident": "AR-09",
-    "kind": "loop",
-    "typ": "Essay",
-    "url": "https://research.appearinity.com/loop"
-  },
-  "gravity": {
-    "title": "Testing the quantum nature of gravity",
-    "desc": "A wave, a detector click and an entanglement experiment answer three different questions.",
-    "ident": "AR-06",
-    "kind": "cosmos",
-    "typ": "Field note",
-    "url": "https://research.appearinity.com/gravity"
   },
   "time": {
     "title": "One journey, two clocks",
@@ -87,6 +39,14 @@
     "typ": "Essay",
     "url": "https://research.appearinity.com/silence"
   },
+  "gravity": {
+    "title": "Testing the quantum nature of gravity",
+    "desc": "A wave, a detector click and an entanglement experiment answer three different questions.",
+    "ident": "AR-06",
+    "kind": "cosmos",
+    "typ": "Field note",
+    "url": "https://research.appearinity.com/gravity"
+  },
   "water": {
     "title": "What ice crystal studies measured",
     "desc": "How experimental controls affect the interpretation of human judgments about ice crystals.",
@@ -94,6 +54,46 @@
     "kind": "water",
     "typ": "Critical review",
     "url": "https://research.appearinity.com/water"
+  },
+  "life": {
+    "title": "The search for an atmosphere on TRAPPIST-1 e",
+    "desc": "Can we separate a rocky planet’s atmosphere from the changing surface of its star?",
+    "ident": "AR-08",
+    "kind": "life",
+    "typ": "Research proposal",
+    "url": "https://research.appearinity.com/life"
+  },
+  "loop": {
+    "title": "A system that studies itself",
+    "desc": "How the study of self-reference suggests a test for an AI agent’s ability to detect its own mistakes.",
+    "ident": "AR-09",
+    "kind": "loop",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/loop"
+  },
+  "consciousness": {
+    "title": "Consciousness and the limits of observation",
+    "desc": "Could experience exist without change? The last guest in a hotel helps us examine the limits of observation.",
+    "ident": "AR-10",
+    "kind": "inner",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/consciousness"
+  },
+  "handoff": {
+    "title": "Which mistakes survive a passing test?",
+    "desc": "We compared three test suites on 180 faulty checkout implementations. Only the suite that checked state and permissions detected all six fault types.",
+    "ident": "AR-11",
+    "kind": "checks",
+    "typ": "Computational study",
+    "url": "https://research.appearinity.com/handoff"
+  },
+  "transit": {
+    "title": "When weighting a signal backfires",
+    "desc": "In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.",
+    "ident": "AR-12",
+    "kind": "signal",
+    "typ": "Simulation",
+    "url": "https://research.appearinity.com/transit"
   },
   "index": {
     "title": "The nature of intelligence",

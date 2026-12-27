@@ -132,6 +132,9 @@ if ($('#copycite')) $('#copycite').onclick=async()=>{
 };
 function closeNav(){ $('nav').classList.remove('open');menu.setAttribute('aria-expanded','false') }
 $('nav').addEventListener('click', closeNav);
+window.addEventListener('resize',()=>{
+ if (menu.getAttribute('aria-expanded')==='true' && !menu.getClientRects().length) closeNav();
+});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('nav').classList.contains('open')){closeNav();menu.focus()}
 });

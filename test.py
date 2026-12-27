@@ -15,6 +15,19 @@ def validate():
         assert len(soup.select('h1'))==1,f
         assert '{{' not in soup.get_text(),f
         assert json.loads(soup.select_one('[type="application/ld+json"]').string)['url']==soup.select_one('[rel=canonical]')['href']
+        metadata=json.loads(soup.select_one('[type="application/ld+json"]').string)
+        publisher=metadata['publisher']
+        assert publisher['parentOrganization']['url']=='https://appearinity.com/',f
+        assert 'https://github.com/welcometothedestination-collab/appearinity-open-research' in publisher['sameAs']
+        assert not soup.select('script[src*="cloudflareinsights.com"]')
+        if f.stem=='index':
+            cards=soup.select('a.tile')
+            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,13)]
+            for c in cards:
+                paper=BeautifulSoup((ROOT/(c['href'][1:]+'.html')).read_text(),'html.parser')
+                record=json.loads(paper.select_one('[type="application/ld+json"]').string)
+                assert c.select_one('time')['datetime']==record['datePublished']
+                assert c.select_one('.paper-date span').text=='Working draft'
         if f.stem in papers:
             assert (ROOT/'papers'/(f.stem+'.pdf')).read_bytes().startswith(b'%PDF')
             assert soup.select_one('meta[name="citation_pdf_url"]')
@@ -46,9 +59,13 @@ def validate():
         for item in catalog.values():
             tab.goto(item['url'])
             tab.evaluate('document.fonts.ready')
-            for width in (1344,1120,768,390,320):
+            for width in (1440,1280,1121,1100,1024,960,959,768,390,320):
                 tab.set_viewport_size(dict(width=width,height=900))
                 assert tab.evaluate('document.documentElement.scrollWidth')<=width,(item['url'],width)
+                assert tab.locator('#nav').is_visible()==(width>=960),(item['url'],width)
+                assert tab.locator('.menu').is_visible()==(width<960),(item['url'],width)
+                if width>=960:
+                    assert tab.locator('#nav').evaluate('e=>e.getBoundingClientRect().right<=innerWidth && e.getBoundingClientRect().left>document.querySelector("header .brand").getBoundingClientRect().right'),(item['url'],width)
         tab.goto(HOST)
         tab.locator('.menu').click()
         assert tab.locator('nav').is_visible()
