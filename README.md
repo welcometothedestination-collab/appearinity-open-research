@@ -4,6 +4,10 @@
 
 Source, papers and reproducible studies for the free research publication of Appearinity Private Limited. The first edition covers AI systems, cognition, fundamental physics and astronomy. These AI-assisted working drafts have not undergone independent peer review.
 
+## From existence to artificial experience
+
+[Follow the seven questions](https://research.appearinity.com/journey) from the wall thought experiment to [AR-13](content/scent.md), a proposed test of how sensory associations affect an agent’s choices. No trials have been run. [D-04](https://research.appearinity.com/debates#feeling) invites competing criteria for attributing experience.
+
 ## Reproduce the computational studies
 
 Use Python 3.11. The studies run offline and use only the standard library. Run from a fresh copy because the scripts regenerate their matching CSVs.

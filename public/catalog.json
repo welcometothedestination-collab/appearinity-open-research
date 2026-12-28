@@ -5,7 +5,10 @@
     "ident": "AR-01",
     "kind": "mind",
     "typ": "Hypothesis",
-    "url": "https://research.appearinity.com/experience"
+    "url": "https://research.appearinity.com/experience",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "continuity": {
     "title": "Memory across AI model switches",
@@ -13,7 +16,10 @@
     "ident": "AR-02",
     "kind": "agent",
     "typ": "Protocol",
-    "url": "https://research.appearinity.com/continuity"
+    "url": "https://research.appearinity.com/continuity",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "light": {
     "title": "How cosmic expansion changes light",
@@ -21,7 +27,10 @@
     "ident": "AR-03",
     "kind": "space",
     "typ": "Field note",
-    "url": "https://research.appearinity.com/light"
+    "url": "https://research.appearinity.com/light",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "time": {
     "title": "One journey, two clocks",
@@ -29,15 +38,21 @@
     "ident": "AR-04",
     "kind": "time",
     "typ": "Thought experiment",
-    "url": "https://research.appearinity.com/time"
+    "url": "https://research.appearinity.com/time",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "silence": {
     "title": "The limits of an outside observer",
-    "desc": "What can an observer infer about another system’s experience from its physical response?",
+    "desc": "A collision leaves a mark on a wall. What can a witness say about the experience on either side of the impact?",
     "ident": "AR-05",
     "kind": "belief",
     "typ": "Essay",
-    "url": "https://research.appearinity.com/silence"
+    "url": "https://research.appearinity.com/silence",
+    "version": "1.1",
+    "published": "2026-12-24",
+    "modified": "2026-12-28"
   },
   "gravity": {
     "title": "Testing the quantum nature of gravity",
@@ -45,7 +60,10 @@
     "ident": "AR-06",
     "kind": "cosmos",
     "typ": "Field note",
-    "url": "https://research.appearinity.com/gravity"
+    "url": "https://research.appearinity.com/gravity",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "water": {
     "title": "What ice crystal studies measured",
@@ -53,7 +71,10 @@
     "ident": "AR-07",
     "kind": "water",
     "typ": "Critical review",
-    "url": "https://research.appearinity.com/water"
+    "url": "https://research.appearinity.com/water",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "life": {
     "title": "The search for an atmosphere on TRAPPIST-1 e",
@@ -61,23 +82,32 @@
     "ident": "AR-08",
     "kind": "life",
     "typ": "Research proposal",
-    "url": "https://research.appearinity.com/life"
+    "url": "https://research.appearinity.com/life",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "loop": {
     "title": "A system that studies itself",
-    "desc": "How the study of self-reference suggests a test for an AI agent’s ability to detect its own mistakes.",
+    "desc": "From the atoms in a brain to a machine checking its own work, what does it mean for the universe to study itself?",
     "ident": "AR-09",
     "kind": "loop",
     "typ": "Essay",
-    "url": "https://research.appearinity.com/loop"
+    "url": "https://research.appearinity.com/loop",
+    "version": "1.1",
+    "published": "2026-12-24",
+    "modified": "2026-12-28"
   },
   "consciousness": {
     "title": "Consciousness and the limits of observation",
-    "desc": "Could experience exist without change? The last guest in a hotel helps us examine the limits of observation.",
+    "desc": "How do we recognize pain in another person, an animal or a machine? A question about the last observer leads to the problem of other minds.",
     "ident": "AR-10",
     "kind": "inner",
     "typ": "Essay",
-    "url": "https://research.appearinity.com/consciousness"
+    "url": "https://research.appearinity.com/consciousness",
+    "version": "1.1",
+    "published": "2026-12-24",
+    "modified": "2026-12-28"
   },
   "handoff": {
     "title": "Which mistakes survive a passing test?",
@@ -85,7 +115,10 @@
     "ident": "AR-11",
     "kind": "checks",
     "typ": "Computational study",
-    "url": "https://research.appearinity.com/handoff"
+    "url": "https://research.appearinity.com/handoff",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   },
   "transit": {
     "title": "When weighting a signal backfires",
@@ -93,7 +126,21 @@
     "ident": "AR-12",
     "kind": "signal",
     "typ": "Simulation",
-    "url": "https://research.appearinity.com/transit"
+    "url": "https://research.appearinity.com/transit",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
+  },
+  "scent": {
+    "title": "Can a machine remember a scent?",
+    "desc": "A familiar smell can stop us mid-step. Can a stored association change an agent’s next action, and what would that tell us about feeling?",
+    "ident": "AR-13",
+    "kind": "scent",
+    "typ": "Research proposal",
+    "url": "https://research.appearinity.com/scent",
+    "version": "1.0",
+    "published": "2026-12-28",
+    "modified": "2026-12-28"
   },
   "index": {
     "title": "The nature of intelligence",
@@ -102,6 +149,14 @@
     "kind": "mind",
     "typ": "",
     "url": "https://research.appearinity.com/"
+  },
+  "journey": {
+    "title": "From existence to artificial experience",
+    "desc": "Follow seven questions about existence, perception and machine memory, from a wall to the smell of home.",
+    "ident": null,
+    "kind": "scent",
+    "typ": "",
+    "url": "https://research.appearinity.com/journey"
   },
   "experiments": {
     "title": "Interactive experiments",
@@ -173,6 +228,9 @@
     "ident": "AR-G01",
     "kind": "cosmos",
     "typ": "Field guide",
-    "url": "https://research.appearinity.com/guide"
+    "url": "https://research.appearinity.com/guide",
+    "version": "1.0",
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
   }
 }

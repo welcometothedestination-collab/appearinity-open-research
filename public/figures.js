@@ -30,11 +30,24 @@ function init(canvas){
   }
  }
  return}
- let colors={checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
+ let colors={scent:['#082e39','#72f1d8'],checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
  let [bg,fg]=colors[kind]||colors.mind;g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.strokeStyle=fg
  const scale=Math.max(w*.46,h*.8)
  g.save();g.translate(w*.53,h*.54);g.rotate(-.24);g.globalAlpha=.72
- if(kind==='checks'){
+ if(kind==='scent'){
+ // Fine overlapping plumes diverge from a single filament.
+ for(let j=0;j<126;j++){
+  const v=j/125
+  g.beginPath()
+  for(let i=0;i<=280;i++){
+   const t=i/280,x=scale*(2.9*t-1.52)
+   const y=scale*(.16*S(10*t+v*2)+t*(.62*S(14*t+v*5)+.31*C(6*t-8*v)))
+   g.lineTo(x,y)
+   if(rnd()<.065){g.globalAlpha=rnd()*.72;mark(x+(rnd()-.5)*32,y+(rnd()-.5)*60,1.3)}
+  }
+  g.globalAlpha=.31;g.lineWidth=.8;g.strokeStyle=j%6?'#72f1d8':'#ffe39f';g.stroke()
+ }
+ }else if(kind==='checks'){
  for(let i=-12;i<=12;i++){
   const y=i*18;
   g.beginPath();

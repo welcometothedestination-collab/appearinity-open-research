@@ -1,5 +1,15 @@
 # Publication history
 
+## 28 December 2026 · From existence to artificial experience
+
+[Version 1.1.0](REPO/releases/tag/v1.1.0) adds a [seven-step reading path](/journey), [AR-13 on scent and associative memory](/scent) and [debate D-04 on machine feelings](/debates#feeling). AR-13 is a proposal. No experiment has been run.
+
+Three essays move to version 1.1 with revised PDFs and citation records.
+
+- [AR-05](/silence) follows the wall thought experiment through the loss of the last witness.
+- [AR-09](/loop) examines the universe as an observer, both as a metaphor and as a question about purpose.
+- [AR-10](/consciousness#pain) asks how we infer experience in people, other animals and machines.
+
 ## 24 December 2026 · Open research edition
 
 [Version 1.0.0](REPO/releases/tag/v1.0.0) introduces two computational studies, [AR-11](/handoff) and [AR-12](/transit), with executable scripts, data definitions and downloadable tables. It also opens the [debate register](/debates) and [contribution channels](/contribute).

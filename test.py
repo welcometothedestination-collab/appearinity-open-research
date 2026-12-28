@@ -22,7 +22,7 @@ def validate():
         assert not soup.select('script[src*="cloudflareinsights.com"]')
         if f.stem=='index':
             cards=soup.select('a.tile')
-            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,13)]
+            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,14)]
             for c in cards:
                 paper=BeautifulSoup((ROOT/(c['href'][1:]+'.html')).read_text(),'html.parser')
                 record=json.loads(paper.select_one('[type="application/ld+json"]').string)
@@ -31,6 +31,16 @@ def validate():
         if f.stem in papers:
             assert (ROOT/'papers'/(f.stem+'.pdf')).read_bytes().startswith(b'%PDF')
             assert soup.select_one('meta[name="citation_pdf_url"]')
+            v=metadata['version']
+            assert 'Version '+v+',' in (ROOT/'papers'/(f.stem+'.bib')).read_text()
+            assert 'version '+v+'.' in soup.select_one('.citation').text
+            assert metadata['datePublished']<=metadata['dateModified']
+            if f.stem in ('silence','loop','consciousness','scent'):
+                assert metadata['dateModified']=='2026-12-28'
+                assert v==('1.0' if f.stem=='scent' else '1.1')
+                assert soup.select_one('a[href*="/blob/v1.1.0/content/"]')
+                for label in ('founder','evidence','hypothesis'):
+                    assert soup.select_one('.'+label), (f,label)
         ids=[e['id'] for e in soup.select('[id]')]
         assert len(set(ids))==len(ids),f
         for el in soup.select('[href],[src],meta[property="og:image"]'):
@@ -72,12 +82,23 @@ def validate():
         tab.keyboard.press('Escape')
         assert not tab.locator('nav').is_visible()
         tab.locator('[data-topic="AI systems"]').click()
-        assert tab.locator('.tile:visible').count()==3
+        assert tab.locator('.tile:visible').count()==4
         tab.locator('#query').fill('AR-11')
         assert tab.locator('.tile:visible').count()==1
         tab.locator('#query').fill('nonsense')
         tab.locator('#empty button').click()
-        assert tab.locator('.tile:visible').count()==12
+        assert tab.locator('.tile:visible').count()==13
+        tab.locator('#query').fill('scent')
+        assert tab.locator('.tile:visible').count()==1
+        tab.locator('.path-banner').click()
+        paths=tab.locator('.steps a').evaluate_all('links=>links.map(a=>a.href)')
+        assert len(paths)==7
+        tab.locator('.journey .btn').click()
+        for i,url in enumerate(paths,1):
+            tab.wait_for_url(url,timeout=4000)
+            tab.locator('.trail').filter(has_text=f'{i} of 7').locator('a').last.click()
+        tab.wait_for_url(HOST+'debates#feeling')
+        assert tab.locator('a:has-text("Respond to D-04")').count()==1
         tab.goto(HOST+'handoff')
         tab.locator('#copycite').click()
         tab.wait_for_function("document.querySelector('#copymsg').textContent.length>0",timeout=3000)

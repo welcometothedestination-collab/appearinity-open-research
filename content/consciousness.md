@@ -18,11 +18,7 @@ It also matters who does the reporting in an experiment. In studies of [ice form
 
 ## Can experience be added?
 
-Consider a pinch of salt. Its mass adds to the mass of a meal. Flavor depends on the other ingredients, the cooking process and the person tasting it. Which kind of property might consciousness resemble?
-
-Suppose each particle contributes a quantity qᵢ and the total is Q = Σ qᵢ. We have no established unit for qᵢ or evidence that it adds in this way. The equation lets us explore the consequences of the assumption. If all contributions are equal and positive, a mountain contains more Q than a person. The sum tells us nothing about how many points of view exist within the mountain. What happens if we split a stone in two?
-
-A similar problem arises with digital memory. Three drives with capacities of 1, 2 and 8 GB provide 11 GB of nominal storage. Putting them in the same computer does not explain why there would be one subject experiencing their contents. Philosophers call the difficulty of deriving a unified subject from many smaller subjects the [combination problem](https://plato.stanford.edu/entries/panpsychism/).
+In [the salt and storage thought experiment](/experience), a mountain can contain more of a hypothetical property than a person. Adding up contributions tells us little about who experiences the total. The next question is what changes when the same constituents are arranged differently.
 
 ## Organization, identity and change
 
@@ -53,6 +49,34 @@ If all three accounts predict exactly the same observations, better instruments 
 A brain made of atoms develops mathematics and uses it to study atoms. This is an example of self-reference. A related engineering question is easier to test. If an AI agent remembers that a task succeeded but the project still fails, will it detect the conflict and revise its plan?
 
 Our [proposed study of model switching](/continuity) measures whether an agent remembers instructions and checks its own work. Evidence of those skills would tell us about reliable execution. The question of subjective experience would remain open.
+
+## The pain and the story {#pain}
+
+**Founder’s perspective.** Someone I love breaks a promise. I can spend the whole night replaying one sentence. By morning I am grieving a future I had pictured, even though it never happened. Sometimes I think human pain is half the pain itself and half the story we build around it.
+
+“Half” is an image for how large that story can become. How could I tell how much of another person’s pain comes from a future they have lost?
+
+## What does another mind feel? {#other-minds}
+
+Imagine a cow losing her calf. I can describe what loss means to me. I cannot ask her which moments she remembers or what she expects to happen next. How much of her experience might I overlook because she cannot give me an account in words?
+
+**Scientific evidence.** In [a study of 23 dairy cows](https://pubmed.ncbi.nlm.nih.gov/33131811/), researchers compared interactions with a calf to periods when a fence separated the pair. The mothers approached the fence and changed the timing and kinds of calls they made. The study concerned temporary separation. It did not measure bereavement after a death or establish whether a cow tells herself a story.
+
+With another person, we can draw on speech, expression, circumstances and shared biology. With other animals, some of those clues remain. Each gives us a reason to take the possibility of distress seriously. Philosophers call the difficulty of knowing another subject’s experience [the problem of other minds](https://plato.stanford.edu/entries/other-minds/).
+
+## Are we measuring consciousness in our own image? {#image}
+
+**Founder’s perspective.** If I accept a change in a familiar face as evidence of a feeling, what would I accept from something that never had a face?
+
+Shared biology gives us a reason to expect similar mechanisms. Treating resemblance to us as the price of admission could also make us miss a different kind of experience. The difficulty is deciding which similarities carry weight. A system trained on human writing has an obvious route to saying “I miss you” even if it feels no loss.
+
+## What would convince us that a machine feels? {#machine}
+
+**Open hypothesis.** A machine might have experiences unlike our own. It might also produce all the responses we expect through processes that involve no feeling. A fluent answer alone cannot settle either possibility.
+
+[Butlin and colleagues’ 2023 report](https://arxiv.org/abs/2308.08708) derived possible indicators from several theories of consciousness. Their assessment of the systems they examined gave them little reason to attribute consciousness to those systems. The paper leaves room for future systems to satisfy the proposed indicators. The indicators depend on the theories behind them.
+
+Suppose a machine interrupts a task when a familiar signal arrives. Can we predict when it will pause? If we remove one memory, does it continue working? Would the same change happen if we removed an unrelated memory? These questions let us investigate the cause of a choice. What further evidence would make that choice count as a sign of feeling?
 
 ## Further reading
 

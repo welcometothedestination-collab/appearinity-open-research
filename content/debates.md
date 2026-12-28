@@ -43,3 +43,17 @@ The positions below grew out of discussions with [Muqarrab Ali](/muqarrab-ali). 
 **What would move the debate forward?** Replicate the protocol on unseen tasks. Report mistakes, unauthorized actions and costs even if the structured record offers no advantage.
 
 [Read the protocol](/continuity) · [Respond to D-03](REPO/issues/new?template=argument.md&title=D-03%20) · [View responses](REPO/issues?q=is%3Aissue%20D-03%20in%3Atitle)
+
+## What would count as evidence that a machine feels? {#feeling}
+
+**D-04 · Open philosophical question**
+
+**Initial claim.** We infer another person’s feelings from indirect evidence. If a machine remembers a familiar scent and changes its plans, what would justify dismissing its experience solely because it has a different physical structure?
+
+**Objection.** Shared biology and a common evolutionary history give us reasons to expect similar mechanisms in other animals. A lookup table can produce a convincing change of plans. The behavior alone may tell us very little about feeling.
+
+**Revision.** Keep the possibility of machine experience open. Ask which observations are better explained by a particular account of experience than by a system built to imitate its outward signs.
+
+**What would move the debate forward?** Describe one observation that would change your confidence in either direction. Give a competing explanation, a control that could distinguish the two and a reason to apply that standard across different kinds of minds.
+
+[Read the scent proposal](/scent#experiment) · [Respond to D-04](REPO/issues/new?template=argument.md&title=D-04%20) · [View responses](REPO/issues?q=is%3Aissue%20D-04%20in%3Atitle)

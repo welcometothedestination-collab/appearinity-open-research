@@ -8,11 +8,13 @@ How does a system preserve an instruction, recognize a mistake or integrate info
 
 ## Contributions
 
-Ali proposed the thought experiments on elementary experience, the last observer and the static stone. The research journal develops these discussions into essays and proposed tests with AI assistance. Appearinity Research takes editorial responsibility for the published texts, code and corrections.
+Ali proposed the thought experiments on elementary experience, the last observer, the static stone, the wall and a machine that remembers the smell of home. The research journal develops these discussions into essays and proposed tests with AI assistance. Appearinity Research takes editorial responsibility for the published texts, code and corrections.
 
 - [Can experiences combine into a single point of view?](/experience)
 - [The limits of an outside observer](/silence)
 - [Consciousness and the limits of observation](/consciousness)
+- [A system that studies itself](/loop)
+- [Can a machine remember a scent?](/scent)
 - [Debate on experience without change](/debates#change)
 
 ## Affiliation and interests

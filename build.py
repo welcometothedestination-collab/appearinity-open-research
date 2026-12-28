@@ -10,11 +10,11 @@ items=[
 ('continuity','agent','AI systems','Protocol','Memory across AI model switches','Can an agent switch models, apply a revised instruction and respect the limits of its authority?'),
 ('light','space','Physics','Field note','How cosmic expansion changes light','A distant helium signal reveals how light can lose energy while retaining evidence of its source.'),
 ('time','time','Physics','Thought experiment','One journey, two clocks','Compare the time aboard a spacecraft with the time on Earth over a journey of a million light-years.'),
-('silence','belief','Mind','Essay','The limits of an outside observer','What can an observer infer about another system’s experience from its physical response?'),
+('silence','belief','Mind','Essay','The limits of an outside observer','A collision leaves a mark on a wall. What can a witness say about the experience on either side of the impact?'),
 ('gravity','cosmos','Physics','Field note','Testing the quantum nature of gravity','A wave, a detector click and an entanglement experiment answer three different questions.'),
 ('water','water','Mind','Critical review','What ice crystal studies measured','How experimental controls affect the interpretation of human judgments about ice crystals.'),
 ('life','life','Physics','Research proposal','The search for an atmosphere on TRAPPIST-1 e','Can we separate a rocky planet’s atmosphere from the changing surface of its star?'),
-('loop','loop','AI systems','Essay','A system that studies itself','How the study of self-reference suggests a test for an AI agent’s ability to detect its own mistakes.')]
+('loop','loop','AI systems','Essay','A system that studies itself','From the atoms in a brain to a machine checking its own work, what does it mean for the universe to study itself?')]
 arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 brand='<a class="brand" href="/"><img alt="" src="/mark.svg">Appearinity <span>Research</span></a>'
 
@@ -22,19 +22,65 @@ import csv, json, hashlib, re
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 repo='https://github.com/welcometothedestination-collab/appearinity-open-research'
-release=repo+'/tree/v1.0.0'
-date='2026-12-24'
-stamp='24 December 2026'
+from datetime import datetime, timezone
+from email.utils import format_datetime
+
+edition='v1.1.0'
+initial='2026-12-24'
+current='2026-12-28'
+revisions={'silence','loop','consciousness'}
+updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
+def publication(slug):
+    return current if slug=='scent' else initial
+
+def version(slug):
+    return '1.1' if slug in revisions else '1.0'
+
+def stamp(day):
+    return datetime.fromisoformat(day).strftime('%d %B %Y')
+
+def rss_date(day):
+    return format_datetime(datetime.fromisoformat(day).replace(tzinfo=timezone.utc),usegmt=True)
+
 items.extend([
- ('consciousness','inner','Mind','Essay','Consciousness and the limits of observation','Could experience exist without change? The last guest in a hotel helps us examine the limits of observation.'),
+ ('consciousness','inner','Mind','Essay','Consciousness and the limits of observation','How do we recognize pain in another person, an animal or a machine? A question about the last observer leads to the problem of other minds.'),
  ('handoff','checks','AI systems','Computational study','Which mistakes survive a passing test?','We compared three test suites on 180 faulty checkout implementations. Only the suite that checked state and permissions detected all six fault types.'),
- ('transit','signal','Astronomy','Simulation','When weighting a signal backfires','In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.')])
+ ('transit','signal','Astronomy','Simulation','When weighting a signal backfires','In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.'),
+ ('scent','scent','AI systems','Research proposal','Can a machine remember a scent?','A familiar smell can stop us mid-step. Can a stored association change an agent’s next action, and what would that tell us about feeling?')])
 programs={
  'AI systems':('Artificial intelligence','Can an agent preserve a revised instruction, detect a false report and respect the limits of its authority? We study these questions with controlled handoffs and independent checks.'),
  'Mind':('Consciousness and cognition','What can we infer about another system from the outside? We separate the ability to report a state from the question of what that state feels like.'),
  'Physics':('Fundamental physics','We follow light between observers, compare clocks and ask what evidence could distinguish competing accounts of gravity.'),
  'Astronomy':('Astrobiology and cosmology','How can we recover a faint signal from a moving, changing star? We explore the evidence needed to infer a planet’s atmosphere and the limits of claims about life.') }
 items=[(s,k,'Astronomy' if s in ('life','light') else c,t,h,d) for s,k,c,t,h,d in items]
+journey_title='From existence to artificial experience'
+steps=[
+ ('/silence#wall','The wall and the observer','If I feel no pain, what can a witness still know?'),
+ ('/experience','The silence of matter','Could the parts of a stone share a point of view?'),
+ ('/loop#stars','The universe looking back','How did matter come to ask where it came from?'),
+ ('/consciousness#pain','The problem of other minds','How much of someone else’s pain can I know?'),
+ ('/consciousness#image','Artificial intelligence','Would I recognize a feeling in a machine?'),
+ ('/scent#home','The smell of home','Why can a familiar smell make me stop?'),
+ ('/scent#experiment','The open experiment','Can changing a memory change a choice?')]
+def trail(number):
+    if number == len(steps):
+        href,question='/debates#feeling','Join D-04 · What would count as evidence of feeling?'
+    else:
+        href,_,question=steps[number]
+    return f'<aside class="trail"><a href="/journey">Reading path · {number} of {len(steps)}</a><a href="{href}">{question} →</a></aside>'
+
+def reading_links(slug,body):
+    for n,(path,_,_) in enumerate(steps,1):
+        if path.split('#')[0] != '/'+slug:
+            continue
+        if n<len(steps) and steps[n][0].startswith('/'+slug+'#'):
+            marker='<h2 id="'+steps[n][0].split('#')[1]+'">'
+            assert marker in body
+            body=body.replace(marker,trail(n)+marker)
+        else:
+            body+=trail(n)
+    return body
+
 def render_guide():
     references = Path('content/references.md').read_text()
     source = Path('content/guide.md').read_text()
@@ -89,7 +135,8 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
     if slug=='muqarrab-ali':
         meta.update({'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Muqarrab Ali','jobTitle':'Founder','worksFor':company}})
     if ident:
-        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':date,'version':'1.0','articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
+        date=publication(slug)
+        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':current if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
     if slug=='404':
         image=base+'/social/index.jpg'
@@ -97,6 +144,8 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         tags.update({'robots':'noindex','twitter:image':image})
     else:
         catalog[slug]=dict(title=title,desc=desc,ident=ident,kind=kind,typ=typ,url=url)
+        if ident:
+            catalog[slug].update(version=version(slug),published=date,modified=meta['dateModified'])
     og={'title':title+' · Appearinity Research','url':url,'description':desc,'image':image,'image:width':'1200','image:height':'630','image:alt':title,'type':'article' if ident else 'website','site_name':'Appearinity Research'}
     fields=''.join(f'<meta name="{k}" content="{escape(v)}">' for k,v in tags.items())+''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in og.items())
     (out/(slug+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} — Appearinity Research</title>{fields}
@@ -105,14 +154,22 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
 
 def md(slug):
     text=Path('content/'+slug+'.md').read_text().replace('REPO',repo)
-    return markdown.markdown(text,extensions=['attr_list','toc','tables'])
+    html=markdown.markdown(text,extensions=['attr_list','toc','tables'])
+    for name,label in [('founder','Founder’s perspective'),('evidence','Scientific evidence'),('hypothesis','Open hypothesis'),('demo','Company demonstration')]:
+        html=html.replace(f'<strong>{label}.</strong>',f'<strong class="{name}">{label}.</strong>')
+    return html
 
 def record(slug,ident,title):
-    bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version 1.0, working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
+    v=version(slug)
+    dates=stamp(publication(slug))
+    if slug in revisions:
+        dates+=' · Revised '+stamp(current)
+    tag=edition if slug in revisions or slug=='scent' else 'v1.0.0'
+    bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
     (out/'papers'/(slug+'.bib')).write_text(bib)
-    return f'''<div class="by"><a href="/about">Appearinity Research</a> · {stamp} · {ident} · v1.0</div>
-<div class="tools"><a class="download" href="/papers/{slug}.pdf" download>Download PDF ↓</a><a href="#cite">Cite</a><a href="{release}/blob/content/{slug}.md">Source ↗</a><a href="/updates">History</a></div>
-<div class="status">Working draft · AI-assisted · No external peer review</div>'''.replace('/tree/v1.0.0/blob/','/blob/v1.0.0/')
+    return f'''<div class="by"><a href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
+<div class="tools"><a class="download" href="/papers/{slug}.pdf" download>Download PDF ↓</a><a href="#cite">Cite</a><a href="{repo}/blob/{tag}/content/{slug}.md">Source ↗</a><a href="/updates">History</a></div>
+<div class="status">Working draft · AI-assisted · No external peer review</div>'''
 
 def notes(slug,ident,title,body):
     links={}
@@ -129,13 +186,15 @@ def notes(slug,ident,title,body):
     elif slug in ['guide','time','light']:
         data='<a href="/models.py">Download Python models</a> for the illustrative calculations.'
     credit='Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing.'
+    if slug in revisions or slug=='scent':
+        credit+=' First-person passages are edited adaptations of the founder’s reflections.'
     if slug in ['handoff','transit']:
         credit+=' AI also assisted programming and analysis.'
     return f'''{refs}<section class="disclosure"><h2>Publication record</h2><p><strong>Contributions.</strong> {credit} <a href="/muqarrab-ali">Contributor profile</a>.</p>
 <p><strong>Interests.</strong> Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.</p>
 <p><strong>Data and code.</strong> {data}</p>
 <p>Original text and data · <a href="/contribute#reuse-and-attribution">CC BY 4.0</a> · <a href="/contribute">Review or correct this publication</a></p></section>
-<section id="cite"><h2>Cite this work</h2><p class="citation">Appearinity Research (2026). {escape(title)} {ident}, version 1.0. Working draft. {base}/{slug}</p><div class="tools"><button id="copycite">Copy citation</button><a href="/papers/{slug}.bib" download>BibTeX ↓</a><a href="/papers/{slug}.pdf" download>PDF ↓</a><a href="{repo}/issues/new?template=correction.md&amp;title={ident}%20">Report an issue ↗</a></div><span role="status" id="copymsg"></span></section>'''
+<section id="cite"><h2>Cite this work</h2><p class="citation">Appearinity Research (2026). {escape(title)} {ident}, version {version(slug)}. Working draft. {base}/{slug}</p><div class="tools"><button id="copycite">Copy citation</button><a href="/papers/{slug}.bib" download>BibTeX ↓</a><a href="/papers/{slug}.pdf" download>PDF ↓</a><a href="{repo}/issues/new?template=correction.md&amp;title={ident}%20">Report an issue ↗</a></div><span role="status" id="copymsg"></span></section>'''
 
 def results(slug):
     rows=list(csv.DictReader((out/'data'/(slug+'.csv')).open()))
@@ -156,11 +215,13 @@ def results(slug):
     if slug=='transit':
         chart+='<small>Held-out false alarms per 20,000 trials, in chart order: '+', '.join(r['false_positives'] for r in rows)+'.</small>'
     return f'<figure class="chart"><figcaption>{caption}</figcaption>{chart}</figure>'
+path_banner=f'<a class="path-banner" href="/journey"><span class="label">Guided reading · 7 steps</span><strong>{journey_title}</strong><span class="txt">Explore the path {arrow}</span></a>'
 home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label">Open research journal</div>
 <h1>The nature of<br><em>intelligence.</em></h1>
 <p>We study how physical systems give rise to perception, reasoning and action, from the human mind to artificial agents.</p>
 <div class="actions"><a class="btn" href="#research">Explore research {arrow}</a><a class="txt" href="/experiments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Experiments</a></div></div>
 <figure class="labart"><canvas id="hero" tabindex="0" aria-label="A rotating mathematical surface made of points. Drag or use the arrow keys to rotate."></canvas><figcaption class="fig">Fig. 01 &nbsp; / &nbsp; Parametric field <button id="motion" aria-label="Pause figure">Ⅱ</button></figcaption></figure></div></div>
+<div class="wrap">{path_banner}</div>
 <section class="wrap" id="research"><div class="row"><h2>Research library</h2><label class="lookup"><span class="sr">Search papers</span><input id="query" type="search" placeholder="Search publications" autocomplete="off"></label></div><div class="row filter"><div class="options" aria-label="Filter by topic">'''
 for topic in ['All', *programs]:
     home+=f'<button data-topic="{topic}" aria-pressed="{str(topic=="All").lower()}">{topic}</button>'
@@ -169,14 +230,16 @@ order=range(1,len(items)+1)
 for i,num in enumerate(order):
     slug,kind,cat,typ,title,desc=items[num-1]
     ident=f'AR-{num:02}'
+    date=publication(slug)
+    revision=f'<span>Revised {stamp(current)}</span>' if slug in revisions else ''
     art=f'<canvas aria-hidden="true" data-shape="{kind}"></canvas>'
     m=f'<div class="meta">{cat}<span>{typ}</span></div>'
-    home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><div class="paper-date"><time datetime="{date}">{stamp}</time><span>Working draft</span></div><span class="txt">Read {typ.lower()} {arrow}</span></a>'
-    body=md(slug)
+    home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><div class="paper-date"><time datetime="{date}">{stamp(date)}</time><span>Working draft</span>{revision}</div><span class="txt">Read {typ.lower()} {arrow}</span></a>'
+    body=reading_links(slug,md(slug))
     if slug in ('handoff','transit'):
         body=body.replace('<p>{{results}}</p>',results(slug))
     nxt=items[order[(i+1)%len(order)]-1][0]
-    abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12) else ''
+    abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13) else ''
     page(slug,title,desc,f'''<article class="article"><a class="back" href="/#research">← Research library</a>{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
     {abstract}<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
@@ -187,6 +250,16 @@ home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear 
 <a href="/debates"><h3>Challenge an idea ↗</h3><p>Examine a premise, follow the objections and propose a way to settle the question.</p></a>
 <a href="/contribute"><h3>Contribute a study ↗</h3><p>Suggest a protocol, submit a correction or review the source on GitHub.</p></a></div></section>'''
 page('index','The nature of intelligence','Explore intelligence, physics and perception through free studies, open debates and reproducible models.',home)
+rows=''.join(f'<li><a href="{path}"><span class="idx">{i:02}</span><span><b>{label}</b><small>{question}</small></span>{arrow}</a></li>' for i,(path,label,question) in enumerate(steps,1))
+journey=f'''<article class="article journey"><div class="label">Guided reading · 7 steps</div>
+<h1>{journey_title}</h1>
+<p class="intro">Start with a wall, follow a memory into a kitchen and design a test for a machine. Each question takes you to a passage in the research library.</p>
+<a class="btn" href="{steps[0][0]}">Start reading {arrow}</a>
+<ol class="steps">{rows}</ol>
+<h2>How to read the arguments</h2>
+<p><strong>Scientific evidence</strong> links to observations or published work. The <strong>founder’s perspective</strong> presents Muqarrab Ali’s reflections in edited form. An <strong>open hypothesis</strong> is a possibility we are considering. Some questions about purpose or experience have no agreed test.</p>
+<p>Have a different test in mind? <a href="/debates#feeling">Respond to the open debate on machine feelings</a>.</p></article>'''
+page('journey',journey_title,'Follow seven questions about existence, perception and machine memory, from a wall to the smell of home.',journey,None,'scent')
 page('experiments','Interactive experiments','Adjust speed, distance and redshift to compare clocks, photon energies and the order of events.',Path('content/lab.html').read_text(),'','time')
 page('404','Page not found','Return to the library.','<article class="article"><h1>Page not found</h1><a class="btn" href="/">Return home</a></article>')
 for slug,title,desc,shape in [
@@ -198,6 +271,7 @@ for slug,title,desc,shape in [
  ('debates','Open questions and debates','Explore competing arguments and propose a response.','loop')]:
     page(slug,title,desc,'<article class="article prose"><div class="label">Appearinity Research</div>'+md(slug)+'</article>',None,shape)
 body='<article class="article prose"><div class="label">Four programs</div><h1>Research programs</h1><p class="intro">How do physical systems represent the world and act on what they learn? Our programs approach this question through computation, philosophy and observation.</p>'
+body+=path_banner
 for n,(cat,(name,detail)) in enumerate(programs.items(),1):
     links=''.join(f'<li><a href="/{s}">{escape(h)}</a> · {t}</li>' for s,k,c,t,h,d in items if c==cat)
     body+=f'<section class="program"><div class="label">Program 0{n}</div><h2>{name}</h2><p>{detail}</p><ul>{links}</ul></section>'
@@ -207,8 +281,8 @@ title='A field guide to the universe'
 guide=re.sub('<div class="by">.*?</div>',record('guide','AR-G01',title),guide,count=1)
 guide=guide.replace('<div class="end">',notes('guide','AR-G01',title,guide)+'<div class="end">')
 page('guide',title,'Explore light, spacetime, quantum physics and the search for life in 13 chapters with interactive models and primary sources.',guide,'AR-G01','cosmos','Field guide')
-(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{date}</lastmod></url>' for p in catalog.values())+'</urlset>')
-feed=''.join(f'<item><title>{escape(r["title"])}</title><link>{r["url"]}</link><description>{escape(r["desc"])}</description><guid>{r["url"]}</guid><pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate></item>' for r in catalog.values() if r['ident'])
+(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{current if slug in updated else initial}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
+feed=''.join(f'<item><title>{escape(r["title"])}</title><link>{r["url"]}</link><description>{escape(r["desc"])}</description><guid>{r["url"]}</guid><pubDate>{rss_date(r["published"])}</pubDate></item>' for r in sorted(catalog.values(),key=lambda p:p.get('published',''),reverse=True) if r['ident'])
 (out/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Appearinity Research</title><link>{base}/</link><description>Working papers, simulations and open questions</description><atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>{feed}</channel></rss>')
 (out/'catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
 assets=sorted((out/'data').glob('*.*'))+[out/'models.py']

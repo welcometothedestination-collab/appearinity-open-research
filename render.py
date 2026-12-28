@@ -31,7 +31,7 @@ def render():
             tab.goto(item['url'])
             tab.evaluate('document.fonts.ready')
             if item['ident']:
-                header='<div style="font:10px Arial;color:#244cca;width:100%;margin:0 18mm;border-bottom:1px solid #bfcce3;padding:0 0 8px;display:flex;justify-content:space-between"><b>APPEARINITY RESEARCH</b><span>'+item['ident']+' &nbsp; / &nbsp; VERSION 1.0</span></div>'
+                header='<div style="font:10px Arial;color:#244cca;width:100%;margin:0 18mm;border-bottom:1px solid #bfcce3;padding:0 0 8px;display:flex;justify-content:space-between"><b>APPEARINITY RESEARCH</b><span>'+item['ident']+' &nbsp; / &nbsp; VERSION '+item['version']+'</span></div>'
                 footer='<div style="font:10px Arial;color:#455475;width:100%;margin:0 18mm;border-top:1px solid #bfcce3;padding:8px 0 0;display:flex;justify-content:space-between"><span>research.appearinity.com/'+slug+' &nbsp; · &nbsp; Working draft</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
                 tab.pdf(path=ROOT/'papers'/(slug+'.pdf'),format='A4',margin={'left':'18mm','right':'18mm','top':'22mm','bottom':'22mm'},print_background=True,display_header_footer=True,header_template=header,footer_template=footer,tagged=True,outline=True)
             # Use the journal's original canvas art on each social card.

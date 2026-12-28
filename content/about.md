@@ -6,11 +6,11 @@ Appearinity Research is the research journal of [Appearinity Private Limited](ht
 
 Our **Consciousness and cognition** essays examine philosophical questions about perception and experience. Our **AI systems** program proposes tests of agent reliability. Our **Physics and astronomy** notes explain published work and show how to reproduce selected calculations.
 
-Start with the [field guide to the universe](/guide), the [essay on consciousness](/consciousness) or our [interactive models](/experiments).
+Start with [From existence to artificial experience](/journey), the [field guide to the universe](/guide), the [essay on consciousness](/consciousness) or our [interactive models](/experiments).
 
 ## Research standards
 
-This first edition contains AI-assisted working drafts developed from discussions with Muqarrab Ali. The articles are published by the company and have not undergone external peer review. A hypothesis offers an explanation. A protocol specifies a proposed test. A field note summarizes existing research. Our diagrams are illustrations unless a caption specifies the data.
+The journal publishes AI-assisted working drafts developed from discussions with Muqarrab Ali. The articles are published by the company and have not undergone external peer review. A hypothesis offers an explanation. A protocol specifies a proposed test. A field note summarizes existing research. Our diagrams are illustrations unless a caption specifies the data.
 
 We distinguish published observations from predictions, metaphysical arguments and interpretations of scripture. A model of memory or language ability cannot establish subjective experience by itself. We link to papers and source code where available. A preprint can change after review.
 
@@ -24,7 +24,7 @@ Send a correction or research proposal to [contact@appearinity.com](mailto:conta
 
 [Muqarrab Ali](/muqarrab-ali) contributed the founding questions. Appearinity Research is the institutional author. AI tools assisted with drafting, editing, code and analysis. The company is responsible for the published work. Editorial contact is [contact@appearinity.com](mailto:contact@appearinity.com).
 
-The [computational studies](/data) report completed runs on synthetic inputs. The separate model-switching benchmark and telescope analysis remain proposals. We have no external peer reviews to report for this edition.
+The [computational studies](/data) report completed runs on synthetic inputs. The model-switching benchmark, telescope analysis and [scent memory study](/scent) remain proposals. We have no external peer reviews to report for this edition.
 
 Our four programs connect the measurement of physical signals with perception, reasoning and action. [Explore the research programs](/programs), [read the review process](/contribute) or [inspect changes by version](/updates).
 
