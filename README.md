@@ -6,13 +6,14 @@ Source, papers and reproducible studies for the free research publication of App
 
 ## From existence to artificial experience
 
-[Follow the seven questions](https://research.appearinity.com/journey) from the wall thought experiment to [AR-13](content/scent.md), a proposed test of how sensory associations affect an agent’s choices. No trials have been run. [D-04](https://research.appearinity.com/debates#feeling) invites competing criteria for attributing experience.
+[Follow the seven questions](https://research.appearinity.com/journey) from the wall thought experiment to [AR-13](content/scent.md), a synthetic test of how sensory associations affect an agent’s choices. [Run it in your browser](https://research.appearinity.com/scent-lab) or [inspect the code, 35,000 decisions and results](studies/ar13). [D-04](https://research.appearinity.com/debates#feeling) invites competing criteria for attributing experience.
 
 ## Reproduce the computational studies
 
-Use Python 3.11. The studies run offline and use only the standard library. Run from a fresh copy because the scripts regenerate their matching CSVs.
+Use Python 3.12 for the reference environment. The studies run offline and use only the standard library. Run from a fresh copy because the scripts regenerate their matching CSVs.
 
 ```sh
+python3 studies/ar13/verify.py
 python3 public/data/handoff.py
 python3 public/data/transit.py
 python3 public/models.py

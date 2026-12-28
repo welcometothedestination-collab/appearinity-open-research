@@ -56,4 +56,4 @@ The positions below grew out of discussions with [Muqarrab Ali](/muqarrab-ali). 
 
 **What would move the debate forward?** Describe one observation that would change your confidence in either direction. Give a competing explanation, a control that could distinguish the two and a reason to apply that standard across different kinds of minds.
 
-[Read the scent proposal](/scent#experiment) · [Respond to D-04](REPO/issues/new?template=argument.md&title=D-04%20) · [View responses](REPO/issues?q=is%3Aissue%20D-04%20in%3Atitle)
+[Read the pilot results](/scent#results) · [Run the simulation](/scent-lab) · [Respond to D-04](REPO/issues/new?template=argument.md&title=D-04%20) · [View responses](REPO/issues?q=is%3Aissue%20D-04%20in%3Atitle)

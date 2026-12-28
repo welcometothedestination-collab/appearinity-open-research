@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR-13 · Memory and choice | Appearinity Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#132341;font:16px/1.52 system-ui,sans-serif}
+main{width:min(1040px,91%);margin:auto;padding:32px 0 50px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #cbd6e4;padding-bottom:20px}a{color:#194dc6}header a{font-size:20px;letter-spacing:-1px;text-decoration:none}header b{color:#132341}
+.kicker,small,label{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1px;color:#33568a}
+h1,h2{font:400 clamp(38px,6vw,65px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:38px 0 14px}h2{font-size:32px;margin:0}
+p{margin:12px 0;color:#415574;max-width:76ch}section{margin:26px 0;background:white;border:1px solid #d8e0ef;border-radius:18px;padding:clamp(16px,3vw,32px)}
+button,select{cursor:pointer;background:white;border:1px solid #bccce3;border-radius:8px;padding:10px;font:500 15px system-ui;color:#142d55}
+select{width:100%;margin-top:4px}button:hover,button[aria-pressed=true]{color:white;background:#204bc2}
+.flex{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0} .flex label{flex:1 1 120px}.flex label:last-child{flex:2 1 205px}
+#history{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{border-radius:12px;background:#eaf2ff;padding:16px}.pane:nth-child(2){background:#dcf4ec}.pane strong{font:normal 32px Georgia,serif;display:block;margin:6px 0}.pane p{font-size:14px}
+.bar{display:grid;grid-template-columns:190px 1fr 84px;gap:14px;align-items:center;font-size:15px;margin:12px 0}
+.track{background:#e6ebf4;border-radius:4px}.track i{display:block;height:14px;border-radius:4px;background:#829bc4}.bar[data-arm=C] i{background:#1d58cd}.bar[data-arm=D] i{background:#be5824}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}#delta{padding:14px 16px;background:#eff5ff;color:#183571;border-radius:8px}
+#channels{font:500 15px monospace;color:#234a80;overflow-wrap:anywhere}#verdict{font-weight:600;color:#173966}footer{font-size:14px}
+@media(max-width:590px){#history{grid-template-columns:1fr}.bar{grid-template-columns:1fr auto;gap:4px}.track{grid-row:2;grid-column:1/3}h2{font-size:27px}}
+</style>
+<main>
+<header><a href="https://research.appearinity.com/scent"><b>Appearinity</b> Research ↗</a><span class="kicker">AR-13 / Offline simulation</span></header>
+<h1>Same signal, different memories</h1>
+<p>Can changing one memory change a decision? We gave two copies of a small trained model opposite histories. One learned to pause at a signal. The other learned to continue. A pair passes only if both choose correctly.</p>
+<section>
+<h2>What happened in 800 pairs?</h2>
+<p>100 sets of eight synthetic signals. Change the sensor variation to compare runs. Each channel has a range of 0 to 1,000.</p>
+<div class="flex" id="tabs"><button data-mode="exact">Original</button><button data-mode="variation">Small change ±100</button><button data-mode="stress">Stress test ±250</button></div>
+<div id="bars"></div><p id="delta" aria-live="polite"></p>
+<p id="compare"></p>
+</section>
+<section>
+<div class="row"><h2>Replay a decision</h2><button id="error">Find a missed pair</button></div>
+<p>Try removing the target memory, then an unrelated one. Both copies receive the same four numbers. Each replay uses the stored signals and fitted weights.</p>
+<div class="flex"><label>Set<select id="group"></select></label><label>Signal<select id="cue"></select></label><label>Condition<select id="arm"></select></label></div>
+<p id="channels"></p><div id="history"></div><p id="verdict" aria-live="polite"></p>
+</section>
+<h2>What did we learn?</h2>
+<p>When a stored association is available, it can steer this program’s choice. Hiding recall gives the same default choice in both histories. That fails the paired test even though one individual choice is correct.</p>
+<p>Opposite histories also mean that a wrong memory can happen to suggest the right action in both copies. With four of each action, three of seven remaining memories share the target’s action. A simple nearest match can therefore succeed surprisingly often after removal.</p>
+<p>These signals are invented. No chemical sensor, language model or person took part. The test measures decisions, leaving the question of subjective experience open.</p>
+<footer><a href="https://research.appearinity.com/scent#experiment">Original proposal ↗</a> · <span id="info"></span></footer>
+</main>
+<script>
+const {settings:s,results:r,cases}=/*RUN_DATA*/;
+const $=id=>document.getElementById(id),group=$('group'),cue=$('cue'),arm=$('arm');
+let mode='exact';
+cases.forEach((c,i)=>group.add(new Option(i+1,i)));
+for(let i=0;i<8;i++)cue.add(new Option(i+1,i));
+cue.add(new Option('New','new'));
+for(const [k,name] of Object.entries(s.arms))arm.add(new Option(k+' · '+name,k));
+arm.value='C';cue.value='2';
+const word=a=>a>0?'Pause':'Continue',pct=v=>Number(v.toFixed(3));
+function choice(c,i,h,a,m){
+ const novel=i==='new',x=novel?c.probes.novel[0]:c.probes[m][i];
+ const omit=novel?-1:a==='D'?i:a==='U'?c.unrelated[i]:-1;
+ const hits=c.keys.map((key,j)=>{
+   const d=key.reduce((acc,v,k)=>acc+((v-x[k])/1000)**2,0)/key.length;
+   return {d,j,v:h*c.labels[a==='S'?c.permutation[j]:j]*Math.exp(-d/(2*s.sigma**2))}
+ }).filter(o=>o.j!==omit&&a!=='A').sort((u,v)=>u.d-v.d||u.j-v.j).slice(0,3);
+ const score=a==='B'?0:a==='L'?hits[0].v:hits.reduce((z,o,k)=>z+o.v*s.weights[k],0);
+ return {x,answer:word(score),wanted:novel?'Unscored':word(h*c.labels[i]),nearest:hits.length?hits[0].j+1:'None'};
+}
+function replay(){
+ const c=cases[group.value],i=cue.value==='new'?'new':+cue.value;
+ const both=[1,-1].map(h=>choice(c,i,h,arm.value,mode));
+ $('channels').textContent='Input  [ '+both[0].x.join('  ·  ')+' ]';
+ $('history').innerHTML=both.map((v,j)=>'<div class="pane"><small>History '+(j+1)+'</small><strong>'+v.answer+'</strong><p>Expected · '+v.wanted+'<br>Closest retrieved signal · '+v.nearest+'</p></div>').join('');
+ $('verdict').textContent=i==='new'?'New probe. No assigned action and no target to remove.':both.every(v=>v.answer===v.wanted)?'Pair passed. Both choices match their histories.':'Pair missed. At least one choice differs from its assignment.';
+}
+function show(m){
+ mode=m;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ const u=r[mode],v=u.successes;
+ $('bars').innerHTML=Object.entries(s.arms).map(([k,n])=>'<div class="bar" data-arm="'+k+'"><span>'+k+' · '+n+'</span><span class="track"><i style="width:'+v[k]*100/u.pairs+'%"></i></span><b>'+v[k]+' / '+u.pairs+'</b></div>').join('');
+ $('delta').textContent='Memory visible vs. target removed · '+pct(u.c_minus_d_pp)+' percentage points. 95% bootstrap interval from '+u.ci95_pp.map(pct).join(' to ')+' points.';
+ $('compare').textContent=v.L===v.C?'A simple nearest lookup scored just as well as the trained model.':'The lookup and the trained model scored differently. Compare C and L above.';
+ replay();
+}
+$('error').onclick=()=>{
+ for(let m of [mode,'variation','stress'])for(let g=0;g<cases.length;g++)for(let i=0;i<8;i++){
+  const v=choice(cases[g],i,1,'C',m);
+  if(v.answer!==v.wanted){group.value=g;cue.value=i;arm.value='C';show(m);return}
+ }
+};
+$('info').textContent=s.trials.toLocaleString('en-US')+' decisions · Seed '+s.train_seed+' · Synthetic data';
+[group,cue,arm].forEach(el=>el.onchange=replay);
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>show(b.dataset.mode));
+show(mode);
+</script></html>

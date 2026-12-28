@@ -1,0 +1,53 @@
+<article class="article scentlab">
+<a class="back" href="/scent">← AR-13 · Read the study</a>
+<h1>Same signal, different memories</h1>
+<p class="intro">Give two copies of a model opposite memories. Can the same signal make one pause and the other continue?</p>
+<section class="bench" aria-label="Simulation controls">
+<div class="label">Synthetic signals · 35,000 decisions</div>
+<form id="generate">
+<label for="seed">Random seed<input id="seed" type="number" inputmode="numeric" value="13001" min="0" max="999999999" step="1" required aria-describedby="hint"></label>
+<button class="btn" type="submit">Run experiment →</button>
+<button class="textbtn" type="button" id="randomize">New seed</button>
+<button class="textbtn" type="button" id="resetseed">Use 13001</button>
+</form>
+<p id="hint">Use 13001 to reproduce our pilot. Pick a new seed to generate different signals and retrain the model. Computation stays in your browser.</p>
+<div id="progress" role="status"></div>
+<noscript>Enable JavaScript to run the model here or download the Python package below.</noscript>
+</section>
+<section aria-labelledby="paired">
+<h2 id="paired">How often did both get it right?</h2>
+<p>Each bar counts pairs where both choices matched their own histories. A system that always continues gets one of two choices right and scores zero pairs.</p>
+<div id="origin" class="label">Published pilot · Seed 13001</div>
+<div class="modes" role="group" aria-label="Signal variation">
+<button data-mode="exact" aria-pressed="true">Original</button>
+<button data-mode="variation" aria-pressed="false">Small change ±100</button>
+<button data-mode="stress" aria-pressed="false">Stress test ±250</button>
+</div>
+<div id="bars"></div>
+<p id="gap" aria-live="polite"></p>
+<p id="finding"></p>
+<div class="tools" id="exports" hidden>
+<a id="download" download>My decisions (CSV) ↓</a>
+<a id="summary" download>My settings and results (JSON) ↓</a>
+</div>
+</section>
+<section id="inspect" hidden aria-labelledby="replay">
+<h2 id="replay">Inspect a pair</h2>
+<p>Start with set 1, signal 3. Change the memory condition to see which decision changes. Each input contains four simulated sensor readings between 0 and 1,000.</p>
+<div class="selectors">
+<label>Set<select id="set"></select></label>
+<label>Signal<select id="cue"></select></label>
+<label>Memory condition<select id="arm"></select></label>
+</div>
+<div class="row"><span id="inputcode"></span><button class="textbtn" id="miss">Find a missed pair →</button></div>
+<div class="twins" id="twins"></div>
+<p id="verdict" role="status"></p>
+</section>
+<h2>What does the test measure?</h2>
+<p>We train a small decision model on 500 sets and test it on 100 fresh sets of eight signals. Each action in one history is reversed in the other. When the model can use its memories, it combines the three closest matches with learned weights. A separate lookup uses just the closest one.</p>
+<p>Every run includes an extra unfamiliar signal per set. It has no correct action. The two histories mirror each other, so the pause rate on those probes cannot tell us whether the model recognizes novelty.</p>
+<p>These are artificial numbers. We did not use odor samples, human participants or a language model. This experiment measures how stored associations affect choices. Whether a machine can feel remains <a href="/debates#feeling">an open question</a>.</p>
+<div class="tools"><a class="download" href="/data/ar13.zip" download>Python and data (ZIP) ↓</a><a href="/scent#results">Published results</a><a href="/data#ar13">Replication guide</a><a href="REPO/tree/v1.2.0/studies/ar13">GitHub ↗</a></div>
+</article>
+<script type="application/json" id="reference">REFERENCE_JSON</script>
+<script src="/scent-lab.js?v=UI_HASH" data-worker="/ar13.js?v=ENGINE_HASH" defer></script>

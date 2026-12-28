@@ -24,7 +24,7 @@ Send a correction or research proposal to [contact@appearinity.com](mailto:conta
 
 [Muqarrab Ali](/muqarrab-ali) contributed the founding questions. Appearinity Research is the institutional author. AI tools assisted with drafting, editing, code and analysis. The company is responsible for the published work. Editorial contact is [contact@appearinity.com](mailto:contact@appearinity.com).
 
-The [computational studies](/data) report completed runs on synthetic inputs. The model-switching benchmark, telescope analysis and [scent memory study](/scent) remain proposals. We have no external peer reviews to report for this edition.
+The [computational studies](/data) report completed runs on synthetic inputs. The [scent memory pilot](/scent#results) uses artificial signals. The model-switching benchmark and telescope analysis remain proposals. We have no external peer reviews to report for this edition.
 
 Our four programs connect the measurement of physical signals with perception, reasoning and action. [Explore the research programs](/programs), [read the review process](/contribute) or [inspect changes by version](/updates).
 

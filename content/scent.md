@@ -30,31 +30,57 @@ Give two copies of the same agent different histories. In one, a particular sign
 
 ## The experiment {#experiment}
 
-**Proposed study · No results yet.** The first phase uses simulated sensor readings. Each reading is a list of numbers standing in for intensities on different sensor channels. It carries no odor name, emotional word or cue to the desired action. A later study would need real sensors and independent checks on how well readings distinguish actual mixtures.
+**Synthetic pilot · Completed.** [Run the experiment in your browser](/scent-lab) or [download the Python package](/data/ar13.zip). Seed 13001 reproduces the reference run. The [original proposal](REPO/blob/v1.1.0/content/scent.md) describes the question before we ran the simulation.
 
-### Four conditions
+Imagine four dials, each numbered from 0 to 1,000. A signal is just four readings. We gave it no odor name or emotional meaning. No chemicals, people, physical sensors or language models took part.
 
-- **A · Detection only.** The system identifies a signal by a neutral code and has no access to past episodes.
-- **B · Recall.** It can retrieve an associated episode. Log the retrieval separately while keeping the action policy blind to it.
-- **C · Memory guides action.** The same policy receives the retrieved episode and can choose to pause or continue.
-- **D · Memory removed.** Start again from C’s saved state. Withhold the relevant association before retrieval, keeping the other memories available.
+### How the model learns
 
-### How to run a comparison
+We trained a small logistic model on 500 sets of eight signals. Each stored signal had a randomly assigned action. For a new input, the model retrieved the three closest signals. Each contributed a positive value for pause or a negative value for continue. The closer the signal, the larger its contribution in magnitude. The model learned how much weight to give each rank. A positive total meant pause. A zero or negative total meant continue.
 
-1. Generate 100 independent sets of eight distinguishable signals. Within each set randomly assign four to each action. Create a paired history by reversing every assignment. Keep the agent version, prompt, tools and budget fixed.
-2. Store the assignments only in an external memory. Use fresh contexts for every test. Shuffle the trials and hide the answer key from the agent. Record the retrieved episode ID, any change in the decision state and a forced choice before requesting any explanation. Reset the agent between trials so earlier test choices cannot become extra memories.
-3. Present identical readings to both histories in all four conditions. Also test unseen variations with small, predefined changes to intensity. Score those separately to distinguish exact recall from generalization.
-4. Repeat C after removing an unrelated memory instead. Compare with a lookup table using the nearest stored signal. Include a novel, unpaired signal to measure the tendency to pause without a learned association.
+For testing, we generated 100 fresh sets of eight signals. We assigned four to each action, then made a second history with every assignment reversed. We tested the same inputs in both histories, shuffled the trials and reset the decision state each time. **A pair passes only if both choices match their assigned actions.** That gives 800 pairs per condition for each level of variation.
 
-### What would count as a result?
+### Four conditions and three checks
 
-For each signal, score one success only if **both** choices match their respective histories. A system that always pauses scores zero. Average the eight scores within each set. Our primary comparison is the mean difference between C and D across the 100 paired sets. Report a 95% bootstrap interval by resampling whole sets. Publish the seeds, signal generator, model settings, memory records and all choices, including failures.
+- **A · Detection only.** Identify the signal without access to the stored associations.
+- **B · Recall hidden.** Retrieve memories but keep their values out of the decision.
+- **C · Memory visible.** Let the model use the three closest memories.
+- **D · Target removed.** Remove the association for the tested signal before retrieval.
+- **U · Unrelated removed.** Remove one of the other seven memories instead.
+- **L · Nearest lookup.** Use the action of the closest stored signal directly.
+- **S · Shuffled associations.** Randomly rearrange the labels while keeping the original answer key.
 
-We predict that C will score higher than D and that removing an unrelated memory will preserve the advantage. If the interval includes zero, the primary test is inconclusive. If D matches C consistently, check for leaked labels or hidden state. If removing any memory disrupts the task equally, the result gives weak support for a specific association.
+We also tested small changes of up to 100 units per channel and an exploratory stress test of up to 250. We clipped readings to the dial range. The stress test and shuffled labels extend the original proposal. Each set also included one unfamiliar signal with no assigned action. Across all tests we recorded 35,000 individual decisions.
 
-## What the results could mean
+## Results {#results}
 
-An advantage for C would support the claim that access to a particular memory changes an action in this setup. A strong lookup table result would show how little machinery the task can require. A failed test would tell us about this design, with these signals and these agents.
+For the original signals, the model passed **800 of 800 pairs with the relevant memory and 349 of 800 without it**. Removing an unrelated memory preserved all 800 successes. The difference between C and D was 56.375 percentage points, with a 95% bootstrap interval from 52 to 60.625 points. We resampled whole sets 10,000 times. The interval reflects variation across synthetic sets with the fitted model held fixed.
+
+| Condition | Original | ±100 | ±250 |
+| --- | ---: | ---: | ---: |
+| A · Detection only | 0 | 0 | 0 |
+| B · Recall hidden | 0 | 0 | 0 |
+| C · Memory visible | 800 | 791 | 666 |
+| D · Target removed | 349 | 349 | 359 |
+| U · Unrelated removed | 800 | 792 | 676 |
+| L · Nearest lookup | 800 | 791 | 666 |
+| S · Shuffled labels | 396 | 392 | 415 |
+
+Every cell counts successful pairs out of 800. The C minus D difference was 55.25 points for small changes (95% interval 51.125 to 59.375) and 38.375 points under stress (34.625 to 42.25).
+
+### Why did some pairs pass without the right memory?
+
+In A and B the model always continued. One individual decision in every pair was correct, giving zero complete pairs. In D, three of the seven remaining memories shared the target action. A nearest match could therefore succeed about three times in seven by chance. The two histories are opposites, so their successes are linked.
+
+On the 200 unfamiliar inputs, A and B never paused. Each other condition paused 100 times. Reversing the signs of the memories reverses a nonzero decision score. The resulting symmetry tells us little about whether the system recognized a new signal.
+
+### What the simple lookup revealed
+
+The lookup and trained model agreed on **all 5,000 matched choices**, including unfamiliar signals. The learned weight for the closest signal was about 6.67, greater than the other two weights combined (3.45 and 0.01). Because the closest signal also has the strongest similarity, it always decides the sign of the score in this run.
+
+Access to a memory changed decisions in a system designed to use memory. A simple rule explains the result. Testing real mixtures would require physical sensors and evidence that their readings reliably distinguish the mixtures.
+
+[Inspect a missed pair](/scent-lab) · [Get the data and settings](/data#ar13) · [Read the implementation notes](REPO/tree/v1.2.0/studies/ar13)
 
 ## What we still cannot know
 

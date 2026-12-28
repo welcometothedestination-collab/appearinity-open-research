@@ -1,8 +1,12 @@
 # Publication history
 
+## 29 December 2026 · AR-13 simulation and results
+
+[Version 1.2.0](REPO/releases/tag/v1.2.0) publishes [AR-13 v1.1](/scent#results), a synthetic pilot with 35,000 recorded decisions. The [browser experiment](/scent-lab) lets readers rerun the pilot, change the seed, inspect a pair and export their results. [Python and data](/data#ar13) include the model, checks and original records. No physical odor samples were tested.
+
 ## 28 December 2026 · From existence to artificial experience
 
-[Version 1.1.0](REPO/releases/tag/v1.1.0) adds a [seven-step reading path](/journey), [AR-13 on scent and associative memory](/scent) and [debate D-04 on machine feelings](/debates#feeling). AR-13 is a proposal. No experiment has been run.
+[Version 1.1.0](REPO/releases/tag/v1.1.0) adds a [seven-step reading path](/journey), [AR-13 on scent and associative memory](/scent) and [debate D-04 on machine feelings](/debates#feeling). AR-13 first appeared as a proposal in this edition.
 
 Three essays move to version 1.1 with revised PDFs and citation records.
 

@@ -133,14 +133,14 @@
   },
   "scent": {
     "title": "Can a machine remember a scent?",
-    "desc": "A familiar smell can stop us mid-step. Can a stored association change an agent’s next action, and what would that tell us about feeling?",
+    "desc": "In a simulation of sensory memory, removing one association reduced success from 800 to 349 pairs. A simple lookup matched the trained model.",
     "ident": "AR-13",
     "kind": "scent",
-    "typ": "Research proposal",
+    "typ": "Simulation",
     "url": "https://research.appearinity.com/scent",
-    "version": "1.0",
+    "version": "1.1",
     "published": "2026-12-28",
-    "modified": "2026-12-28"
+    "modified": "2026-12-29"
   },
   "index": {
     "title": "The nature of intelligence",
@@ -158,9 +158,17 @@
     "typ": "",
     "url": "https://research.appearinity.com/journey"
   },
+  "scent-lab": {
+    "title": "Same signal, different memories",
+    "desc": "Train a model on artificial signals, remove a memory and compare 35,000 decisions in your browser.",
+    "ident": null,
+    "kind": "scent",
+    "typ": "",
+    "url": "https://research.appearinity.com/scent-lab"
+  },
   "experiments": {
     "title": "Interactive experiments",
-    "desc": "Adjust speed, distance and redshift to compare clocks, photon energies and the order of events.",
+    "desc": "Run a memory simulation, compare clocks and photon energies or explore the order of events.",
     "ident": "",
     "kind": "time",
     "typ": "",

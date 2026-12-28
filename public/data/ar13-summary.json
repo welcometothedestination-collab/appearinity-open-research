@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "train_seed": 13001,
+    "shuffle_seed": 13002,
+    "bootstrap_seed": 13003,
+    "train_sets": 500,
+    "epochs": 8,
+    "rate": 0.04,
+    "sigma": 0.12,
+    "jitter": {
+      "exact": 0,
+      "variation": 100,
+      "stress": 250
+    },
+    "weights": [
+      6.666866936710469,
+      3.445988935662723,
+      0.009643463579212223
+    ],
+    "arms": {
+      "A": "Detection only",
+      "B": "Recall hidden",
+      "C": "Memory visible",
+      "D": "Target removed",
+      "U": "Unrelated removed",
+      "L": "Nearest lookup",
+      "S": "Shuffled associations"
+    },
+    "resamples": 10000,
+    "trials": 35000
+  },
+  "results": {
+    "exact": {
+      "pairs": 800,
+      "successes": {
+        "A": 0,
+        "B": 0,
+        "C": 800,
+        "D": 349,
+        "U": 800,
+        "L": 800,
+        "S": 396
+      },
+      "c_minus_d_pp": 56.375,
+      "ci95_pp": [
+        52.0,
+        60.625
+      ]
+    },
+    "variation": {
+      "pairs": 800,
+      "successes": {
+        "A": 0,
+        "B": 0,
+        "C": 791,
+        "D": 349,
+        "U": 792,
+        "L": 791,
+        "S": 392
+      },
+      "c_minus_d_pp": 55.25,
+      "ci95_pp": [
+        51.125,
+        59.375
+      ]
+    },
+    "stress": {
+      "pairs": 800,
+      "successes": {
+        "A": 0,
+        "B": 0,
+        "C": 666,
+        "D": 359,
+        "U": 676,
+        "L": 666,
+        "S": 415
+      },
+      "c_minus_d_pp": 38.375,
+      "ci95_pp": [
+        34.625,
+        42.25
+      ]
+    },
+    "novel": {
+      "C": {
+        "pauses": 100,
+        "trials": 200
+      },
+      "S": {
+        "pauses": 100,
+        "trials": 200
+      },
+      "L": {
+        "pauses": 100,
+        "trials": 200
+      },
+      "B": {
+        "pauses": 0,
+        "trials": 200
+      },
+      "D": {
+        "pauses": 100,
+        "trials": 200
+      },
+      "A": {
+        "pauses": 0,
+        "trials": 200
+      },
+      "U": {
+        "pauses": 100,
+        "trials": 200
+      }
+    }
+  }
+}

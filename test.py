@@ -1,9 +1,64 @@
 """Run from the project root after build.py and render.py."""
 from pathlib import Path
-import tempfile,subprocess,sys,shutil,json
+import csv,tempfile,subprocess,sys,shutil,json
 from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup
 from render import ROOT,HOST,sync_playwright,route_local,launch
+
+def validate_lab(tab, seeds=(13001,42001)):
+    """Compare the actual downloads against Python at the published and a new seed."""
+    tab.set_default_timeout(15000)
+    tab.goto(HOST+'scent-lab')
+    for seed in seeds:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            if seed==13001:
+                expected=Path('studies/ar13/run')
+            else:
+                expected=folder/'alternate'
+                subprocess.run([sys.executable,'studies/ar13/simulate.py','--seed',str(seed),
+                                '--out',expected],check=True,stdout=subprocess.DEVNULL)
+            tab.fill('#seed',str(seed))
+            tab.click('#generate .btn')
+            tab.wait_for_function("seed => document.querySelector('#origin').textContent==='Your run · Seed '+seed",arg=seed)
+            for selector,name in [('#summary','run.json'),('#download','run.csv')]:
+                with tab.expect_download() as download:
+                    tab.click(selector)
+                download.value.save_as(folder/name)
+            run=json.loads((folder/'run.json').read_text())
+            reference=json.loads((expected/'summary.json').read_text())
+            assert run['results']==reference['results']
+            assert run['sets']==json.loads((expected/'memories.json').read_text())
+            assert all(abs(a-b)<1e-10 for a,b in zip(run['settings']['weights'],reference['settings']['weights']))
+            with (folder/'run.csv').open() as observed, (expected/'choices.csv').open() as saved:
+                total=0
+                for row,original in zip(csv.DictReader(observed),csv.DictReader(saved),strict=True):
+                    closest=row.pop('closest_retrieved')
+                    assert closest==original['retrieved'].split('|')[0]
+                    assert all(original[k]==v for k,v in row.items()),(seed,total)
+                    total+=1
+                assert total==35000
+            for mode in ['variation','stress','exact']:
+                tab.click(f'[data-mode="{mode}"]')
+                assert tab.inner_text('[data-arm="C"] b')==str(run['results'][mode]['successes']['C'])+' / 800'
+            if seed==13001:
+                tab.select_option('#arm','D')
+                assert 'missed' in tab.inner_text('#verdict')
+                tab.select_option('#arm','U')
+                assert 'passed' in tab.inner_text('#verdict')
+            tab.click('#miss')
+            assert 'missed' in tab.inner_text('#verdict')
+            tab.select_option('#cue','new')
+            assert 'Unfamiliar' in tab.inner_text('#verdict')
+            for width in (320,390,1280):
+                tab.set_viewport_size(dict(width=width,height=900))
+                assert tab.evaluate('document.documentElement.scrollWidth')<=width
+            print('Browser results, choices and confidence intervals match Python',seed,flush=True)
+    tab.click('#randomize')
+    assert tab.input_value('#seed')!=str(seeds[-1])
+    tab.click('#resetseed')
+    assert tab.input_value('#seed')=='13001'
+
 
 def validate():
     catalog=json.loads((ROOT/'catalog.json').read_text())
@@ -36,9 +91,10 @@ def validate():
             assert 'version '+v+'.' in soup.select_one('.citation').text
             assert metadata['datePublished']<=metadata['dateModified']
             if f.stem in ('silence','loop','consciousness','scent'):
-                assert metadata['dateModified']=='2026-12-28'
-                assert v==('1.0' if f.stem=='scent' else '1.1')
-                assert soup.select_one('a[href*="/blob/v1.1.0/content/"]')
+                assert metadata['dateModified']==('2026-12-29' if f.stem=='scent' else '2026-12-28')
+                assert v=='1.1'
+                tag='v1.2.0' if f.stem=='scent' else 'v1.1.0'
+                assert soup.select_one(f'a[href*="/blob/{tag}/content/"]')
                 for label in ('founder','evidence','hypothesis'):
                     assert soup.select_one('.'+label), (f,label)
         ids=[e['id'] for e in soup.select('[id]')]
@@ -58,6 +114,7 @@ def validate():
             path=shutil.copy(ROOT/'data'/(study+'.py'),temp)
             subprocess.run([sys.executable,path],check=True)
             assert Path(path).with_suffix('.csv').read_bytes()==(ROOT/'data'/(study+'.csv')).read_bytes()
+    subprocess.run([sys.executable,'studies/ar13/verify.py'],check=True)
     subprocess.run([sys.executable,ROOT/'models.py'],check=True)
     print('Links, metadata and calculations valid',flush=True)
     with sync_playwright() as p:
@@ -65,7 +122,7 @@ def validate():
         tab=browser.new_page(reduced_motion='reduce')
         errors=[]
         tab.on('pageerror',lambda e:errors.append(str(e)))
-        tab.route('**/*',route_local)
+        tab.context.route('**/*',route_local)
         for item in catalog.values():
             tab.goto(item['url'])
             tab.evaluate('document.fonts.ready')
@@ -109,6 +166,7 @@ def validate():
         tab.goto(HOST+'experiments')
         tab.locator('#trip').select_option('100')
         assert 'Earth' in tab.locator('#tr').inner_text()
+        validate_lab(tab)
         assert not errors,errors
         browser.close()
     print('Responsive layouts and controls passed')

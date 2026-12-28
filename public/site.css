@@ -186,3 +186,47 @@ pre{background:#111e3a;color:white;padding:20px;border-radius:8px;overflow:auto}
  .steps b{font-size:23px}.steps small{font-size:15px}
 }
 @media print{.trail,.path-banner{display:none}}
+
+/* AR-13 experiment */
+.scentlab [hidden]{display:none}
+.scentlab .bench{background:#eaf0ff;padding:26px;border-radius:12px}
+.scentlab form,.scentlab .selectors,.scentlab .modes{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:20px 0}
+.scentlab label{font-size:14px;flex:1 1 105px;font-weight:550}
+.scentlab .selectors label:last-child{flex:2 1 215px}
+.scentlab select,.scentlab input{display:block;width:100%;background:white;color:var(--ink);padding:12px 10px;border-radius:7px;font:16px DM,Arial,sans-serif;margin-top:6px;border:1px solid #afbeda}
+.scentlab .textbtn{font-size:15px;color:#1b46b1;font-weight:550;min-height:46px;padding:6px}
+.scentlab .textbtn:hover{text-decoration:underline}
+.scentlab #hint,.scentlab #progress,.scentlab #verdict,.scentlab #gap,.scentlab #finding{font-size:16px;line-height:1.55;margin:12px 0 0}
+.scentlab #progress:empty{margin:0}
+.scentlab #progress,.scentlab #verdict{font-weight:600;color:#153579}
+.scentlab .modes{gap:6px}
+.scentlab .modes button{border:1px solid #becde1;padding:10px 13px;font-size:14px;border-radius:7px}
+.scentlab button[aria-pressed=true]{background:#143b9b;color:white;border-color:#143b9b}
+.scentlab button:disabled{cursor:wait;opacity:.65}
+.scentlab #origin{margin-top:28px}
+.scoreline{display:grid;grid-template-columns:198px 1fr 85px;align-items:center;gap:12px;margin:14px 0;font-size:15px}
+.scoreline b{text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
+.scoreline .track{background:#e5ebf6}
+.scoreline .track i{background:#839bc3}
+.scoreline[data-arm=C] .track i{background:var(--blue)}
+.scoreline[data-arm=D] .track i{background:#b55321}
+.scentlab #gap{padding:14px 18px;border-left:3px solid var(--blue);background:#ecf2ff}
+.scentlab .twins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.twins>div{padding:20px;background:#eaf2ff;border-radius:10px;font-size:15px}
+.twins>div+div{background:#ddf3ee}
+.twins strong{font:34px var(--serif);display:block;text-transform:capitalize;margin:10px 0}
+.scentlab #inputcode{font:14px monospace;color:#314d85}
+@media(max-width:600px){
+ .scentlab .bench{padding:18px}
+ .scentlab form{gap:8px}
+ .scentlab form label{flex-basis:100%}
+ .scentlab .twins{grid-template-columns:1fr}
+ .scoreline{grid-template-columns:1fr auto;gap:4px}
+ .scoreline .track{grid-row:2;grid-column:1/-1}
+}
+.result-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.result-table td,.result-table th{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left}
+.result-table th{background:#eef3ff}
+.result-table tr:nth-child(3) td,.result-table tr:nth-child(4) td{color:#143b9b;font-weight:550}
+@media(max-width:480px){.result-table{font-size:14px}.result-table td,.result-table th{padding:9px 5px}}
+@media print{.result-table{font-size:10pt}.result-table td,.result-table th{padding:5px} .result-table{break-inside:avoid}}

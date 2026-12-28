@@ -25,11 +25,17 @@ repo='https://github.com/welcometothedestination-collab/appearinity-open-researc
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-edition='v1.1.0'
+edition='v1.2.0'
+pilot='2026-12-29'
 initial='2026-12-24'
 current='2026-12-28'
-revisions={'silence','loop','consciousness'}
+revisions={'silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
+def modified(slug):
+    if slug in {'scent','scent-lab','experiments','index','data','debates','about','updates','programs'}:
+        return pilot
+    return current if slug in updated else initial
+
 def publication(slug):
     return current if slug=='scent' else initial
 
@@ -46,7 +52,7 @@ items.extend([
  ('consciousness','inner','Mind','Essay','Consciousness and the limits of observation','How do we recognize pain in another person, an animal or a machine? A question about the last observer leads to the problem of other minds.'),
  ('handoff','checks','AI systems','Computational study','Which mistakes survive a passing test?','We compared three test suites on 180 faulty checkout implementations. Only the suite that checked state and permissions detected all six fault types.'),
  ('transit','signal','Astronomy','Simulation','When weighting a signal backfires','In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.'),
- ('scent','scent','AI systems','Research proposal','Can a machine remember a scent?','A familiar smell can stop us mid-step. Can a stored association change an agent’s next action, and what would that tell us about feeling?')])
+ ('scent','scent','AI systems','Simulation','Can a machine remember a scent?','In a simulation of sensory memory, removing one association reduced success from 800 to 349 pairs. A simple lookup matched the trained model.')])
 programs={
  'AI systems':('Artificial intelligence','Can an agent preserve a revised instruction, detect a false report and respect the limits of its authority? We study these questions with controlled handoffs and independent checks.'),
  'Mind':('Consciousness and cognition','What can we infer about another system from the outside? We separate the ability to report a state from the question of what that state feels like.'),
@@ -136,7 +142,7 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         meta.update({'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Muqarrab Ali','jobTitle':'Founder','worksFor':company}})
     if ident:
         date=publication(slug)
-        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':current if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
+        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
     if slug=='404':
         image=base+'/social/index.jpg'
@@ -163,8 +169,8 @@ def record(slug,ident,title):
     v=version(slug)
     dates=stamp(publication(slug))
     if slug in revisions:
-        dates+=' · Revised '+stamp(current)
-    tag=edition if slug in revisions or slug=='scent' else 'v1.0.0'
+        dates+=' · Revised '+stamp(modified(slug))
+    tag=edition if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
     bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
     (out/'papers'/(slug+'.bib')).write_text(bib)
     return f'''<div class="by"><a href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
@@ -183,12 +189,14 @@ def notes(slug,ident,title,body):
     data='The source text and revision record are available above. This publication reports no new measurements.'
     if slug in ['transit','handoff']:
         data=f'<a href="/data/{slug}.csv">Results CSV</a> · <a href="/data/{slug}.py">Python script</a> · <a href="/data">Replication instructions</a>. The inputs are synthetic.'
+    elif slug=='scent':
+        data='<a href="/scent-lab">Browser experiment</a> · <a href="/data/ar13.zip">Python and data (ZIP)</a> · <a href="/data#ar13">Replication instructions</a>. All signals are synthetic.'
     elif slug in ['guide','time','light']:
         data='<a href="/models.py">Download Python models</a> for the illustrative calculations.'
     credit='Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing.'
-    if slug in revisions or slug=='scent':
+    if slug in revisions:
         credit+=' First-person passages are edited adaptations of the founder’s reflections.'
-    if slug in ['handoff','transit']:
+    if slug in ['handoff','transit','scent']:
         credit+=' AI also assisted programming and analysis.'
     return f'''{refs}<section class="disclosure"><h2>Publication record</h2><p><strong>Contributions.</strong> {credit} <a href="/muqarrab-ali">Contributor profile</a>.</p>
 <p><strong>Interests.</strong> Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.</p>
@@ -231,7 +239,7 @@ for i,num in enumerate(order):
     slug,kind,cat,typ,title,desc=items[num-1]
     ident=f'AR-{num:02}'
     date=publication(slug)
-    revision=f'<span>Revised {stamp(current)}</span>' if slug in revisions else ''
+    revision=f'<span>Revised {stamp(modified(slug))}</span>' if slug in revisions else ''
     art=f'<canvas aria-hidden="true" data-shape="{kind}"></canvas>'
     m=f'<div class="meta">{cat}<span>{typ}</span></div>'
     home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><div class="paper-date"><time datetime="{date}">{stamp(date)}</time><span>Working draft</span>{revision}</div><span class="txt">Read {typ.lower()} {arrow}</span></a>'
@@ -239,9 +247,12 @@ for i,num in enumerate(order):
     if slug in ('handoff','transit'):
         body=body.replace('<p>{{results}}</p>',results(slug))
     nxt=items[order[(i+1)%len(order)]-1][0]
+    if slug=='scent':
+        body=body.replace('<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="Results by condition"><table class="result-table">').replace('</table>','</table></div>')
+    lab_links='<div class="tools"><a class="download" href="/scent-lab">Run experiment →</a><a href="#results">View results</a><a href="/data/ar13.zip" download>Code and data ↓</a></div>' if slug=='scent' else ''
     abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13) else ''
     page(slug,title,desc,f'''<article class="article"><a class="back" href="/#research">← Research library</a>{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
-    {abstract}<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>{body}
+    {lab_links}{abstract}<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
 home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear search and filters</button></p></section>
 <div class="band"><section class="wrap"><div class="label">Field guide · 13 chapters</div><div class="row"><div><h2>A field guide to the universe</h2><p>Follow light from a distant galaxy, compare clocks in motion and explore how astronomers search for life beyond Earth.</p></div><a class="btn" href="/guide">Read the guide →</a></div></section></div>
@@ -260,7 +271,25 @@ journey=f'''<article class="article journey"><div class="label">Guided reading �
 <p><strong>Scientific evidence</strong> links to observations or published work. The <strong>founder’s perspective</strong> presents Muqarrab Ali’s reflections in edited form. An <strong>open hypothesis</strong> is a possibility we are considering. Some questions about purpose or experience have no agreed test.</p>
 <p>Have a different test in mind? <a href="/debates#feeling">Respond to the open debate on machine feelings</a>.</p></article>'''
 page('journey',journey_title,'Follow seven questions about existence, perception and machine memory, from a wall to the smell of home.',journey,None,'scent')
-page('experiments','Interactive experiments','Adjust speed, distance and redshift to compare clocks, photon energies and the order of events.',Path('content/lab.html').read_text(),'','time')
+def build_scent_lab():
+    from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+    source=Path('studies/ar13')
+    data=out/'data'
+    files=['choices.csv','memories.json','sets.csv','summary.json']
+    for name in files:
+        (data/('ar13-'+name)).write_bytes((source/'run'/name).read_bytes())
+    package=['README.md','simulate.py','verify.py','report.html.in','run/report.html']+['run/'+name for name in files]
+    with ZipFile(data/'ar13.zip','w') as archive:
+        for name in package+['LICENSE','RIGHTS.md']:
+            file=source/name if name in package else Path(name)
+            archive.writestr(ZipInfo(name, (2026,12,29,0,0,0)),file.read_bytes(),compress_type=ZIP_DEFLATED)
+    html=Path('content/scent-lab.html').read_text().replace('REPO',repo)
+    for key,name in [('UI_HASH','scent-lab.js'),('ENGINE_HASH','ar13.js')]:
+        html=html.replace(key,hashlib.sha256((out/name).read_bytes()).hexdigest()[:10])
+    html=html.replace('REFERENCE_JSON',(source/'run/summary.json').read_text())
+    page('scent-lab','Same signal, different memories','Train a model on artificial signals, remove a memory and compare 35,000 decisions in your browser.',html,None,'scent')
+build_scent_lab()
+page('experiments','Interactive experiments','Run a memory simulation, compare clocks and photon energies or explore the order of events.',Path('content/lab.html').read_text(),'','time')
 page('404','Page not found','Return to the library.','<article class="article"><h1>Page not found</h1><a class="btn" href="/">Return home</a></article>')
 for slug,title,desc,shape in [
  ('about','About the journal','Our standards for publication, review and corrections.','mind'),
@@ -281,7 +310,7 @@ title='A field guide to the universe'
 guide=re.sub('<div class="by">.*?</div>',record('guide','AR-G01',title),guide,count=1)
 guide=guide.replace('<div class="end">',notes('guide','AR-G01',title,guide)+'<div class="end">')
 page('guide',title,'Explore light, spacetime, quantum physics and the search for life in 13 chapters with interactive models and primary sources.',guide,'AR-G01','cosmos','Field guide')
-(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{current if slug in updated else initial}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
+(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{modified(slug)}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
 feed=''.join(f'<item><title>{escape(r["title"])}</title><link>{r["url"]}</link><description>{escape(r["desc"])}</description><guid>{r["url"]}</guid><pubDate>{rss_date(r["published"])}</pubDate></item>' for r in sorted(catalog.values(),key=lambda p:p.get('published',''),reverse=True) if r['ident'])
 (out/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Appearinity Research</title><link>{base}/</link><description>Working papers, simulations and open questions</description><atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>{feed}</channel></rss>')
 (out/'catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
