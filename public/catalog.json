@@ -142,6 +142,17 @@
     "published": "2026-12-28",
     "modified": "2026-12-29"
   },
+  "memory": {
+    "title": "When memories matter",
+    "desc": "With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice.",
+    "ident": "AR-14",
+    "kind": "memory",
+    "typ": "Simulation",
+    "url": "https://research.appearinity.com/memory",
+    "version": "1.0",
+    "published": "2026-12-29",
+    "modified": "2026-12-29"
+  },
   "index": {
     "title": "The nature of intelligence",
     "desc": "Explore intelligence, physics and perception through free studies, open debates and reproducible models.",
@@ -165,6 +176,14 @@
     "kind": "scent",
     "typ": "",
     "url": "https://research.appearinity.com/scent-lab"
+  },
+  "memory-lab": {
+    "title": "When memories matter · Interactive lab",
+    "desc": "Rerun three phases on memory, trust and choice in your browser. Compare two saved seeds or generate new results.",
+    "ident": null,
+    "kind": "memory",
+    "typ": "",
+    "url": "https://research.appearinity.com/memory-lab"
   },
   "experiments": {
     "title": "Interactive experiments",

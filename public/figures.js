@@ -30,11 +30,29 @@ function init(canvas){
   }
  }
  return}
- let colors={scent:['#082e39','#72f1d8'],checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
+ let colors={memory:['#172654','#8bd3ff'],scent:['#082e39','#72f1d8'],checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
  let [bg,fg]=colors[kind]||colors.mind;g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.strokeStyle=fg
  const scale=Math.max(w*.46,h*.8)
  g.save();g.translate(w*.53,h*.54);g.rotate(-.24);g.globalAlpha=.72
- if(kind==='scent'){
+ if(kind==='memory'){
+ // Three braided traces for the three AR-14 experiments.
+ for(let j=0;j<3;j++){
+  const a=tau*j/3;
+  g.strokeStyle=['#94dcff','#79ead4','#ffca86'][j];
+  g.fillStyle=g.strokeStyle;
+  for(let n=0;n<44;n++){
+   const v=n/43-.5;
+   g.beginPath();
+   for(let i=0;i<=360;i++){
+    const t=i/360,x=(t-.5)*scale*3.3;
+    const y=scale*(.32*S(t*11+a+v)+.14*v*C(t*18-a)+.055*S(t*24+v));
+    g.lineTo(x,y);
+    if(rnd()<.015){g.globalAlpha=.78;mark(x,y+(rnd()-.5)*33,1.35)}
+   }
+   g.lineWidth=.72;g.globalAlpha=.35;g.stroke()
+  }
+ }
+ }else if(kind==='scent'){
  // Fine overlapping plumes diverge from a single filament.
  for(let j=0;j<126;j++){
   const v=j/125

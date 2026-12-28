@@ -1,0 +1,27 @@
+
+<h1>When memories matter</h1>
+<p>If two experiences have the same payoff, can a positive or negative tag still change a decision? Explore three experiments on memory, trust and the cost of a preference.</p>
+<div class="run">
+<p>Run all three phases here in your browser. Use 14001 for the original experiment, 70421 for the second run or choose a new seed. The two Load buttons show saved results instantly.</p>
+<form class="controls" id="form"><label for="seed">Simulation seed</label><input id="seed" type="number" min="0" max="999999999" required value="14001"><button id="start">Run all phases →</button><button type="button" id="other">New seed</button><button type="button" id="restore">Load 14001</button><button type="button" id="repeat">Load 70421</button></form>
+<div class="row"><div id="status" role="status"></div><small id="decision-count"></small></div><button type="button" id="stop" hidden>Stop run</button><progress id="advance" aria-label="Training progress" hidden max="64" value="0"></progress>
+</div>
+<div id="measures"></div>
+<div aria-hidden="true"><span id="phase-a"></span><span id="phase-b"></span><span id="phase-c"></span></div>
+<div class="tabs" id="tabs" role="group" aria-label="Study phase"></div>
+<section class="panel">
+<div id="pick" role="group" aria-label="Comparison"></div>
+<div class="row"><h2 id="title"></h2><div class="metric"><label id="unit" for="level"></label><select id="level"></select></div></div>
+<p id="description"></p>
+<div id="plot"></div>
+<div class="info" id="takeaway" aria-live="polite"></div>
+<div id="pair"></div>
+</section>
+<details><summary>Read the design and its limits</summary>
+<p>Each run uses 64 separately seeded environments. Each trains small models on 24,000 synthetic examples per learning task. The 95% intervals resample all 64 environments together with their matched controls, 5,000 times. The number of individual decisions does not measure the number of independent experiments.</p>
+<ul><li>A has no memory. B uses uniform memory and average past outcomes. C uses reward information. D adds valence. E adds intensity. F also uses relevance. G uses the F policy with tags randomly reassigned.</li>
+<li>Storage uses a 512-slot cache. Trained estimates of future usefulness affect admission. A decision to inspect a cue counts as an interruption. The toy deadline test charges two ticks to read a possible correction.</li>
+<li>In phase B, each new observation contributes 20% to the recent outcome estimate. Phase C uses a chosen ten-point scale in the choice model. The separate context experiment keeps 90% of the previous state at each step. Decay is imposed by the design.</li>
+<li>These tags are artificial cues. Training makes some cues predictive. A preference can follow from a decision rule. None of the outputs establishes pain, attachment, forgiveness, mood or subjective experience.</li></ul>
+</details>
+<div class="controls"><button id="csv">Download rates · CSV</button><button id="json">Download model and results · JSON</button></div>

@@ -15,6 +15,7 @@ Ali proposed the thought experiments on elementary experience, the last observer
 - [Consciousness and the limits of observation](/consciousness)
 - [A system that studies itself](/loop)
 - [Can a machine remember a scent?](/scent)
+- [When memories matter](/memory)
 - [Debate on experience without change](/debates#change)
 
 ## Affiliation and interests

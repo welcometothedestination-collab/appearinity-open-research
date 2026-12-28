@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'), path=require('node:path'), zlib=require('node:zlib');
+const ar=require('./engine.js');
+const seed=Number(process.argv[2]??14001);
+if(!Number.isInteger(seed)||seed<0||seed>999999999) throw Error('Choose a seed from 0 to 999999999');
+const dir=path.resolve(process.argv[3]||'run');
+fs.mkdirSync(dir,{recursive:true});
+const out=fs.createWriteStream(path.join(dir,'trials.csv.gz'));
+const zip=zlib.createGzip();
+zip.pipe(out);
+zip.write('world,phase,metric,model,condition,step,n,yes,decisions,choices\n');
+const result=ar.run(seed,row=>zip.write(row.join(',')+'\n'));
+zip.end();
+fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(result,null,2)+'\n');
+const lines=['metric,model,condition,step,percent'];
+for(const [key,v] of Object.entries(result.rates)) lines.push(key.replaceAll('/',',')+','+v);
+fs.writeFileSync(path.join(dir,'rates.csv'),lines.join('\n')+'\n');
+console.log(result.counts,result.contrasts);

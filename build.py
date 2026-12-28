@@ -25,19 +25,19 @@ repo='https://github.com/welcometothedestination-collab/appearinity-open-researc
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-edition='v1.2.0'
+edition='v1.3.0'
 pilot='2026-12-29'
 initial='2026-12-24'
 current='2026-12-28'
 revisions={'silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
 def modified(slug):
-    if slug in {'scent','scent-lab','experiments','index','data','debates','about','updates','programs'}:
+    if slug in {'memory','memory-lab','muqarrab-ali','scent','scent-lab','experiments','index','data','debates','about','updates','programs'}:
         return pilot
     return current if slug in updated else initial
 
 def publication(slug):
-    return current if slug=='scent' else initial
+    return pilot if slug=='memory' else current if slug=='scent' else initial
 
 def version(slug):
     return '1.1' if slug in revisions else '1.0'
@@ -52,7 +52,8 @@ items.extend([
  ('consciousness','inner','Mind','Essay','Consciousness and the limits of observation','How do we recognize pain in another person, an animal or a machine? A question about the last observer leads to the problem of other minds.'),
  ('handoff','checks','AI systems','Computational study','Which mistakes survive a passing test?','We compared three test suites on 180 faulty checkout implementations. Only the suite that checked state and permissions detected all six fault types.'),
  ('transit','signal','Astronomy','Simulation','When weighting a signal backfires','In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.'),
- ('scent','scent','AI systems','Simulation','Can a machine remember a scent?','In a simulation of sensory memory, removing one association reduced success from 800 to 349 pairs. A simple lookup matched the trained model.')])
+ ('scent','scent','AI systems','Simulation','Can a machine remember a scent?','In a simulation of sensory memory, removing one association reduced success from 800 to 349 pairs. A simple lookup matched the trained model.'),
+ ('memory','memory','AI systems','Simulation','When memories matter','With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice.')])
 programs={
  'AI systems':('Artificial intelligence','Can an agent preserve a revised instruction, detect a false report and respect the limits of its authority? We study these questions with controlled handoffs and independent checks.'),
  'Mind':('Consciousness and cognition','What can we infer about another system from the outside? We separate the ability to report a state from the question of what that state feels like.'),
@@ -142,7 +143,7 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         meta.update({'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Muqarrab Ali','jobTitle':'Founder','worksFor':company}})
     if ident:
         date=publication(slug)
-        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
+        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent','memory'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
     if slug=='404':
         image=base+'/social/index.jpg'
@@ -170,7 +171,7 @@ def record(slug,ident,title):
     dates=stamp(publication(slug))
     if slug in revisions:
         dates+=' · Revised '+stamp(modified(slug))
-    tag=edition if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
+    tag=edition if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
     bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
     (out/'papers'/(slug+'.bib')).write_text(bib)
     return f'''<div class="by"><a href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
@@ -189,6 +190,8 @@ def notes(slug,ident,title,body):
     data='The source text and revision record are available above. This publication reports no new measurements.'
     if slug in ['transit','handoff']:
         data=f'<a href="/data/{slug}.csv">Results CSV</a> · <a href="/data/{slug}.py">Python script</a> · <a href="/data">Replication instructions</a>. The inputs are synthetic.'
+    elif slug=='memory':
+        data='<a href="/memory-lab">Browser experiment</a> · <a href="/data/ar14.zip">Source and logs (ZIP)</a> · <a href="/data#ar14">Replication instructions</a>. Both runs use synthetic inputs.'
     elif slug=='scent':
         data='<a href="/scent-lab">Browser experiment</a> · <a href="/data/ar13.zip">Python and data (ZIP)</a> · <a href="/data#ar13">Replication instructions</a>. All signals are synthetic.'
     elif slug in ['guide','time','light']:
@@ -196,7 +199,7 @@ def notes(slug,ident,title,body):
     credit='Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing.'
     if slug in revisions:
         credit+=' First-person passages are edited adaptations of the founder’s reflections.'
-    if slug in ['handoff','transit','scent']:
+    if slug in ['handoff','transit','scent','memory']:
         credit+=' AI also assisted programming and analysis.'
     return f'''{refs}<section class="disclosure"><h2>Publication record</h2><p><strong>Contributions.</strong> {credit} <a href="/muqarrab-ali">Contributor profile</a>.</p>
 <p><strong>Interests.</strong> Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.</p>
@@ -247,10 +250,12 @@ for i,num in enumerate(order):
     if slug in ('handoff','transit'):
         body=body.replace('<p>{{results}}</p>',results(slug))
     nxt=items[order[(i+1)%len(order)]-1][0]
-    if slug=='scent':
+    if slug in ('scent','memory'):
         body=body.replace('<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="Results by condition"><table class="result-table">').replace('</table>','</table></div>')
     lab_links='<div class="tools"><a class="download" href="/scent-lab">Run experiment →</a><a href="#results">View results</a><a href="/data/ar13.zip" download>Code and data ↓</a></div>' if slug=='scent' else ''
-    abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13) else ''
+    if slug=='memory':
+        lab_links='<div class="tools"><a class="download" href="/memory-lab">Run all three phases →</a><a href="#results">View results</a><a href="/data/ar14.zip" download>Code and logs ↓</a></div>'
+    abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13,14) else ''
     page(slug,title,desc,f'''<article class="article"><a class="back" href="/#research">← Research library</a>{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
     {lab_links}{abstract}<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
@@ -289,6 +294,8 @@ def build_scent_lab():
     html=html.replace('REFERENCE_JSON',(source/'run/summary.json').read_text())
     page('scent-lab','Same signal, different memories','Train a model on artificial signals, remove a memory and compare 35,000 decisions in your browser.',html,None,'scent')
 build_scent_lab()
+from studies.ar14.build import hosted
+page('memory-lab','When memories matter · Interactive lab','Rerun three phases on memory, trust and choice in your browser. Compare two saved seeds or generate new results.',hosted(out,repo),None,'memory')
 page('experiments','Interactive experiments','Run a memory simulation, compare clocks and photon energies or explore the order of events.',Path('content/lab.html').read_text(),'','time')
 page('404','Page not found','Return to the library.','<article class="article"><h1>Page not found</h1><a class="btn" href="/">Return home</a></article>')
 for slug,title,desc,shape in [

@@ -60,6 +60,59 @@ def validate_lab(tab, seeds=(13001,42001)):
     assert tab.input_value('#seed')=='13001'
 
 
+def validate_memory(tab,seeds=(14001,70421),offline=None):
+    """Exercise all three panels and compare recomputed downloads with the archives."""
+    root=Path('studies/ar14')
+    url=offline or HOST+'memory-lab'
+    tab.goto(url+'#phase-b')
+    assert tab.locator('#tabs button[aria-pressed=true]').inner_text().startswith('14B')
+    tab.click('#repeat')
+    assert tab.input_value('#seed')=='70421'
+    tab.click('#restore')
+    assert tab.input_value('#seed')=='14001'
+    for phase,n in enumerate([3,4,2]):
+        tab.locator('#tabs button').nth(phase).click()
+        assert tab.url.endswith('#phase-'+'abc'[phase])
+        assert tab.locator('#pick button').count()==n
+        for i in range(n):
+            tab.locator('#pick button').nth(i).click()
+            tab.locator('#groups').select_option(index=1)
+            levels=tab.locator('#level option').count()
+            assert levels>=1 and tab.locator('#level').is_disabled()==(levels==1)
+            if levels>1:
+                tab.locator('#level').select_option(index=levels-1)
+            assert tab.locator('#plot .line').count() in (7,3)
+            assert 'NaN' not in tab.inner_text('#plot')
+            for width in (320,390,1280):
+                tab.set_viewport_size({'width':width,'height':900})
+                assert tab.evaluate('document.documentElement.scrollWidth')<=width
+    tab.click('#other')
+    assert tab.input_value('#seed')!='14001'
+    tab.click('#start')
+    tab.click('#stop')
+    assert 'stopped' in tab.inner_text('#status')
+    for seed in seeds:
+        folder=root/('run' if seed==14001 else 'replication')
+        tab.fill('#seed',str(seed))
+        tab.click('#start')
+        tab.wait_for_function("!document.querySelector('#start').disabled",timeout=180000)
+        assert 'All three phases complete' in tab.inner_text('#status'),tab.inner_text('#status')
+        assert str(seed) in tab.inner_text('#decision-count')
+        for ext in ('csv','json'):
+            with tab.expect_download() as d:
+                tab.click('#'+ext)
+            actual=d.value.path().read_text()
+            assert d.value.suggested_filename==f'AR14-{seed}.{ext}'
+            if ext=='csv':
+                assert actual.strip()==(folder/'rates.csv').read_text().strip()
+            else:
+                result=json.loads(actual)
+                expected=json.loads((folder/'summary.json').read_text())
+                for key in ['seed','worlds','counts','rates','contrasts']:
+                    assert result[key]==expected[key],key
+        print('AR-14 browser rates, contrasts and exports verified',seed,flush=True)
+
+
 def validate():
     catalog=json.loads((ROOT/'catalog.json').read_text())
     papers=[s for s in catalog if catalog[s]['ident']]
@@ -77,7 +130,7 @@ def validate():
         assert not soup.select('script[src*="cloudflareinsights.com"]')
         if f.stem=='index':
             cards=soup.select('a.tile')
-            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,14)]
+            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,15)]
             for c in cards:
                 paper=BeautifulSoup((ROOT/(c['href'][1:]+'.html')).read_text(),'html.parser')
                 record=json.loads(paper.select_one('[type="application/ld+json"]').string)
@@ -90,6 +143,10 @@ def validate():
             assert 'Version '+v+',' in (ROOT/'papers'/(f.stem+'.bib')).read_text()
             assert 'version '+v+'.' in soup.select_one('.citation').text
             assert metadata['datePublished']<=metadata['dateModified']
+            if f.stem=='memory':
+                assert metadata['identifier']=='AR-14' and v=='1.0'
+                assert soup.select_one('a[href*="/blob/v1.3.0/content/memory.md"]')
+                assert soup.select_one('a.download[href="/memory-lab"]')
             if f.stem in ('silence','loop','consciousness','scent'):
                 assert metadata['dateModified']==('2026-12-29' if f.stem=='scent' else '2026-12-28')
                 assert v=='1.1'
@@ -114,6 +171,7 @@ def validate():
             path=shutil.copy(ROOT/'data'/(study+'.py'),temp)
             subprocess.run([sys.executable,path],check=True)
             assert Path(path).with_suffix('.csv').read_bytes()==(ROOT/'data'/(study+'.csv')).read_bytes()
+    subprocess.run([sys.executable,'verify.py'],cwd='studies/ar14',check=True)
     subprocess.run([sys.executable,'studies/ar13/verify.py'],check=True)
     subprocess.run([sys.executable,ROOT/'models.py'],check=True)
     print('Links, metadata and calculations valid',flush=True)
@@ -139,12 +197,12 @@ def validate():
         tab.keyboard.press('Escape')
         assert not tab.locator('nav').is_visible()
         tab.locator('[data-topic="AI systems"]').click()
-        assert tab.locator('.tile:visible').count()==4
+        assert tab.locator('.tile:visible').count()==5
         tab.locator('#query').fill('AR-11')
         assert tab.locator('.tile:visible').count()==1
         tab.locator('#query').fill('nonsense')
         tab.locator('#empty button').click()
-        assert tab.locator('.tile:visible').count()==13
+        assert tab.locator('.tile:visible').count()==14
         tab.locator('#query').fill('scent')
         assert tab.locator('.tile:visible').count()==1
         tab.locator('.path-banner').click()
@@ -167,6 +225,7 @@ def validate():
         tab.locator('#trip').select_option('100')
         assert 'Earth' in tab.locator('#tr').inner_text()
         validate_lab(tab)
+        validate_memory(tab)
         assert not errors,errors
         browser.close()
     print('Responsive layouts and controls passed')

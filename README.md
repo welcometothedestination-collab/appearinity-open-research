@@ -8,7 +8,16 @@ Source, papers and reproducible studies for the free research publication of App
 
 [Follow the seven questions](https://research.appearinity.com/journey) from the wall thought experiment to [AR-13](content/scent.md), a synthetic test of how sensory associations affect an agent’s choices. [Run it in your browser](https://research.appearinity.com/scent-lab) or [inspect the code, 35,000 decisions and results](studies/ar13). [D-04](https://research.appearinity.com/debates#feeling) invites competing criteria for attributing experience.
 
-## Reproduce the computational studies
+## AR-14 · When memories matter
+
+[Read the study](https://research.appearinity.com/memory) · [Run all three phases](https://research.appearinity.com/memory-lab) · [Download the offline package](https://research.appearinity.com/data/ar14.zip)
+
+[AR-14 source, methods and logs](studies/ar14) cover two synthetic runs with 5,349,888 decisions each. Open studies/ar14/AR14.html offline or run the following from the repository root with Node.js and Python.
+
+    node studies/ar14/run.js 14001 /tmp/ar14-check
+    python3 studies/ar14/verify.py studies/ar14/run studies/ar14/replication /tmp/ar14-check
+
+## Reproduce the other computational studies
 
 Use Python 3.12 for the reference environment. The studies run offline and use only the standard library. Run from a fresh copy because the scripts regenerate their matching CSVs.
 

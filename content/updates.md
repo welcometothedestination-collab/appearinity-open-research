@@ -1,5 +1,9 @@
 # Publication history
 
+## 29 December 2026 · AR-14 memory, preference and context
+
+[Version 1.3.0](REPO/releases/tag/v1.3.0) adds [When memories matter](/memory), a [three-phase browser experiment](/memory-lab) and [two complete runs](/data#ar14). The paper compares memory retention, attention, reliance, reward conflict and context effects in small synthetic models. The experiment does not establish subjective emotion.
+
 ## 29 December 2026 · AR-13 simulation and results
 
 [Version 1.2.0](REPO/releases/tag/v1.2.0) publishes [AR-13 v1.1](/scent#results), a synthetic pilot with 35,000 recorded decisions. The [browser experiment](/scent-lab) lets readers rerun the pilot, change the seed, inspect a pair and export their results. [Python and data](/data#ar13) include the model, checks and original records. No physical odor samples were tested.

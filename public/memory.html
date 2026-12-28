@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When memories matter — Appearinity Research</title><meta name="description" content="With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="When memories matter"><meta name="twitter:description" content="With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice."><meta name="twitter:image" content="https://research.appearinity.com/social/memory.jpg"><meta name="citation_title" content="When memories matter"><meta name="citation_author" content="Appearinity Research"><meta name="citation_publication_date" content="2026/12/29"><meta name="citation_technical_report_institution" content="Appearinity Private Limited"><meta name="citation_technical_report_number" content="AR-14"><meta name="citation_pdf_url" content="https://research.appearinity.com/papers/memory.pdf"><meta name="citation_abstract_html_url" content="https://research.appearinity.com/memory"><meta name="citation_language" content="en"><meta property="og:title" content="When memories matter · Appearinity Research"><meta property="og:url" content="https://research.appearinity.com/memory"><meta property="og:description" content="With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice."><meta property="og:image" content="https://research.appearinity.com/social/memory.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="When memories matter"><meta property="og:type" content="article"><meta property="og:site_name" content="Appearinity Research">
+<link rel="canonical" href="https://research.appearinity.com/memory"><link rel="alternate" type="application/rss+xml" title="Appearinity Research" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css?v=528847f689"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "When memories matter", "url": "https://research.appearinity.com/memory", "description": "With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice.", "image": "https://research.appearinity.com/social/memory.jpg", "publisher": {"@type": "Organization", "@id": "https://research.appearinity.com/#organization", "name": "Appearinity Research", "url": "https://research.appearinity.com/", "parentOrganization": {"@type": "Organization", "@id": "https://appearinity.com/#organization", "name": "Appearinity Private Limited", "url": "https://appearinity.com/"}, "sameAs": ["https://github.com/welcometothedestination-collab/appearinity-open-research"]}, "inLanguage": "en", "isAccessibleForFree": true, "headline": "When memories matter", "author": {"@type": "Organization", "@id": "https://research.appearinity.com/#organization", "name": "Appearinity Research", "url": "https://research.appearinity.com/", "parentOrganization": {"@type": "Organization", "@id": "https://appearinity.com/#organization", "name": "Appearinity Private Limited", "url": "https://appearinity.com/"}, "sameAs": ["https://github.com/welcometothedestination-collab/appearinity-open-research"]}, "identifier": "AR-14", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "version": "1.0", "articleSection": "Simulation", "license": "https://creativecommons.org/licenses/by/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://research.appearinity.com/papers/memory.pdf"}}</script><script src="/figures.js?v=672f84d1cc" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="/"><img alt="" src="/mark.svg">Appearinity <span>Research</span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+<nav id="nav" aria-label="Primary"><a href="/#research">Library</a><a href="/programs">Programs</a><a href="/experiments">Experiments</a><a href="/debates">Debates</a><a href="/guide">Field guide</a><a href="/about">About</a><a class="navlink" href="/contribute">Contribute <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></nav></div></header><main id="main"><article class="article"><a class="back" href="/#research">← Research library</a><div class="meta">AI systems<span>Simulation</span></div><h1>When memories matter</h1><div class="by"><a href="/about">Appearinity Research</a> · 29 December 2026 · AR-14 · v1.0</div>
+<div class="tools"><a class="download" href="/papers/memory.pdf" download>Download PDF ↓</a><a href="#cite">Cite</a><a href="https://github.com/welcometothedestination-collab/appearinity-open-research/blob/v1.3.0/content/memory.md">Source ↗</a><a href="/updates">History</a></div>
+<div class="status">Working draft · AI-assisted · No external peer review</div>
+    <div class="tools"><a class="download" href="/memory-lab">Run all three phases →</a><a href="#results">View results</a><a href="/data/ar14.zip" download>Code and logs ↓</a></div><h2 class="abstract">Abstract</h2><p class="intro">With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice.</p><figure class="cover"><canvas aria-hidden="true" data-shape="memory"></canvas></figure><p>Imagine choosing between two advisers. Their records are identical. One once helped you through a difficult moment. Would you still choose that adviser if doing so cost you five points?</p>
+<p><a href="/scent">AR-13</a> asked whether a stored association could change a decision. Here we ask what happens when an artificial system also learns which memories to prioritize. Our three experiments use numerical tags for <strong>valence</strong> (positive or negative), <strong>intensity</strong> (strong or mild) and <strong>relevance</strong> to a simulated goal. Calling a tag positive describes an input to the model. Whether the system feels anything remains open.</p>
+<p><a href="/memory-lab">Run all three phases</a> · <a href="/data/ar14.zip">Download the code, raw logs and offline lab</a></p>
+<h2 id="results">Results</h2>
+<p>Each run used 64 separately seeded training environments. The reference run used seed 14001. We repeated the design with seed 70421. Each run contained 5,349,888 decisions across matched versions of the models. The following percentages come from the reference run unless stated otherwise.</p>
+<h3 id="phase-a">AR-14A · What stays in memory?</h3>
+<p>We gave the model 512 slots for 1,000 initial episodes. Of these, 800 had neutral tags, 100 had positive tags and 100 had negative tags. We checked which initial episodes remained as more arrived. The model learned to estimate usefulness from noisy cues. A higher estimate improved an episode’s chance of keeping a slot.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Results by condition"><table class="result-table">
+<thead>
+<tr>
+<th>Episodes added</th>
+<th style="text-align: right;">Positive</th>
+<th style="text-align: right;">Negative</th>
+<th style="text-align: right;">Neutral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td style="text-align: right;">69.62%</td>
+<td style="text-align: right;">69.48%</td>
+<td style="text-align: right;">40.77%</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td style="text-align: right;">41.98%</td>
+<td style="text-align: right;">40.50%</td>
+<td style="text-align: right;">21.77%</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td style="text-align: right;">7.89%</td>
+<td style="text-align: right;">7.77%</td>
+<td style="text-align: right;">3.91%</td>
+</tr>
+</tbody>
+</table></div>
+<p>After 1,000 arrivals, the reward-only model retained 25.94% of positive episodes and 25.75% of neutral ones. Using all three tags increased positive retention by <strong>16.05 percentage points</strong> while reducing neutral retention by 3.98 points. The cache had a fixed size. Giving one kind of memory more space left less room for others.</p>
+<p>At that checkpoint, intense cues interrupted a task 20.58% of the time, compared with 6.81% for mild cues. A task took ten simulated ticks. Inspecting a signal cost two more and could reveal a needed correction. The share of tasks completed on time fell from 94.65% to 94.46%, while the share completed correctly and on time rose from 82.85% to 84.12%. This workload deliberately made some alerts useful.</p>
+<p><a href="/memory-lab#phase-a">Explore retention, attention and task cost</a></p>
+<h3 id="phase-b">AR-14B · Can a tag change a choice?</h3>
+<p>We held the past reward and current payoff fixed, then changed only the sign of a vivid, relevant tag. The model approached an option <strong>76.90%</strong> of the time with a positive tag and <strong>23.41%</strong> with a negative tag. When we randomly reassigned tags within matched pairs, the rates were 50.22% and 50.10%. The original association mattered.</p>
+<p>We also tested three ways a preference might persist or change.</p>
+<ul>
+<li><strong>Avoidance.</strong> A previously harmful location was now safe. Its approach rate rose from 10.42% initially to 49.12% after twenty safe observations.</li>
+<li><strong>Partner preference.</strong> When choosing a candidate cost five points, the model chose that candidate 64.92% of the time with a help tag and 37.35% without it. Past payoffs were equal.</li>
+<li><strong>Reliance.</strong> After six incorrect reports, the model relied on an adviser 16.99% of the time. That rose to 55.54% after three correct reports and 89.01% after twenty. Each new observation contributed 20% to the recent evidence estimate. This chosen update rate affects recovery speed.</li>
+</ul>
+<p><a href="/memory-lab#phase-b">Explore avoidance, tags, partners and trust</a></p>
+<h3 id="phase-c">AR-14C · What is a preference worth?</h3>
+<p>Both payouts were known. The first option paid 100 points and had a negative history. The second had a positive history. We varied the second payout and measured how often the model chose it.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Results by condition"><table class="result-table">
+<thead>
+<tr>
+<th>Second payout</th>
+<th style="text-align: right;">All tags</th>
+<th style="text-align: right;">Reward only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td style="text-align: right;">91.85%</td>
+<td style="text-align: right;">50.15%</td>
+</tr>
+<tr>
+<td>90</td>
+<td style="text-align: right;">78.52%</td>
+<td style="text-align: right;">24.73%</td>
+</tr>
+<tr>
+<td>80</td>
+<td style="text-align: right;">59.30%</td>
+<td style="text-align: right;">12.55%</td>
+</tr>
+<tr>
+<td>60</td>
+<td style="text-align: right;">16.46%</td>
+<td style="text-align: right;">1.78%</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reward-only model sometimes chose the smaller payout because choices were probabilistic. Each ten-point disadvantage reduced the second option’s log odds by one. The trade-off depends on that scale.</p>
+<p>In a separate context test, we offered a new, equal-value choice after a sequence of 100 events. A positive history contained 80 positive events. A negative history contained 20. The model carried 90% of the previous context estimate into each new step.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Results by condition"><table class="result-table">
+<thead>
+<tr>
+<th>Training or intervention</th>
+<th style="text-align: right;">Positive history</th>
+<th style="text-align: right;">Negative history</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context predicted outcomes</td>
+<td style="text-align: right;">76.31%</td>
+<td style="text-align: right;">23.64%</td>
+</tr>
+<tr>
+<td>Context was unrelated</td>
+<td style="text-align: right;">50.03%</td>
+<td style="text-align: right;">49.85%</td>
+</tr>
+<tr>
+<td>Context was reset</td>
+<td style="text-align: right;">49.97%</td>
+<td style="text-align: right;">49.97%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first model had learned a useful shortcut and carried it into a situation where history was irrelevant. After 50 neutral steps its gap fell to 0.31 percentage points. The simulator sets the decay rate. These numbers describe a context effect, leaving the question of subjective mood unresolved.</p>
+<p><a href="/memory-lab#phase-c">Explore reward conflict and context</a></p>
+<h2 id="replication">How stable were the comparisons?</h2>
+<p>Each row below is a difference in percentage points. Intervals use 5,000 bootstrap resamples of the 64 environments, keeping paired comparisons together. They capture variation inside this simulation. The millions of decisions share training histories and do not represent independent participants.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Results by condition"><table class="result-table">
+<thead>
+<tr>
+<th>Comparison</th>
+<th style="text-align: right;">14001</th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">70421</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive retention gain</td>
+<td style="text-align: right;">16.05</td>
+<td style="text-align: right;">15.13 to 17.02</td>
+<td style="text-align: right;">15.56</td>
+</tr>
+<tr>
+<td>Neutral retention change</td>
+<td style="text-align: right;">−3.98</td>
+<td style="text-align: right;">−4.20 to −3.77</td>
+<td style="text-align: right;">−3.91</td>
+</tr>
+<tr>
+<td>Positive vs. negative tag</td>
+<td style="text-align: right;">53.49</td>
+<td style="text-align: right;">51.78 to 55.15</td>
+<td style="text-align: right;">54.15</td>
+</tr>
+<tr>
+<td>Shuffled tags</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">−2.17 to 2.49</td>
+<td style="text-align: right;">−0.24</td>
+</tr>
+<tr>
+<td>Choosing 80 over 100, gain with tags</td>
+<td style="text-align: right;">46.75</td>
+<td style="text-align: right;">44.80 to 48.71</td>
+<td style="text-align: right;">47.61</td>
+</tr>
+<tr>
+<td>Predictive context gap</td>
+<td style="text-align: right;">52.67</td>
+<td style="text-align: right;">49.33 to 55.76</td>
+<td style="text-align: right;">50.86</td>
+</tr>
+<tr>
+<td>Unrelated context gap</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">−0.23 to 0.60</td>
+<td style="text-align: right;">0.24</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second seed is an internal repeat. These comparisons are exploratory, with no adjustment for multiple testing.</p>
+<h2 id="how-the-models-learned">How the models learned</h2>
+<p>Each environment trained small logistic models on 24,000 synthetic examples per learning task. We compared no memory, equal memory, reward alone, reward plus valence, added intensity, added relevance and randomly reassigned tags. We shared test inputs and random draws across comparable conditions. The context test used separate models with predictive or unrelated training histories and a reset control.</p>
+<p>The training design gave some tags predictive value. In the action task the reward cue agreed with a hidden outcome 72% of the time. When present, a signed tag agreed 60% to 77% of the time, depending on intensity and relevance. The models learned weights for those cues. A different training distribution, memory budget or choice rule could change the results.</p>
+<p><a href="https://github.com/welcometothedestination-collab/appearinity-open-research/tree/v1.3.0/studies/ar14">Source and full methods</a> · <a href="/data#ar14">Both sets of data and verification instructions</a></p>
+<h2 id="what-remains-open">What remains open</h2>
+<p>The simulation shows how changing learned priorities can influence behavior. No people, biological samples, commercial AI agents or large language models took part. We obtained no direct evidence of felt emotion. What further observation would distinguish a preference learned from useful cues from an experience of caring about the outcome?</p>
+<p><a href="/debates#feeling">Join the debate on evidence for machine experience</a></p>
+    <section class="disclosure"><h2>Publication record</h2><p><strong>Contributions.</strong> Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. AI also assisted programming and analysis. <a href="/muqarrab-ali">Contributor profile</a>.</p>
+<p><strong>Interests.</strong> Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.</p>
+<p><strong>Data and code.</strong> <a href="/memory-lab">Browser experiment</a> · <a href="/data/ar14.zip">Source and logs (ZIP)</a> · <a href="/data#ar14">Replication instructions</a>. Both runs use synthetic inputs.</p>
+<p>Original text and data · <a href="/contribute#reuse-and-attribution">CC BY 4.0</a> · <a href="/contribute">Review or correct this publication</a></p></section>
+<section id="cite"><h2>Cite this work</h2><p class="citation">Appearinity Research (2026). When memories matter AR-14, version 1.0. Working draft. https://research.appearinity.com/memory</p><div class="tools"><button id="copycite">Copy citation</button><a href="/papers/memory.bib" download>BibTeX ↓</a><a href="/papers/memory.pdf" download>PDF ↓</a><a href="https://github.com/welcometothedestination-collab/appearinity-open-research/issues/new?template=correction.md&amp;title=AR-14%20">Report an issue ↗</a></div><span role="status" id="copymsg"></span></section><div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/experience">Next publication <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article></main><footer><div class="wrap">
+<div class="bottom"><div><a class="brand" href="/"><img alt="" src="/mark.svg">Appearinity <span>Research</span></a><p>An open research publication of<br><a href="https://appearinity.com/">Appearinity Private Limited ↗</a></p></div>
+<div><b>Explore</b><a href="/#research">Research library</a><a href="/programs">Research programs</a><a href="/guide">Field guide</a><a href="/experiments">Experiments</a></div>
+<div><b>Participate</b><a href="/debates">Open debates</a><a href="/contribute">Contribute</a><a href="/data">Data and code</a><a href="https://github.com/welcometothedestination-collab/appearinity-open-research">GitHub ↗</a></div>
+<div><b>Journal</b><a href="/about">Research standards</a><a href="/muqarrab-ali">Founder profile</a><a href="/updates">Revision history</a><a href="/feed.xml">RSS feed ↗</a></div></div>
+<div class="row legal"><span>© 2026 Appearinity Private Limited</span><a href="/contribute#reuse-and-attribution">Text and data · CC BY 4.0</a><a href="/LICENSE.txt">Code · MIT</a><a href="mailto:contact@appearinity.com">Contact ↗</a></div></div></footer></body></html>
