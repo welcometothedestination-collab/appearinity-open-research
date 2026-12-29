@@ -4,6 +4,12 @@
 
 Source, papers and reproducible studies for the free research publication of Appearinity Private Limited. The first edition covers AI systems, cognition, fundamental physics and astronomy. These AI-assisted working drafts have not undergone independent peer review.
 
+## AR-P01 · Could there be nothing?
+
+[Read the featured philosophy essay](https://research.appearinity.com/nothingness) · [Source](content/nothingness.md) · [PDF](public/papers/nothingness.pdf) · [Debate D-05](https://research.appearinity.com/debates#absence)
+
+Follow a five-step thought experiment from an empty hotel to the proposed absence of everything. The essay distinguishes the impossibility of giving testimony from the question of whether anything must exist. The interactive illustration is a reading aid and reports no empirical result.
+
 ## From existence to artificial experience
 
 [Follow the seven questions](https://research.appearinity.com/journey) from the wall thought experiment to [AR-13](content/scent.md), a synthetic test of how sensory associations affect an agent’s choices. [Run it in your browser](https://research.appearinity.com/scent-lab) or [inspect the code, 35,000 decisions and results](studies/ar13). [D-04](https://research.appearinity.com/debates#feeling) invites competing criteria for attributing experience.

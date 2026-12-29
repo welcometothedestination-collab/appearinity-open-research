@@ -153,11 +153,22 @@
     "published": "2026-12-29",
     "modified": "2026-12-29"
   },
+  "nothingness": {
+    "title": "Could there be nothing?",
+    "desc": "The last guest leaves a hotel. Then the last witness disappears. Take away the building, the stars and even space itself. Is an empty state still something?",
+    "ident": "AR-P01",
+    "kind": "absence",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/nothingness",
+    "version": "1.0",
+    "published": "2026-12-30",
+    "modified": "2026-12-30"
+  },
   "index": {
-    "title": "The nature of intelligence",
-    "desc": "Explore intelligence, physics and perception through free studies, open debates and reproducible models.",
+    "title": "Could there be nothing?",
+    "desc": "Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.",
     "ident": null,
-    "kind": "mind",
+    "kind": "absence",
     "typ": "",
     "url": "https://research.appearinity.com/"
   },
@@ -243,7 +254,7 @@
   },
   "programs": {
     "title": "Research programs",
-    "desc": "Explore our work on AI, consciousness, fundamental physics and astronomy.",
+    "desc": "Explore our work on philosophy, consciousness, fundamental physics, astronomy and AI.",
     "ident": null,
     "kind": "cosmos",
     "typ": "",

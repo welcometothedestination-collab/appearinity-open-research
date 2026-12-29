@@ -130,7 +130,8 @@ def validate():
         assert not soup.select('script[src*="cloudflareinsights.com"]')
         if f.stem=='index':
             cards=soup.select('a.tile')
-            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,15)]
+            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,15)]+['AR-P01']
+            assert soup.select_one('.hero .btn')['href']=='/nothingness'
             for c in cards:
                 paper=BeautifulSoup((ROOT/(c['href'][1:]+'.html')).read_text(),'html.parser')
                 record=json.loads(paper.select_one('[type="application/ld+json"]').string)
@@ -143,6 +144,10 @@ def validate():
             assert 'Version '+v+',' in (ROOT/'papers'/(f.stem+'.bib')).read_text()
             assert 'version '+v+'.' in soup.select_one('.citation').text
             assert metadata['datePublished']<=metadata['dateModified']
+            if f.stem=='nothingness':
+                assert metadata['identifier']=='AR-P01' and metadata['datePublished']=='2026-12-30'
+                assert soup.select_one('a[href*="/blob/v1.4.0/content/nothingness.md"]')
+                assert len(soup.select('.hotel .stages li'))==5
             if f.stem=='memory':
                 assert metadata['identifier']=='AR-14' and v=='1.0'
                 assert soup.select_one('a[href*="/blob/v1.3.0/content/memory.md"]')
@@ -202,7 +207,28 @@ def validate():
         assert tab.locator('.tile:visible').count()==1
         tab.locator('#query').fill('nonsense')
         tab.locator('#empty button').click()
-        assert tab.locator('.tile:visible').count()==14
+        assert tab.locator('.tile:visible').count()==15
+        tab.locator('[data-topic="Philosophy"]').click()
+        assert tab.locator('.tile:visible').count()==1
+        assert tab.locator('.tile:visible').get_attribute('href')=='/nothingness'
+        tab.locator('.hero .btn').click()
+        tab.wait_for_url(HOST+'nothingness')
+        for i in range(1,6):
+            assert tab.locator('.hotel').get_attribute('data-step')==str(i)
+            assert tab.locator('.stages li:visible').count()==1
+            assert tab.locator('.stages li').nth(i-1).is_visible()
+            tab.locator('.advance').click()
+        assert tab.locator('.previous').is_disabled()
+        tab.locator('.advance').click()
+        tab.locator('.previous').click()
+        assert tab.locator('.stages li').first.is_visible()
+        tab.emulate_media(media='print')
+        assert tab.locator('.stages li:visible').count()==5
+        tab.emulate_media(media='screen')
+        tab.locator('a[href="/debates#absence"]').click()
+        tab.wait_for_url(HOST+'debates#absence')
+        assert tab.locator('a:has-text("Respond to D-05")').count()==1
+        tab.goto(HOST)
         tab.locator('#query').fill('scent')
         assert tab.locator('.tile:visible').count()==1
         tab.locator('.path-banner').click()

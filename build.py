@@ -25,19 +25,22 @@ repo='https://github.com/welcometothedestination-collab/appearinity-open-researc
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-edition='v1.3.0'
+edition='v1.4.0'
+feature_date='2026-12-30'
 pilot='2026-12-29'
 initial='2026-12-24'
 current='2026-12-28'
 revisions={'silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
 def modified(slug):
+    if slug in {'nothingness','index','updates','programs','about','debates','muqarrab-ali','journey'}:
+        return feature_date
     if slug in {'memory','memory-lab','muqarrab-ali','scent','scent-lab','experiments','index','data','debates','about','updates','programs'}:
         return pilot
     return current if slug in updated else initial
 
 def publication(slug):
-    return pilot if slug=='memory' else current if slug=='scent' else initial
+    return feature_date if slug=='nothingness' else pilot if slug=='memory' else current if slug=='scent' else initial
 
 def version(slug):
     return '1.1' if slug in revisions else '1.0'
@@ -54,7 +57,11 @@ items.extend([
  ('transit','signal','Astronomy','Simulation','When weighting a signal backfires','In a simulation of 12 visits, accurate noise estimates improved signal recovery by 43.59 percentage points. Reversing the estimates reduced it by 34.39 points.'),
  ('scent','scent','AI systems','Simulation','Can a machine remember a scent?','In a simulation of sensory memory, removing one association reduced success from 800 to 349 pairs. A simple lookup matched the trained model.'),
  ('memory','memory','AI systems','Simulation','When memories matter','With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice.')])
+feature_title='Could there be nothing?'
+feature_desc='The last guest leaves a hotel. Then the last witness disappears. Take away the building, the stars and even space itself. Is an empty state still something?'
+items.append(('nothingness','absence','Philosophy','Essay',feature_title,feature_desc))
 programs={
+ 'Philosophy':('Existence and reality','What would remain if every observer disappeared? We examine the difference between what we can know and what must exist, with space for philosophical objections and theological reflection.'),
  'AI systems':('Artificial intelligence','Can an agent preserve a revised instruction, detect a false report and respect the limits of its authority? We study these questions with controlled handoffs and independent checks.'),
  'Mind':('Consciousness and cognition','What can we infer about another system from the outside? We separate the ability to report a state from the question of what that state feels like.'),
  'Physics':('Fundamental physics','We follow light between observers, compare clocks and ask what evidence could distinguish competing accounts of gravity.'),
@@ -171,7 +178,7 @@ def record(slug,ident,title):
     dates=stamp(publication(slug))
     if slug in revisions:
         dates+=' · Revised '+stamp(modified(slug))
-    tag=edition if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
+    tag=edition if slug=='nothingness' else 'v1.3.0' if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
     bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
     (out/'papers'/(slug+'.bib')).write_text(bib)
     return f'''<div class="by"><a href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
@@ -197,6 +204,8 @@ def notes(slug,ident,title,body):
     elif slug in ['guide','time','light']:
         data='<a href="/models.py">Download Python models</a> for the illustrative calculations.'
     credit='Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing.'
+    if slug=='nothingness':
+        credit='Muqarrab Ali proposed the observer-independent hypothesis and the two-point diagram. Appearinity Research is the institutional author. AI assisted in reconstructing, challenging and editing the argument.'
     if slug in revisions:
         credit+=' First-person passages are edited adaptations of the founder’s reflections.'
     if slug in ['handoff','transit','scent','memory']:
@@ -227,12 +236,12 @@ def results(slug):
         chart+='<small>Held-out false alarms per 20,000 trials, in chart order: '+', '.join(r['false_positives'] for r in rows)+'.</small>'
     return f'<figure class="chart"><figcaption>{caption}</figcaption>{chart}</figure>'
 path_banner=f'<a class="path-banner" href="/journey"><span class="label">Guided reading · 7 steps</span><strong>{journey_title}</strong><span class="txt">Explore the path {arrow}</span></a>'
-home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label">Open research journal</div>
-<h1>The nature of<br><em>intelligence.</em></h1>
-<p>We study how physical systems give rise to perception, reasoning and action, from the human mind to artificial agents.</p>
-<div class="actions"><a class="btn" href="#research">Explore research {arrow}</a><a class="txt" href="/experiments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Experiments</a></div></div>
+home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label">Featured essay · Philosophy</div>
+<h1>Could there<br>be <em>nothing?</em></h1>
+<p>The last guest leaves. The hotel disappears. Even space and time are gone. Is an empty state still something?</p>
+<div class="actions"><a class="btn" href="/nothingness">Read the essay {arrow}</a><a class="txt" href="#research">Explore the library ↓</a></div></div>
 <figure class="labart"><canvas id="hero" tabindex="0" aria-label="A rotating mathematical surface made of points. Drag or use the arrow keys to rotate."></canvas><figcaption class="fig">Fig. 01 &nbsp; / &nbsp; Parametric field <button id="motion" aria-label="Pause figure">Ⅱ</button></figcaption></figure></div></div>
-<div class="wrap">{path_banner}</div>
+<div class="wrap"><div class="entryways"><a href="/programs"><b>Explore the universe {arrow}</b><span>Philosophy, physics, astronomy and the mind</span></a><a href="/experiments"><b>Run an experiment {arrow}</b><span>Interactive models of light, time and AI memory</span></a></div>{path_banner}</div>
 <section class="wrap" id="research"><div class="row"><h2>Research library</h2><label class="lookup"><span class="sr">Search papers</span><input id="query" type="search" placeholder="Search publications" autocomplete="off"></label></div><div class="row filter"><div class="options" aria-label="Filter by topic">'''
 for topic in ['All', *programs]:
     home+=f'<button data-topic="{topic}" aria-pressed="{str(topic=="All").lower()}">{topic}</button>'
@@ -240,13 +249,19 @@ home+=f'</div><span id="count" role="status">{len(items)} publications</span></d
 order=range(1,len(items)+1)
 for i,num in enumerate(order):
     slug,kind,cat,typ,title,desc=items[num-1]
-    ident=f'AR-{num:02}'
+    ident='AR-P01' if slug=='nothingness' else f'AR-{num:02}'
     date=publication(slug)
     revision=f'<span>Revised {stamp(modified(slug))}</span>' if slug in revisions else ''
     art=f'<canvas aria-hidden="true" data-shape="{kind}"></canvas>'
     m=f'<div class="meta">{cat}<span>{typ}</span></div>'
     home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><div class="paper-date"><time datetime="{date}">{stamp(date)}</time><span>Working draft</span>{revision}</div><span class="txt">Read {typ.lower()} {arrow}</span></a>'
     body=reading_links(slug,md(slug))
+    if slug=='nothingness':
+        # Keep the complete thought experiment readable on paper and without JavaScript.
+        scene=Path('content/hotel.html').read_text()
+        assert body.count('<ol>')==1
+        body=body.replace('<ol>',scene+'<ol class="stages" aria-live="polite">').replace('</ol>','</ol></section>')
+        art=''
     if slug in ('handoff','transit'):
         body=body.replace('<p>{{results}}</p>',results(slug))
     nxt=items[order[(i+1)%len(order)]-1][0]
@@ -256,8 +271,11 @@ for i,num in enumerate(order):
     if slug=='memory':
         lab_links='<div class="tools"><a class="download" href="/memory-lab">Run all three phases →</a><a href="#results">View results</a><a href="/data/ar14.zip" download>Code and logs ↓</a></div>'
     abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13,14) else ''
-    page(slug,title,desc,f'''<article class="article"><a class="back" href="/#research">← Research library</a>{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
-    {lab_links}{abstract}<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>{body}
+    lead=f'<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>'
+    if slug=='nothingness':
+        lead='<div class="essay-links"><a href="#hotel">Try the thought experiment ↓</a><a href="#model">The hypothesis</a><a href="#debate">Objections</a><a href="#faith">Islamic reflection</a></div>'
+    page(slug,title,desc,f'''<article class="article{' nothingness' if slug=='nothingness' else ''}"><a class="back" href="/#research">← Research library</a>{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
+    {lab_links}{abstract}{lead}{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
 home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear search and filters</button></p></section>
 <div class="band"><section class="wrap"><div class="label">Field guide · 13 chapters</div><div class="row"><div><h2>A field guide to the universe</h2><p>Follow light from a distant galaxy, compare clocks in motion and explore how astronomers search for life beyond Earth.</p></div><a class="btn" href="/guide">Read the guide →</a></div></section></div>
@@ -265,13 +283,14 @@ home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear 
 <a href="/data"><h3>Reproduce a result ↗</h3><p>Run the Python studies and compare your output with our published data.</p></a>
 <a href="/debates"><h3>Challenge an idea ↗</h3><p>Examine a premise, follow the objections and propose a way to settle the question.</p></a>
 <a href="/contribute"><h3>Contribute a study ↗</h3><p>Suggest a protocol, submit a correction or review the source on GitHub.</p></a></div></section>'''
-page('index','The nature of intelligence','Explore intelligence, physics and perception through free studies, open debates and reproducible models.',home)
+page('index',feature_title,'Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.',home,None,'absence')
 rows=''.join(f'<li><a href="{path}"><span class="idx">{i:02}</span><span><b>{label}</b><small>{question}</small></span>{arrow}</a></li>' for i,(path,label,question) in enumerate(steps,1))
 journey=f'''<article class="article journey"><div class="label">Guided reading · 7 steps</div>
 <h1>{journey_title}</h1>
 <p class="intro">Start with a wall, follow a memory into a kitchen and design a test for a machine. Each question takes you to a passage in the research library.</p>
 <a class="btn" href="{steps[0][0]}">Start reading {arrow}</a>
 <ol class="steps">{rows}</ol>
+<p>Follow a different path from the hotel to <a href="/nothingness">the possibility of absolute nothingness</a>.</p>
 <h2>How to read the arguments</h2>
 <p><strong>Scientific evidence</strong> links to observations or published work. The <strong>founder’s perspective</strong> presents Muqarrab Ali’s reflections in edited form. An <strong>open hypothesis</strong> is a possibility we are considering. Some questions about purpose or experience have no agreed test.</p>
 <p>Have a different test in mind? <a href="/debates#feeling">Respond to the open debate on machine feelings</a>.</p></article>'''
@@ -306,12 +325,12 @@ for slug,title,desc,shape in [
  ('muqarrab-ali','Muqarrab Ali','Founder of Appearinity Private Limited and originator of the journal’s research questions.','belief'),
  ('debates','Open questions and debates','Explore competing arguments and propose a response.','loop')]:
     page(slug,title,desc,'<article class="article prose"><div class="label">Appearinity Research</div>'+md(slug)+'</article>',None,shape)
-body='<article class="article prose"><div class="label">Four programs</div><h1>Research programs</h1><p class="intro">How do physical systems represent the world and act on what they learn? Our programs approach this question through computation, philosophy and observation.</p>'
-body+=path_banner
+body='<article class="article prose"><div class="label">Five programs</div><h1>Research programs</h1><p class="intro">What exists, who experiences it and how are the two connected? Follow a question through philosophy, the physical sciences, the study of minds and experiments with artificial intelligence.</p>'
+body+='<p><a href="/nothingness">Featured essay · Could there be nothing? →</a></p>'
 for n,(cat,(name,detail)) in enumerate(programs.items(),1):
     links=''.join(f'<li><a href="/{s}">{escape(h)}</a> · {t}</li>' for s,k,c,t,h,d in items if c==cat)
     body+=f'<section class="program"><div class="label">Program 0{n}</div><h2>{name}</h2><p>{detail}</p><ul>{links}</ul></section>'
-page('programs','Research programs','Explore our work on AI, consciousness, fundamental physics and astronomy.',body+'</article>',None,'cosmos')
+page('programs','Research programs','Explore our work on philosophy, consciousness, fundamental physics, astronomy and AI.',body+'</article>',None,'cosmos')
 guide=render_guide()
 title='A field guide to the universe'
 guide=re.sub('<div class="by">.*?</div>',record('guide','AR-G01',title),guide,count=1)

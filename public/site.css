@@ -230,3 +230,59 @@ pre{background:#111e3a;color:white;padding:20px;border-radius:8px;overflow:auto}
 .result-table tr:nth-child(3) td,.result-table tr:nth-child(4) td{color:#143b9b;font-weight:550}
 @media(max-width:480px){.result-table{font-size:14px}.result-table td,.result-table th{padding:9px 5px}}
 @media print{.result-table{font-size:10pt}.result-table td,.result-table th{padding:5px} .result-table{break-inside:avoid}}
+
+/* Philosophy edition */
+.entryways{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.entryways a{display:grid;gap:4px;padding:26px 0}
+.entryways a+a{padding-left:8%;border-left:1px solid var(--line)}
+.entryways b{font:400 27px/1.2 var(--serif);letter-spacing:-.7px}
+.entryways svg{width:19px;color:var(--blue);vertical-align:middle}
+.entryways span,.dependence figcaption{color:var(--soft);font-size:15px}
+.essay-links{display:flex;gap:10px 20px;flex-wrap:wrap;padding:15px 0;border-block:1px solid var(--line);font-weight:550;color:var(--blue);font-size:14px}
+.nothingness .essay-links+p,.nothingness blockquote p{font:400 clamp(22px,2.3vw,28px)/1.42 var(--serif);letter-spacing:-.45px}
+.nothingness blockquote{break-inside:avoid}
+.dependence{margin:30px 0;break-inside:avoid}
+.relation{display:grid;grid-template-columns:1fr 1.45fr 1fr;text-align:center;padding:26px 5%;background:#eaf0ff;border-radius:12px;color:var(--blue);font-weight:550}
+.relation b{font:italic 36px/1 var(--serif);display:block}
+.relation i{display:block;width:19px;height:19px;border:2px solid currentColor;border-radius:50%;margin:12px auto}
+.relation div:first-child i{background:currentColor}
+.relation span{position:relative;font-size:14px;align-self:start;margin-top:25px}
+.relation span:after,.relation span:before{content:'';position:absolute;top:32px;left:-26%}
+.relation span:after{width:152%;border-top:2px solid}
+.relation span:before{width:11px;height:11px;transform:translateY(-5px) rotate(-45deg);border-top:2px solid;border-left:2px solid}
+.dependence figcaption{padding-top:12px}
+.hotel-screen svg{display:block;width:100%;border-radius:10px 10px 0 0;background:#09132b}
+.hotel-screen g,.hotel-screen svg{transition:opacity .6s,background .6s}
+.hotel[data-step]:not([data-step="1"]) .clerk,.hotel:is([data-step="3"],[data-step="4"],[data-step="5"]) .building,.hotel:is([data-step="4"],[data-step="5"]) .sky{opacity:0}
+.hotel[data-step="5"] svg{background:transparent}
+.step-bar{display:flex;align-items:center;justify-content:space-between;padding:12px;gap:6px;background:#eaf0ff}
+.step-bar button{font-size:15px;min-height:42px;color:var(--blue);font-weight:600;padding:6px 12px;border-radius:6px}
+.step-bar .advance{color:white;background:var(--blue)}
+.step-bar button:disabled{color:var(--soft);cursor:default}
+.step-bar .progress{font:13px monospace}
+@media screen{
+ .hotel[data-step]{border:1px solid var(--line);border-radius:11px}
+ .hotel[data-step] .stages{list-style:none;padding:0 22px;margin:16px 0}
+ .hotel[data-step] li{font-size:17px;line-height:1.55}
+ .hotel[data-step] li:not(.active){display:none}
+}
+@media(max-width:760px){
+ .entryways{grid-template-columns:1fr}
+ .entryways a,.entryways a+a{padding:18px 0;border:0}
+ .entryways a+a{border-top:1px solid var(--line)}
+ .step-bar{padding:8px}
+ .step-bar button{padding:6px;font-size:14px}
+ .step-bar .progress{font-size:12px}
+ .relation{padding:20px 1%;font-size:14px}
+ .relation span{font-size:12px}
+ .hero .actions{gap:16px}
+ .hero .actions a{font-size:14px}
+ .hero .actions .btn{padding:13px 15px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.hotel-screen svg,.hotel-screen g{transition:none}}
+@media print{
+ .hotel-screen,.essay-links{display:none}
+ .dependence figcaption{font-size:10pt}
+ .nothingness blockquote p,.nothingness .essay-links+p{font-size:13pt}
+ .relation{padding-block:10px}
+}

@@ -2,6 +2,18 @@
 
 The positions below grew out of discussions with [Muqarrab Ali](/muqarrab-ali). Each is an edited reconstruction of an argument and its objections. The counterarguments are editorial and have not been attributed to outside reviewers.
 
+## Does absence depend on existence? {#absence}
+
+**D-05 · Open philosophical question**
+
+**Claim.** If absolute absence is a genuine state of reality, it depends on existence even after every witness disappears. The proposed dependence runs in one direction.
+
+**Objection.** Calling absence a state might introduce the very thing the argument needs to prove. A negative statement may be true without a separate object corresponding to it.
+
+**What would move the debate forward?** Does every true claim of absence require something to make it true? Explain whether your answer holds when space, time and all observers are removed.
+
+[Try the last hotel](/nothingness#hotel) · [Examine the diagram](/nothingness#model) · [Respond to D-05](REPO/issues/new?template=argument.md&title=D-05%20) · [View responses](REPO/issues?q=is%3Aissue%20D-05%20in%3Atitle)
+
 ## Can consciousness exist without change? {#change}
 
 **D-01 · Open philosophical question**

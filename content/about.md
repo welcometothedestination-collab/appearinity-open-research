@@ -1,10 +1,10 @@
 # About the journal
 
-Appearinity Research is the research journal of [Appearinity Private Limited](https://appearinity.com/), founded by Muqarrab Ali. We ask how systems represent their surroundings, remember instructions and act on evidence. We also examine the harder question of whether a physical description can account for subjective experience.
+Appearinity Research is the research journal of [Appearinity Private Limited](https://appearinity.com/), founded by Muqarrab Ali. We ask what exists, how we experience the universe and how we can test our ideas about it. We also examine the harder question of whether a physical description can account for subjective experience.
 
 ## What readers will find
 
-Our **Consciousness and cognition** essays examine philosophical questions about perception and experience. Our **AI systems** program proposes tests of agent reliability. Our **Physics and astronomy** notes explain published work and show how to reproduce selected calculations.
+Our **Philosophy** program opens with [Could there be nothing?](/nothingness), a debate about existence without observers. Our **Consciousness and cognition** essays examine philosophical questions about perception and experience. Our **AI systems** program proposes tests of agent reliability. Our **Physics and astronomy** notes explain published work and show how to reproduce selected calculations.
 
 Start with [From existence to artificial experience](/journey), the [field guide to the universe](/guide), the [essay on consciousness](/consciousness) or our [interactive models](/experiments).
 
@@ -26,7 +26,7 @@ Send a correction or research proposal to [contact@appearinity.com](mailto:conta
 
 The [computational studies](/data) report completed runs on synthetic inputs. The [scent memory pilot](/scent#results) uses artificial signals. [AR-14](/memory) asks how learned tags affect choices in three synthetic experiments. The model-switching benchmark and telescope analysis remain proposals. We have no external peer reviews to report for this edition.
 
-Our four programs connect the measurement of physical signals with perception, reasoning and action. [Explore the research programs](/programs), [read the review process](/contribute) or [inspect changes by version](/updates).
+Our five programs connect questions of existence with the study of the universe, the mind and artificial intelligence. [Explore the research programs](/programs), [read the review process](/contribute) or [inspect changes by version](/updates).
 
 ## Privacy
 

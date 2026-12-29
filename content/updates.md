@@ -1,5 +1,9 @@
 # Publication history
 
+## 30 December 2026 · Philosophy of existence
+
+[Version 1.4.0](REPO/releases/tag/v1.4.0) opens a separate philosophy series with [AR-P01 · Could there be nothing?](/nothingness). The essay includes a five-step thought experiment, Muqarrab Ali’s diagram, objections and an Islamic reflection. [D-05](/debates#absence) invites readers to examine the premise of observer-independent dependence.
+
 ## 29 December 2026 · AR-14 memory, preference and context
 
 [Version 1.3.0](REPO/releases/tag/v1.3.0) adds [When memories matter](/memory), a [three-phase browser experiment](/memory-lab) and [two complete runs](/data#ar14). The paper compares memory retention, attention, reliance, reward conflict and context effects in small synthetic models. The experiment does not establish subjective emotion.

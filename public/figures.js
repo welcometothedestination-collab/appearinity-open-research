@@ -30,11 +30,21 @@ function init(canvas){
   }
  }
  return}
- let colors={memory:['#172654','#8bd3ff'],scent:['#082e39','#72f1d8'],checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
+ let colors={absence:['#0c1c47','#bed9ff'],memory:['#172654','#8bd3ff'],scent:['#082e39','#72f1d8'],checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
  let [bg,fg]=colors[kind]||colors.mind;g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.strokeStyle=fg
  const scale=Math.max(w*.46,h*.8)
  g.save();g.translate(w*.53,h*.54);g.rotate(-.24);g.globalAlpha=.72
- if(kind==='memory'){
+ if(kind==='absence'){
+   // The unmarked centre takes its shape from the points surrounding it.
+   const radius=Math.min(w,h)*.29
+   for(let i=0;i<18000;i++){
+    const a=tau*rnd(), r=radius*(1+2.4*Math.pow(rnd(),3)), dot=.35+1.55*rnd()
+    g.globalAlpha=(.3+.6*rnd())*(.66+.34*C(a-.4))
+    mark(r*C(a),r*S(a),dot)
+   }
+   g.globalAlpha=.5
+   for(let i=0;i<7;i++){g.beginPath();g.arc(0,0,radius*(1+i*.08),-.3+i*.35,1.8+i*.58);g.stroke()}
+ }else if(kind==='memory'){
  // Three braided traces for the three AR-14 experiments.
  for(let j=0;j<3;j++){
   const a=tau*j/3;
@@ -169,3 +179,23 @@ window.addEventListener('resize',()=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('nav').classList.contains('open')){closeNav();menu.focus()}
 });
+
+// The ordered list stays readable in print and when scripts are disabled.
+const hotel = $('.hotel');
+if (hotel) {
+ const stages = [...hotel.querySelectorAll('.stages > li')];
+ const back = hotel.querySelector('.previous'), next = hotel.querySelector('.advance');
+ let step = 0;
+ function showStep(i) {
+   step = i;
+   hotel.dataset.step = String(i + 1);
+   stages.forEach((el, n) => el.classList.toggle('active', n === i));
+   hotel.querySelector('.progress').textContent = 'Step ' + (i+1) + ' of ' + stages.length;
+   back.disabled = i === 0;
+   next.textContent = i === stages.length - 1 ? 'Restart ↺' : 'Next →';
+ }
+ back.onclick = () => showStep(Math.max(0, step - 1));
+ next.onclick = () => showStep((step + 1) % stages.length);
+ showStep(0);
+ hotel.querySelector('.hotel-screen').hidden = false;
+}
