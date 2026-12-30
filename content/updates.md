@@ -1,5 +1,9 @@
 # Publication history
 
+## 30 December 2026 · The truthmaker objection
+
+[Version 1.4.1](REPO/releases/tag/v1.4.1) revises [AR-P01 to version 1.1](/nothingness#truthmakers). Two hotel registers illustrate the disputed premise. The article and PDF now state the direction of dependence explicitly in the diagram. The essay remains an open hypothesis.
+
 ## 30 December 2026 · Philosophy of existence
 
 [Version 1.4.0](REPO/releases/tag/v1.4.0) opens a separate philosophy series with [AR-P01 · Could there be nothing?](/nothingness). The essay includes a five-step thought experiment, Muqarrab Ali’s diagram, objections and an Islamic reflection. [D-05](/debates#absence) invites readers to examine the premise of observer-independent dependence.

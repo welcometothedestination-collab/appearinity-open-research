@@ -155,17 +155,17 @@
   },
   "nothingness": {
     "title": "Could there be nothing?",
-    "desc": "The last guest leaves a hotel. Then the last witness disappears. Take away the building, the stars and even space itself. Is an empty state still something?",
+    "desc": "Is absolute nothingness possible? A hotel thought experiment explores whether absence depends on existence, even when no one is there to observe it.",
     "ident": "AR-P01",
     "kind": "absence",
     "typ": "Essay",
     "url": "https://research.appearinity.com/nothingness",
-    "version": "1.0",
+    "version": "1.1",
     "published": "2026-12-30",
     "modified": "2026-12-30"
   },
   "index": {
-    "title": "Could there be nothing?",
+    "title": "Philosophy, the universe and intelligence",
     "desc": "Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.",
     "ident": null,
     "kind": "absence",

@@ -146,8 +146,14 @@ def validate():
             assert metadata['datePublished']<=metadata['dateModified']
             if f.stem=='nothingness':
                 assert metadata['identifier']=='AR-P01' and metadata['datePublished']=='2026-12-30'
-                assert soup.select_one('a[href*="/blob/v1.4.0/content/nothingness.md"]')
+                assert soup.select_one('a[href*="/blob/v1.4.1/content/nothingness.md"]')
                 assert len(soup.select('.hotel .stages li'))==5
+                assert v=='1.1' and metadata['mainEntityOfPage']==metadata['url']
+                assert '/truthmakers/' in ' '.join(metadata['citation'])
+                assert 'B depends on A' in soup.select_one('.relation').text
+                assert soup.select_one('#answer') and soup.select_one('#truthmakers')
+                assert len(soup.select('.crumbs [itemprop="item"]'))==3
+                assert soup.title.text!=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser').title.text
             if f.stem=='memory':
                 assert metadata['identifier']=='AR-14' and v=='1.0'
                 assert soup.select_one('a[href*="/blob/v1.3.0/content/memory.md"]')

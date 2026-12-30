@@ -25,12 +25,12 @@ repo='https://github.com/welcometothedestination-collab/appearinity-open-researc
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-edition='v1.4.0'
+edition='v1.4.1'
 feature_date='2026-12-30'
 pilot='2026-12-29'
 initial='2026-12-24'
 current='2026-12-28'
-revisions={'silence','loop','consciousness','scent'}
+revisions={'nothingness','silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
 def modified(slug):
     if slug in {'nothingness','index','updates','programs','about','debates','muqarrab-ali','journey'}:
@@ -58,7 +58,7 @@ items.extend([
  ('scent','scent','AI systems','Simulation','Can a machine remember a scent?','In a simulation of sensory memory, removing one association reduced success from 800 to 349 pairs. A simple lookup matched the trained model.'),
  ('memory','memory','AI systems','Simulation','When memories matter','With equal payoffs, a model approached a positive cue 76.90% of the time and a negative one 23.41%. Explore three experiments on memory, trust and choice.')])
 feature_title='Could there be nothing?'
-feature_desc='The last guest leaves a hotel. Then the last witness disappears. Take away the building, the stars and even space itself. Is an empty state still something?'
+feature_desc='Is absolute nothingness possible? A hotel thought experiment explores whether absence depends on existence, even when no one is there to observe it.'
 items.append(('nothingness','absence','Philosophy','Essay',feature_title,feature_desc))
 programs={
  'Philosophy':('Existence and reality','What would remain if every observer disappeared? We examine the difference between what we can know and what must exist, with space for philosophical objections and theological reflection.'),
@@ -152,6 +152,16 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         date=publication(slug)
         meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent','memory'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
+    search_title=title
+    if slug=='nothingness':
+        search_title='Could there be nothing? A thought experiment on absolute absence'
+        contributor={'@type':'Person','name':'Muqarrab Ali','url':base+'/muqarrab-ali'}
+        sources=list(dict.fromkeys(a['href'] for a in BeautifulSoup(body,'html.parser').select('ol.refs a[href]')))
+        meta.update({'@id':url+'#article','mainEntityOfPage':url,'articleSection':'Philosophy',
+                     'contributor':contributor,'citation':sources,'isPartOf':{'@type':'WebSite','name':'Appearinity Research','url':base+'/'},
+                     'about':[{'@type':'Thing','name':topic} for topic in ('Absolute nothingness','Existence','Truthmaker maximalism')],
+                     'discussionUrl':base+'/debates#absence'})
+        tags.update({'twitter:title':search_title,'twitter:image:alt':title,'robots':'max-image-preview:large'})
     if slug=='404':
         image=base+'/social/index.jpg'
         meta['image']=image
@@ -161,8 +171,10 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         if ident:
             catalog[slug].update(version=version(slug),published=date,modified=meta['dateModified'])
     og={'title':title+' · Appearinity Research','url':url,'description':desc,'image':image,'image:width':'1200','image:height':'630','image:alt':title,'type':'article' if ident else 'website','site_name':'Appearinity Research'}
+    if slug=='nothingness':
+        og.update({'title':search_title,'article:published_time':date,'article:modified_time':modified(slug),'article:section':'Philosophy'})
     fields=''.join(f'<meta name="{k}" content="{escape(v)}">' for k,v in tags.items())+''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in og.items())
-    (out/(slug+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} — Appearinity Research</title>{fields}
+    (out/(slug+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(search_title)} — Appearinity Research</title>{fields}
 <link rel="canonical" href="{url}"><link rel="alternate" type="application/rss+xml" title="Appearinity Research" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css?v={css_version}"><script type="application/ld+json">{json.dumps(meta,ensure_ascii=False)}</script><script src="/figures.js?v={js_version}" defer></script></head>
 <body>{head}<main id="main">{body}</main>{foot}</body></html>''')
 
@@ -176,7 +188,7 @@ def md(slug):
 def record(slug,ident,title):
     v=version(slug)
     dates=stamp(publication(slug))
-    if slug in revisions:
+    if slug in revisions and modified(slug)!=publication(slug):
         dates+=' · Revised '+stamp(modified(slug))
     tag=edition if slug=='nothingness' else 'v1.3.0' if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
     bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
@@ -206,7 +218,7 @@ def notes(slug,ident,title,body):
     credit='Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing.'
     if slug=='nothingness':
         credit='Muqarrab Ali proposed the observer-independent hypothesis and the two-point diagram. Appearinity Research is the institutional author. AI assisted in reconstructing, challenging and editing the argument.'
-    if slug in revisions:
+    if slug in revisions and slug!='nothingness':
         credit+=' First-person passages are edited adaptations of the founder’s reflections.'
     if slug in ['handoff','transit','scent','memory']:
         credit+=' AI also assisted programming and analysis.'
@@ -251,7 +263,7 @@ for i,num in enumerate(order):
     slug,kind,cat,typ,title,desc=items[num-1]
     ident='AR-P01' if slug=='nothingness' else f'AR-{num:02}'
     date=publication(slug)
-    revision=f'<span>Revised {stamp(modified(slug))}</span>' if slug in revisions else ''
+    revision=f'<span>Revised {stamp(modified(slug))}</span>' if slug in revisions and modified(slug)!=date else ''
     art=f'<canvas aria-hidden="true" data-shape="{kind}"></canvas>'
     m=f'<div class="meta">{cat}<span>{typ}</span></div>'
     home+=f'<a href="/{slug}" class="tile" data-cat="{cat}"><figure>{art}<span class="idx">{ident}</span></figure>{m}<h3>{escape(title)}</h3><p>{escape(desc)}</p><div class="paper-date"><time datetime="{date}">{stamp(date)}</time><span>Working draft</span>{revision}</div><span class="txt">Read {typ.lower()} {arrow}</span></a>'
@@ -271,10 +283,16 @@ for i,num in enumerate(order):
     if slug=='memory':
         lab_links='<div class="tools"><a class="download" href="/memory-lab">Run all three phases →</a><a href="#results">View results</a><a href="/data/ar14.zip" download>Code and logs ↓</a></div>'
     abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13,14) else ''
+    back='<a class="back" href="/#research">← Research library</a>'
     lead=f'<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>'
     if slug=='nothingness':
-        lead='<div class="essay-links"><a href="#hotel">Try the thought experiment ↓</a><a href="#model">The hypothesis</a><a href="#debate">Objections</a><a href="#faith">Islamic reflection</a></div>'
-    page(slug,title,desc,f'''<article class="article{' nothingness' if slug=='nothingness' else ''}"><a class="back" href="/#research">← Research library</a>{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
+        back='<div class="crumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">'
+        for pos,(label,href) in enumerate([('Research library','/#research'),('Philosophy','/programs#philosophy'),('AR-P01','/nothingness')],1):
+            back+=f'<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="{href}"><span itemprop="name">{label}</span></a><meta itemprop="position" content="{pos}"></span>'
+        back+='</div>'
+        lead='<div class="essay-links"><a href="#answer">Short answer</a><a href="#hotel">Try the experiment</a><a href="#model">The hypothesis</a><a href="#truthmakers">The disputed premise</a><a href="#faith">Islamic reflection</a></div>'
+        body+='<div class="tools" id="share" hidden><button type="button" class="download">Share this essay ↗</button><span role="status"></span></div>'
+    page(slug,title,desc,f'''<article class="article{' nothingness' if slug=='nothingness' else ''}">{back}{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
     {lab_links}{abstract}{lead}{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
 home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear search and filters</button></p></section>
@@ -283,7 +301,7 @@ home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear 
 <a href="/data"><h3>Reproduce a result ↗</h3><p>Run the Python studies and compare your output with our published data.</p></a>
 <a href="/debates"><h3>Challenge an idea ↗</h3><p>Examine a premise, follow the objections and propose a way to settle the question.</p></a>
 <a href="/contribute"><h3>Contribute a study ↗</h3><p>Suggest a protocol, submit a correction or review the source on GitHub.</p></a></div></section>'''
-page('index',feature_title,'Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.',home,None,'absence')
+page('index','Philosophy, the universe and intelligence','Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.',home,None,'absence')
 rows=''.join(f'<li><a href="{path}"><span class="idx">{i:02}</span><span><b>{label}</b><small>{question}</small></span>{arrow}</a></li>' for i,(path,label,question) in enumerate(steps,1))
 journey=f'''<article class="article journey"><div class="label">Guided reading · 7 steps</div>
 <h1>{journey_title}</h1>
@@ -329,7 +347,7 @@ body='<article class="article prose"><div class="label">Five programs</div><h1>R
 body+='<p><a href="/nothingness">Featured essay · Could there be nothing? →</a></p>'
 for n,(cat,(name,detail)) in enumerate(programs.items(),1):
     links=''.join(f'<li><a href="/{s}">{escape(h)}</a> · {t}</li>' for s,k,c,t,h,d in items if c==cat)
-    body+=f'<section class="program"><div class="label">Program 0{n}</div><h2>{name}</h2><p>{detail}</p><ul>{links}</ul></section>'
+    body+=f'<section class="program" id="{cat.lower().replace(" ","-")}"><div class="label">Program 0{n}</div><h2>{name}</h2><p>{detail}</p><ul>{links}</ul></section>'
 page('programs','Research programs','Explore our work on philosophy, consciousness, fundamental physics, astronomy and AI.',body+'</article>',None,'cosmos')
 guide=render_guide()
 title='A field guide to the universe'

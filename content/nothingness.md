@@ -4,7 +4,13 @@ Now imagine a second sign.
 
 > Absolutely nothing exists anywhere right now.
 
-What would it take to make that sign true? Start small. Take away one thing at a time. By the end, you will have a way to tell exactly where you agree or disagree with the argument, even if you have never read a page of philosophy.
+What would it take to make that sign true? Start small. Take away one thing at a time. Watch for the moment when “nothing” starts to sound like a thing.
+
+## Is absolute nothingness possible? {#answer}
+
+**The short answer.** A witness cannot truthfully report that absolutely nothing exists where and when they are speaking. Whether there could be no witness and nothing else at all remains open. Muqarrab Ali proposes that even an empty state would depend on existence. The disputed step is whether total absence counts as a state in the first place.
+
+An empty hotel has no guests. A world without observers might still have stars. **Absolute nothingness** means there is nothing of any kind, including space, time and anyone who could notice the difference.
 
 ## The last guest {#hotel}
 
@@ -18,7 +24,7 @@ The first sign can be right because it says nothing about the person who painted
 4. **The stars go out.** Remove matter and light. Even the empty space you may be picturing gives things somewhere to be. A physical vacuum still belongs to a physical world.
 5. **Take away the space itself.** Set aside time, fields, laws and even the darkness you were imagining. If you call what remains an empty state, have you just put something back?
 
-The final step took our [earlier discussion of the last observer](/silence#nothing) in a new direction. We began with a limit on what someone could say. Muqarrab Ali, the founder of Appearinity, wanted to know what would be true if there were nobody left to say it.
+The final step took our [earlier discussion of the last observer](/silence#nothing) in a new direction. We began with a limit on what someone could say. Ali, the founder of Appearinity, wanted to know what would be true if there were nobody left to say it.
 
 ## What a denial gives away {#denial}
 
@@ -35,8 +41,8 @@ We can now draw a modest conclusion. No one could truthfully report, from within
 **Founder’s perspective.** Draw a solid point A for existence. Draw an open circle B for the proposed state of absolute absence. Connect them. Now erase the observer. In Ali’s view, the connection remains. If B is genuinely a way reality could be, it already depends on there being something. A would need no such help from B.
 
 <figure class="dependence">
-<div class="relation" aria-hidden="true"><div><b>A</b><i></i>Existence</div><span>depends on</span><div><b>B</b><i></i>Absence</div></div>
-<figcaption>Read the arrow from B to A. The line joins both ideas. The arrow shows the proposed direction of dependence. No observer appears in the model.</figcaption>
+<div class="relation" aria-hidden="true"><div><b>A</b><i></i>Existence</div><span>B depends on A</span><div><b>B</b><i></i>Absence</div></div>
+<figcaption>In the hypothesis, absence (B) depends on existence (A). The reverse does not follow. The arrow represents a proposed relation, not a physical signal.</figcaption>
 </figure>
 
 **Open hypothesis.** Existence has priority over absence, even without a witness. Here “priority” means that one depends on the other. Asking which came first would already give us a clock in a world from which we had removed time.
@@ -58,6 +64,23 @@ The exchange below reconstructs the discussion in plain English. The objections 
 **The unresolved premise.** Must every true description have something in reality that makes it true? If you accept that requirement even for a claim of total absence, the founder’s argument gains force. If you think a negative statement can be true simply because there are no counterexamples, the argument needs another step.
 
 There is a useful check on the diagram. If the connecting line is literally a feature inside B, then B already contains something. If the line belongs only to our drawing, it shows how we think. The challenge is to explain why the dependence would hold even after we put the drawing away.
+
+## Does every truth need something to make it true? {#truthmakers}
+
+Imagine two hotels with identical registers. Both record zero guests. In one hotel, a traveller slipped past the desk and is asleep upstairs. The signs agree, but only one is accurate. What matters is who is actually in the rooms.
+
+Philosophers use the term *truthmaker* for something in reality that makes a claim true. The view that every truth needs one is called *truthmaker maximalism*. The [Stanford Encyclopedia of Philosophy entry on truthmakers, section 2.1](https://plato.stanford.edu/entries/truthmakers/) discusses the conflict between this view and the possibility of absolute nothingness.
+
+Try holding these two commitments together.
+
+- Every true description of a possible world requires something **in that world** to make it true.
+- There could be a world in which absolutely nothing exists.
+
+If the second description were true of that world, the first commitment would require something there. The two commitments conflict. **That tells us we must give up at least one. It does not tell us which one.**
+
+Ali’s proposal challenges the second. A critic can challenge the first. We can describe an empty world from here without putting our description inside it, just as we can draw a map of an uninhabited island without sending a cartographer to live there. The map explains why a description need not be present. It leaves open whether anything on the island must make the description true.
+
+The hotel and the arrow offer a way to examine this existing debate. The next step for the proposal is to defend the first commitment without assuming in advance that an empty world is impossible.
 
 ## A blank page is still a page {#language}
 

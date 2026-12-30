@@ -17,3 +17,5 @@
   Content-Disposition: attachment
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
+/papers/nothingness.pdf
+  Link: <https://research.appearinity.com/nothingness>; rel="canonical"

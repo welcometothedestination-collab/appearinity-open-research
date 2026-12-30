@@ -199,3 +199,29 @@ if (hotel) {
  showStep(0);
  hotel.querySelector('.hotel-screen').hidden = false;
 }
+
+const share = $('#share');
+if (share) {
+  const link = $('link[rel="canonical"]').href;
+  const message = share.querySelector('[role="status"]');
+  const button = share.querySelector('button');
+  share.hidden = false;
+  if (!navigator.share) button.textContent = 'Copy essay link';
+  button.onclick = async () => {
+    message.textContent = '';
+    if (navigator.share) {
+      try {
+        await navigator.share({title: $('h1').textContent, url: link});
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      message.textContent = 'Essay link copied.';
+    } catch {
+      message.textContent = link;
+    }
+  };
+}

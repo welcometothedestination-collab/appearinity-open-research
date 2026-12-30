@@ -286,3 +286,12 @@ pre{background:#111e3a;color:white;padding:20px;border-radius:8px;overflow:auto}
  .nothingness blockquote p,.nothingness .essay-links+p{font-size:13pt}
  .relation{padding-block:10px}
 }
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--blue);font-size:14px}
+.crumbs>span+span:before{content:' / ';padding-right:8px;color:var(--soft)}
+.crumbs a:hover{text-decoration:underline}
+.crumbs>span:last-child{color:var(--soft)}
+.nothingness .relation span{white-space:nowrap;font-size:clamp(11px,3vw,14px)}
+#share[hidden]{display:none}
+#share button{color:white}
+#share span{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+@media print{.crumbs{display:none}}
