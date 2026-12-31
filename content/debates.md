@@ -2,6 +2,18 @@
 
 The positions below grew out of discussions with [Muqarrab Ali](/muqarrab-ali). Each is an edited reconstruction of an argument and its objections. The counterarguments are editorial and have not been attributed to outside reviewers.
 
+## When does another “why” reveal a gap? {#final-why}
+
+**D-06 · Open philosophical question**
+
+**Claim.** A second question may change the subject from cause to purpose, or from purpose to evidence. An explanation can be complete for one question and leave the others open.
+
+**Objection.** A narrow question can hide an assumption. Explaining the lamp by its circuit leaves open why there is any electricity in the building. Both questions seem causal.
+
+**What would move the debate forward?** Give an answer you consider complete. Name what you held fixed, ask “why?” again and show whether the new question challenges something the first answer depended on.
+
+[Try the library lamp](/final-why#answer) · [Read the essay](/final-why) · [Respond to D-06](REPO/issues/new?template=argument.md&title=D-06%20) · [View responses](REPO/issues?q=is%3Aissue%20D-06%20in%3Atitle)
+
 ## Does absence depend on existence? {#absence}
 
 **D-05 · Open philosophical question**

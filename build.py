@@ -25,7 +25,8 @@ repo='https://github.com/welcometothedestination-collab/appearinity-open-researc
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-edition='v1.4.1'
+edition='v1.5.0'
+why_date='2026-12-31'
 feature_date='2026-12-30'
 pilot='2026-12-29'
 initial='2026-12-24'
@@ -33,13 +34,17 @@ current='2026-12-28'
 revisions={'nothingness','silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
 def modified(slug):
-    if slug in {'nothingness','index','updates','programs','about','debates','muqarrab-ali','journey'}:
+    if slug in {'final-why','index','updates','programs','about','debates','muqarrab-ali'}:
+        return why_date
+    if slug in {'nothingness','journey'}:
         return feature_date
     if slug in {'memory','memory-lab','muqarrab-ali','scent','scent-lab','experiments','index','data','debates','about','updates','programs'}:
         return pilot
     return current if slug in updated else initial
 
 def publication(slug):
+    if slug=='final-why':
+        return why_date
     return feature_date if slug=='nothingness' else pilot if slug=='memory' else current if slug=='scent' else initial
 
 def version(slug):
@@ -60,6 +65,15 @@ items.extend([
 feature_title='Could there be nothing?'
 feature_desc='Is absolute nothingness possible? A hotel thought experiment explores whether absence depends on existence, even when no one is there to observe it.'
 items.append(('nothingness','absence','Philosophy','Essay',feature_title,feature_desc))
+why_title='Is there a final why?'
+why_desc='What would count as a complete explanation? A library lamp leads from reason and consciousness to questions about the Creator, purpose and the Qur’an.'
+items.append(('final-why','spiral','Philosophy','Essay',why_title,why_desc))
+philosophy={
+    'nothingness':('AR-P01','Could there be nothing? A thought experiment on absolute absence',
+        ('Absolute nothingness','Existence','Truthmaker maximalism'),'absence'),
+    'final-why':('AR-P02','Is there a final why? Reason, purpose and the Creator',
+        ('Principle of sufficient reason','Consciousness','Purpose','Islamic philosophy','Fitrah'),'final-why')
+}
 programs={
  'Philosophy':('Existence and reality','What would remain if every observer disappeared? We examine the difference between what we can know and what must exist, with space for philosophical objections and theological reflection.'),
  'AI systems':('Artificial intelligence','Can an agent preserve a revised instruction, detect a false report and respect the limits of its authority? We study these questions with controlled handoffs and independent checks.'),
@@ -153,14 +167,14 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent','memory'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
     search_title=title
-    if slug=='nothingness':
-        search_title='Could there be nothing? A thought experiment on absolute absence'
+    if slug in philosophy:
+        _,search_title,topics,debate=philosophy[slug]
         contributor={'@type':'Person','name':'Muqarrab Ali','url':base+'/muqarrab-ali'}
         sources=list(dict.fromkeys(a['href'] for a in BeautifulSoup(body,'html.parser').select('ol.refs a[href]')))
         meta.update({'@id':url+'#article','mainEntityOfPage':url,'articleSection':'Philosophy',
                      'contributor':contributor,'citation':sources,'isPartOf':{'@type':'WebSite','name':'Appearinity Research','url':base+'/'},
-                     'about':[{'@type':'Thing','name':topic} for topic in ('Absolute nothingness','Existence','Truthmaker maximalism')],
-                     'discussionUrl':base+'/debates#absence'})
+                     'about':[{'@type':'Thing','name':topic} for topic in topics],
+                     'discussionUrl':base+'/debates#'+debate})
         tags.update({'twitter:title':search_title,'twitter:image:alt':title,'robots':'max-image-preview:large'})
     if slug=='404':
         image=base+'/social/index.jpg'
@@ -171,7 +185,7 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         if ident:
             catalog[slug].update(version=version(slug),published=date,modified=meta['dateModified'])
     og={'title':title+' · Appearinity Research','url':url,'description':desc,'image':image,'image:width':'1200','image:height':'630','image:alt':title,'type':'article' if ident else 'website','site_name':'Appearinity Research'}
-    if slug=='nothingness':
+    if slug in philosophy:
         og.update({'title':search_title,'article:published_time':date,'article:modified_time':modified(slug),'article:section':'Philosophy'})
     fields=''.join(f'<meta name="{k}" content="{escape(v)}">' for k,v in tags.items())+''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in og.items())
     (out/(slug+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(search_title)} — Appearinity Research</title>{fields}
@@ -190,7 +204,7 @@ def record(slug,ident,title):
     dates=stamp(publication(slug))
     if slug in revisions and modified(slug)!=publication(slug):
         dates+=' · Revised '+stamp(modified(slug))
-    tag=edition if slug=='nothingness' else 'v1.3.0' if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
+    tag=edition if slug=='final-why' else 'v1.4.1' if slug=='nothingness' else 'v1.3.0' if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
     bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
     (out/'papers'/(slug+'.bib')).write_text(bib)
     return f'''<div class="by"><a href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
@@ -216,6 +230,8 @@ def notes(slug,ident,title,body):
     elif slug in ['guide','time','light']:
         data='<a href="/models.py">Download Python models</a> for the illustrative calculations.'
     credit='Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing.'
+    if slug=='final-why':
+        credit='Muqarrab Ali contributed the questions, the courtroom and circle analogies, and the personal reflections on the Creator. Appearinity Research is the institutional author. AI assisted with drafting, editing and critical responses. The founder’s perspectives are paraphrases.'
     if slug=='nothingness':
         credit='Muqarrab Ali proposed the observer-independent hypothesis and the two-point diagram. Appearinity Research is the institutional author. AI assisted in reconstructing, challenging and editing the argument.'
     if slug in revisions and slug!='nothingness':
@@ -248,11 +264,11 @@ def results(slug):
         chart+='<small>Held-out false alarms per 20,000 trials, in chart order: '+', '.join(r['false_positives'] for r in rows)+'.</small>'
     return f'<figure class="chart"><figcaption>{caption}</figcaption>{chart}</figure>'
 path_banner=f'<a class="path-banner" href="/journey"><span class="label">Guided reading · 7 steps</span><strong>{journey_title}</strong><span class="txt">Explore the path {arrow}</span></a>'
-home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label">Featured essay · Philosophy</div>
-<h1>Could there<br>be <em>nothing?</em></h1>
-<p>The last guest leaves. The hotel disappears. Even space and time are gone. Is an empty state still something?</p>
-<div class="actions"><a class="btn" href="/nothingness">Read the essay {arrow}</a><a class="txt" href="#research">Explore the library ↓</a></div></div>
-<figure class="labart"><canvas id="hero" tabindex="0" aria-label="A rotating mathematical surface made of points. Drag or use the arrow keys to rotate."></canvas><figcaption class="fig">Fig. 01 &nbsp; / &nbsp; Parametric field <button id="motion" aria-label="Pause figure">Ⅱ</button></figcaption></figure></div></div>
+home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label">Featured essay · Philosophy · AR-P02</div>
+<h1>Is there a<br>final <em>why?</em></h1>
+<p>Imagine a book that explains the entire universe. You turn to the last page. Would you still have a question?</p>
+<div class="actions"><a class="btn" href="/final-why">Read the essay {arrow}</a><a class="txt" href="#research">Explore the library ↓</a></div></div>
+<figure class="labart"><canvas id="hero" tabindex="0" aria-label="A spiral of points returning at a different radius on each turn. Drag or use the arrow keys to rotate."></canvas><figcaption class="fig">Fig. 01 &nbsp; / &nbsp; Spiral of inquiry <button id="motion" aria-label="Pause figure">Ⅱ</button></figcaption></figure></div></div>
 <div class="wrap"><div class="entryways"><a href="/programs"><b>Explore the universe {arrow}</b><span>Philosophy, physics, astronomy and the mind</span></a><a href="/experiments"><b>Run an experiment {arrow}</b><span>Interactive models of light, time and AI memory</span></a></div>{path_banner}</div>
 <section class="wrap" id="research"><div class="row"><h2>Research library</h2><label class="lookup"><span class="sr">Search papers</span><input id="query" type="search" placeholder="Search publications" autocomplete="off"></label></div><div class="row filter"><div class="options" aria-label="Filter by topic">'''
 for topic in ['All', *programs]:
@@ -261,7 +277,7 @@ home+=f'</div><span id="count" role="status">{len(items)} publications</span></d
 order=range(1,len(items)+1)
 for i,num in enumerate(order):
     slug,kind,cat,typ,title,desc=items[num-1]
-    ident='AR-P01' if slug=='nothingness' else f'AR-{num:02}'
+    ident=philosophy[slug][0] if slug in philosophy else f'AR-{num:02}'
     date=publication(slug)
     revision=f'<span>Revised {stamp(modified(slug))}</span>' if slug in revisions and modified(slug)!=date else ''
     art=f'<canvas aria-hidden="true" data-shape="{kind}"></canvas>'
@@ -285,14 +301,16 @@ for i,num in enumerate(order):
     abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13,14) else ''
     back='<a class="back" href="/#research">← Research library</a>'
     lead=f'<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>'
-    if slug=='nothingness':
+    if slug in philosophy:
         back='<div class="crumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">'
-        for pos,(label,href) in enumerate([('Research library','/#research'),('Philosophy','/programs#philosophy'),('AR-P01','/nothingness')],1):
+        for pos,(label,href) in enumerate([('Research library','/#research'),('Philosophy','/programs#philosophy'),(ident,'/'+slug)],1):
             back+=f'<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="{href}"><span itemprop="name">{label}</span></a><meta itemprop="position" content="{pos}"></span>'
         back+='</div>'
         lead='<div class="essay-links"><a href="#answer">Short answer</a><a href="#hotel">Try the experiment</a><a href="#model">The hypothesis</a><a href="#truthmakers">The disputed premise</a><a href="#faith">Islamic reflection</a></div>'
+        if slug=='final-why':
+            lead='<div class="essay-links"><a href="#answer">The lamp</a><a href="#reason">Reasons</a><a href="#meaning">Meaning</a><a href="#court">The courtroom</a><a href="#circle">The circle</a><a href="#creator">The Creator</a><a href="#fitrah">Fitrah</a></div>'
         body+='<div class="tools" id="share" hidden><button type="button" class="download">Share this essay ↗</button><span role="status"></span></div>'
-    page(slug,title,desc,f'''<article class="article{' nothingness' if slug=='nothingness' else ''}">{back}{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
+    page(slug,title,desc,f'''<article class="article{' '+slug if slug in philosophy else ''}">{back}{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
     {lab_links}{abstract}{lead}{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
 home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear search and filters</button></p></section>
@@ -301,7 +319,7 @@ home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear 
 <a href="/data"><h3>Reproduce a result ↗</h3><p>Run the Python studies and compare your output with our published data.</p></a>
 <a href="/debates"><h3>Challenge an idea ↗</h3><p>Examine a premise, follow the objections and propose a way to settle the question.</p></a>
 <a href="/contribute"><h3>Contribute a study ↗</h3><p>Suggest a protocol, submit a correction or review the source on GitHub.</p></a></div></section>'''
-page('index','Philosophy, the universe and intelligence','Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.',home,None,'absence')
+page('index','Philosophy, the universe and intelligence','Explore philosophy, physics and intelligence. Begin with a question about the limits of explanation, human curiosity and the Creator.',home,None,'spiral')
 rows=''.join(f'<li><a href="{path}"><span class="idx">{i:02}</span><span><b>{label}</b><small>{question}</small></span>{arrow}</a></li>' for i,(path,label,question) in enumerate(steps,1))
 journey=f'''<article class="article journey"><div class="label">Guided reading · 7 steps</div>
 <h1>{journey_title}</h1>
@@ -344,7 +362,7 @@ for slug,title,desc,shape in [
  ('debates','Open questions and debates','Explore competing arguments and propose a response.','loop')]:
     page(slug,title,desc,'<article class="article prose"><div class="label">Appearinity Research</div>'+md(slug)+'</article>',None,shape)
 body='<article class="article prose"><div class="label">Five programs</div><h1>Research programs</h1><p class="intro">What exists, who experiences it and how are the two connected? Follow a question through philosophy, the physical sciences, the study of minds and experiments with artificial intelligence.</p>'
-body+='<p><a href="/nothingness">Featured essay · Could there be nothing? →</a></p>'
+body+='<p><a href="/final-why">Featured essay · Is there a final why? →</a></p>'
 for n,(cat,(name,detail)) in enumerate(programs.items(),1):
     links=''.join(f'<li><a href="/{s}">{escape(h)}</a> · {t}</li>' for s,k,c,t,h,d in items if c==cat)
     body+=f'<section class="program" id="{cat.lower().replace(" ","-")}"><div class="label">Program 0{n}</div><h2>{name}</h2><p>{detail}</p><ul>{links}</ul></section>'

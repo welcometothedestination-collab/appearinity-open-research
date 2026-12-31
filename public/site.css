@@ -295,3 +295,33 @@ pre{background:#111e3a;color:white;padding:20px;border-radius:8px;overflow:auto}
 #share button{color:white}
 #share span{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
 @media print{.crumbs{display:none}}
+
+/* AR-P02: the library lamp and the two paths */
+.final-why .essay-links+p,.final-why blockquote p{font:400 clamp(22px,2.3vw,28px)/1.42 var(--serif);letter-spacing:-.45px}
+.final-why blockquote p{font-style:italic;color:#183fbe;font-size:34px}
+.final-why h3[id]{scroll-margin-top:26px}
+.lamp-study{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:white;margin:26px 0}
+.lamp-study svg,.paths svg{display:block;width:100%;height:auto}
+.lamp-study summary{cursor:pointer;color:#1b409f;font-weight:600;padding:17px 21px;display:flex;align-items:center;gap:20px;justify-content:space-between;list-style:none}
+.lamp-study summary::-webkit-details-marker{display:none}
+.lamp-study details+details{border-top:1px solid var(--line)}
+.lamp-study summary:after{content:'+';font-size:24px;line-height:1}
+.lamp-study details[open] summary:after{content:'−'}
+.lamp-study summary:hover,.lamp-study details[open]{background:#f0f5ff}
+.lamp-study summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.lamp-study details p{margin:0;padding:0 21px 18px;font-size:17px;line-height:1.65}
+.paths{border-radius:12px;background:#edf3ff;padding:22px 5%;margin:24px 0}
+.paths figcaption{margin-top:14px;color:#354a69;font-size:15px}
+@media print{
+ .final-why .essay-links+p,.final-why blockquote p{font-size:13pt}
+ .lamp-study{overflow:visible;border:0;margin:10pt 0}
+ .lamp-study svg{width:76%;margin:auto;break-after:avoid}
+ .lamp-study summary{padding:6pt 0 1pt;font-size:11pt}
+ .lamp-study summary:after{display:none}
+ .lamp-study details{break-inside:avoid;background:white!important}
+ .lamp-study details::details-content{display:block;content-visibility:visible}
+ .lamp-study details p{font-size:10.8pt;line-height:1.47;padding:2pt 0 6pt}
+ .paths{padding:9pt 5%;margin:10pt 0}
+ .paths svg{max-height:130pt}
+ .paths figcaption{font-size:10pt}
+}

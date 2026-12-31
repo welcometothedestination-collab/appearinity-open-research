@@ -19,3 +19,5 @@
   Content-Type: application/rss+xml; charset=utf-8
 /papers/nothingness.pdf
   Link: <https://research.appearinity.com/nothingness>; rel="canonical"
+/papers/final-why.pdf
+  Link: <https://research.appearinity.com/final-why>; rel="canonical"

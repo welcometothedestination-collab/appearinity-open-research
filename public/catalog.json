@@ -164,11 +164,22 @@
     "published": "2026-12-30",
     "modified": "2026-12-30"
   },
+  "final-why": {
+    "title": "Is there a final why?",
+    "desc": "What would count as a complete explanation? A library lamp leads from reason and consciousness to questions about the Creator, purpose and the Qur’an.",
+    "ident": "AR-P02",
+    "kind": "spiral",
+    "typ": "Essay",
+    "url": "https://research.appearinity.com/final-why",
+    "version": "1.0",
+    "published": "2026-12-31",
+    "modified": "2026-12-31"
+  },
   "index": {
     "title": "Philosophy, the universe and intelligence",
-    "desc": "Explore the universe, existence and intelligence. Begin with a five-step thought experiment about the possibility of absolute nothingness.",
+    "desc": "Explore philosophy, physics and intelligence. Begin with a question about the limits of explanation, human curiosity and the Creator.",
     "ident": null,
-    "kind": "absence",
+    "kind": "spiral",
     "typ": "",
     "url": "https://research.appearinity.com/"
   },

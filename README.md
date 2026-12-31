@@ -4,9 +4,15 @@
 
 Source, papers and reproducible studies for the free research publication of Appearinity Private Limited. The first edition covers AI systems, cognition, fundamental physics and astronomy. These AI-assisted working drafts have not undergone independent peer review.
 
+## AR-P02 · Is there a final why?
+
+[Read the featured essay](https://research.appearinity.com/final-why) · [Source](content/final-why.md) · [PDF](public/papers/final-why.pdf) · [Debate D-06](https://research.appearinity.com/debates#final-why)
+
+A library lamp leads to four different kinds of explanation. The essay explores the search for a foundation, meaning and consciousness, and the founder’s reflections on the Creator and the Qur’an.
+
 ## AR-P01 · Could there be nothing?
 
-[Read the featured philosophy essay](https://research.appearinity.com/nothingness) · [Source](content/nothingness.md) · [PDF](public/papers/nothingness.pdf) · [Debate D-05](https://research.appearinity.com/debates#absence)
+[Read the first philosophy essay](https://research.appearinity.com/nothingness) · [Source](content/nothingness.md) · [PDF](public/papers/nothingness.pdf) · [Debate D-05](https://research.appearinity.com/debates#absence)
 
 Follow a five-step thought experiment from an empty hotel to the proposed absence of everything. The essay distinguishes the impossibility of giving testimony from the question of whether anything must exist. The interactive illustration is a reading aid and reports no empirical result.
 

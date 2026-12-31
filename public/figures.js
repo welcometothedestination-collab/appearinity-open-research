@@ -9,27 +9,43 @@ function init(canvas){
  if(!w||!h)return
  seed=133;g.clearRect(0,0,w,h)
  const mark=(x,y,r)=>g.fillRect(x,y,r,r);
- if(hero){
- const scale=Math.min(w/4.1,h/3.4),ox=w*.515,oy=h*.483
- g.fillStyle='#2a57b239'
- for(let x=10;x<w;x+=24)for(let y=14;y<h;y+=24)mark(x,y,.95)
- g.strokeStyle='#2b54b729';g.lineWidth=.65;
- for(let n of [-1,1]){g.beginPath();g.ellipse(ox,oy,scale*1.87,scale*.72,n*.45,0,tau);g.stroke()}
- for(let i=0;i<3200;i++){let a=rnd()*tau,r=(rnd()+rnd())*1.04;mark(ox+scale*r*1.25*C(a),oy+scale*r*S(a),rnd()*1.4)}
- let ca=C(rot),sa=S(rot)
- for(let j=0;j<224;j++){
-  let v=tau*j/224
-  g.fillStyle=j%7===0?'#08236ecc':'#194ce59c';
-  for(let i=0;i<335;i++){
-   let u=i*tau/335,twist=3*u+2*v,
-   radius=1.12+.46*C(v)+.18*S(twist),z=.56*S(v)+.32*C(3*u+v)+.18*S(2*u)
-   let x=radius*C(u),y=radius*S(u),b=y*ca+z*sa,k=z*ca-y*sa
-   let X=x*.91+b*.414,Y=(-x*.414+b*.91)*.73+k*.39
-   const r=(.84+.35*C(v+u)+.15*S(twist))*scale/126
-   mark(ox+X*scale,oy+Y*scale,Math.max(.58,r))
-  }
+ if(hero||kind==='spiral'){
+   // A widening spiral. Each turn meets the same direction at a new radius.
+   g.save()
+   if(!hero){g.fillStyle='#0d2252';g.fillRect(0,0,w,h)}
+   const size=hero?Math.min(w*.445,h*.48):Math.min(w,h)*.6
+   g.translate(w*(hero ? .51 : .5),h*(hero ? .46 : .5))
+   g.fillStyle=hero?'#2252b840':'#b0caff55'
+   for(let i=0;i<2800;i++){
+     const a=rnd()*tau,r=size*(.35+rnd()*.87)
+     mark(r*C(a),r*S(a),rnd()*1.55)
+   }
+   g.rotate(rot)
+   const turns=3.24*tau
+   for(let j=0;j<94;j++){
+     const offset=j/93-.5
+     g.strokeStyle=hero?(j%9?'#2555e94d':'#102e89a8'):(j%9?'#90caff70':'#effcffd9')
+     g.lineWidth=j%9 ? .68 : 1.08
+     g.beginPath()
+     for(let i=0;i<=640;i++){
+       const t=i/640, a=t*turns, envelope=Math.sin(t*Math.PI)**.45
+       const r=size*(.046+.91*t+offset*envelope*(.15+.09*C(a*2.5+offset*2)))
+       const ang=a+.53*offset*S(a*1.5)*envelope
+       const x=r*C(ang),y=r*S(ang)
+       g.lineTo(x,y)
+       if(j%9===0&&i%8===0)mark(x,y,1.45)
+     }
+     g.stroke()
+   }
+   for(let n=1;n<=3;n++){
+     const r=size*(.046+.91*n*tau/turns)
+     g.beginPath();g.arc(r,0,3.2+n*.65,0,tau)
+     g.fillStyle=hero?'#102d81':'#ffda98';g.fill()
+     g.lineWidth=1.6;g.strokeStyle=hero?'white':'#102d81';g.stroke()
+   }
+   g.restore()
+   return
  }
- return}
  let colors={absence:['#0c1c47','#bed9ff'],memory:['#172654','#8bd3ff'],scent:['#082e39','#72f1d8'],checks:['#14295a','#85caff'],signal:['#ffe9cf','#af4c20'],inner:['#e0e2fb','#693b9e'],mind:['#d8e8ff','#173dbb'],agent:['#131e42','#96c4ff'],space:['#f7e6d8','#ba5024'],time:['#dee3ff','#5043b6'],belief:['#d4ece8','#00796d'],cosmos:['#e5e6ef','#20365e'],water:['#cbeef8','#1369af'],life:['#eeead2','#747026'],loop:['#efdded','#942d72']}
  let [bg,fg]=colors[kind]||colors.mind;g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.strokeStyle=fg
  const scale=Math.max(w*.46,h*.8)

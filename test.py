@@ -130,8 +130,8 @@ def validate():
         assert not soup.select('script[src*="cloudflareinsights.com"]')
         if f.stem=='index':
             cards=soup.select('a.tile')
-            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,15)]+['AR-P01']
-            assert soup.select_one('.hero .btn')['href']=='/nothingness'
+            assert [c.select_one('.idx').text for c in cards]==[f'AR-{n:02}' for n in range(1,15)]+['AR-P01','AR-P02']
+            assert soup.select_one('.hero .btn')['href']=='/final-why'
             for c in cards:
                 paper=BeautifulSoup((ROOT/(c['href'][1:]+'.html')).read_text(),'html.parser')
                 record=json.loads(paper.select_one('[type="application/ld+json"]').string)
@@ -144,6 +144,13 @@ def validate():
             assert 'Version '+v+',' in (ROOT/'papers'/(f.stem+'.bib')).read_text()
             assert 'version '+v+'.' in soup.select_one('.citation').text
             assert metadata['datePublished']<=metadata['dateModified']
+            if f.stem=='final-why':
+                assert metadata['identifier']=='AR-P02' and metadata['datePublished']=='2026-12-31'
+                assert metadata['discussionUrl']==HOST+'debates#final-why'
+                assert soup.select_one('a[href*="/blob/v1.5.0/content/final-why.md"]')
+                assert v=='1.0' and len(soup.select('.lamp-study details'))==4
+                assert soup.select_one('#faith') and soup.select_one('#fitrah')
+                assert 'https://quran.com/30/30' in metadata['citation']
             if f.stem=='nothingness':
                 assert metadata['identifier']=='AR-P01' and metadata['datePublished']=='2026-12-30'
                 assert soup.select_one('a[href*="/blob/v1.4.1/content/nothingness.md"]')
@@ -213,12 +220,21 @@ def validate():
         assert tab.locator('.tile:visible').count()==1
         tab.locator('#query').fill('nonsense')
         tab.locator('#empty button').click()
-        assert tab.locator('.tile:visible').count()==15
+        assert tab.locator('.tile:visible').count()==16
         tab.locator('[data-topic="Philosophy"]').click()
-        assert tab.locator('.tile:visible').count()==1
-        assert tab.locator('.tile:visible').get_attribute('href')=='/nothingness'
+        assert tab.locator('.tile:visible').count()==2
         tab.locator('.hero .btn').click()
-        tab.wait_for_url(HOST+'nothingness')
+        tab.wait_for_url(HOST+'final-why')
+        assert tab.locator('.lamp-study details[open]').count()==1
+        tab.locator('.lamp-study summary').nth(2).click()
+        assert tab.locator('.lamp-study p').nth(2).is_visible()
+        tab.emulate_media(media='print')
+        assert tab.locator('.lamp-study p:visible').count()==4
+        tab.emulate_media(media='screen')
+        tab.locator('a[href="/debates#final-why"]').click()
+        tab.wait_for_url(HOST+'debates#final-why')
+        assert tab.locator('a:has-text("Respond to D-06")').count()==1
+        tab.goto(HOST+'nothingness')
         for i in range(1,6):
             assert tab.locator('.hotel').get_attribute('data-step')==str(i)
             assert tab.locator('.stages li:visible').count()==1

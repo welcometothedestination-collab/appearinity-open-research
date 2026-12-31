@@ -4,7 +4,7 @@ Appearinity Research is the research journal of [Appearinity Private Limited](ht
 
 ## What readers will find
 
-Our **Philosophy** program opens with [Could there be nothing?](/nothingness), a debate about existence without observers. Our **Consciousness and cognition** essays examine philosophical questions about perception and experience. Our **AI systems** program proposes tests of agent reliability. Our **Physics and astronomy** notes explain published work and show how to reproduce selected calculations.
+Our **Philosophy** program opens with [Could there be nothing?](/nothingness), a debate about existence without observers. [Is there a final why?](/final-why) asks what would count as a complete explanation and explores an Islamic perspective on purpose. Our **Consciousness and cognition** essays examine philosophical questions about perception and experience. Our **AI systems** program proposes tests of agent reliability. Our **Physics and astronomy** notes explain published work and show how to reproduce selected calculations.
 
 Start with [From existence to artificial experience](/journey), the [field guide to the universe](/guide), the [essay on consciousness](/consciousness) or our [interactive models](/experiments).
 

@@ -1,5 +1,9 @@
 # Publication history
 
+## 31 December 2026 · Reason, curiosity and the Creator
+
+[Version 1.5.0](REPO/releases/tag/v1.5.0) adds [AR-P02 · Is there a final why?](/final-why). A library lamp illustrates four different questions a reader can ask about a single event. The essay examines the limits of explanation, the meaning of dependence and an Islamic reading of purpose and curiosity. [Debate D-06](/debates#final-why) invites counterexamples.
+
 ## 30 December 2026 · The truthmaker objection
 
 [Version 1.4.1](REPO/releases/tag/v1.4.1) revises [AR-P01 to version 1.1](/nothingness#truthmakers). Two hotel registers illustrate the disputed premise. The article and PDF now state the direction of dependence explicitly in the diagram. The essay remains an open hypothesis.
