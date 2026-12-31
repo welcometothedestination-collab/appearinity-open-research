@@ -325,3 +325,19 @@ pre{background:#111e3a;color:white;padding:20px;border-radius:8px;overflow:auto}
  .paths svg{max-height:130pt}
  .paths figcaption{font-size:10pt}
 }
+
+.archive-link,.entry-links a{color:var(--blue);font:600 15px/1.5 DM,Arial,sans-serif}
+.archive-link{display:inline-block;margin-top:14px}
+.archive-link:hover,.entry-links a:hover{text-decoration:underline}
+.archive .entry-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0 24px}
+.archive-search{margin:32px 0 22px;padding:22px;background:#eef3ff;border:1px solid var(--line);border-radius:12px;font:600 16px/1.55 DM,Arial,sans-serif}
+.archive-search input{display:block;width:100%;border:1px solid #a4b8dc;background:white;color:var(--ink);margin:9px 0;padding:12px;border-radius:6px;cursor:text;font-weight:400}
+#archive-count{font-size:14px;color:var(--soft);font-weight:500}
+.archive .entry{border-top:1px solid var(--line);padding:32px 0 8px;scroll-margin-top:24px}
+.archive .entry h2{font-size:clamp(23px,4vw,32px);margin:12px 0;line-height:1.18}
+.archive .entry h2 a{color:var(--ink);text-decoration:none}
+.archive .entry h2 a:hover{color:var(--blue)}
+.archive .entry p{font-size:17px;margin:12px 0}
+.archive .entry .excerpt{border-left:3px solid var(--blue);padding:6px 0 6px 16px;color:var(--soft)}
+.archive .entry mark{background:#ffebac;color:var(--ink)}
+@media print{.archive-search{display:none}}

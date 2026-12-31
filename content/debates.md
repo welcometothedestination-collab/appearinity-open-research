@@ -81,3 +81,17 @@ The positions below grew out of discussions with [Muqarrab Ali](/muqarrab-ali). 
 **What would move the debate forward?** Describe one observation that would change your confidence in either direction. Give a competing explanation, a control that could distinguish the two and a reason to apply that standard across different kinds of minds.
 
 [AR-14 on learned preferences](/memory#results) · [AR-13 on sensory memory](/scent#results) · [Run the simulation](/scent-lab) · [Respond to D-04](REPO/issues/new?template=argument.md&title=D-04%20) · [View responses](REPO/issues?q=is%3Aissue%20D-04%20in%3Atitle)
+
+## Why doesn’t Earth grow if the ground accelerates upwards? {#earth-radius}
+
+**Physics discussion · An explained puzzle**
+
+Imagine two people on opposite sides of a spherical, nonrotating Earth. Each sets an accelerometer on the floor. Both instruments register about 9.8 m/s² upwards. Their arrows point away from each other. Why does a tape measure wrapped around the equator stay the same length?
+
+**What the instruments measure.** The tape measures circumference. Each accelerometer measures how strongly the floor pushes it away from its own local path of free fall. Release the instrument and it briefly reads close to zero as it falls. Hold it at the same height and the reading returns. The difference is the support from the floor.
+
+**Where the apparent contradiction comes from.** Try releasing a ball beside each person at the same instant. The two balls start to approach one another. Each floor accelerates outwards relative to its nearby falling ball. The two falling balls themselves are getting closer, so the distance between the floors can stay fixed. Adding the two outward readings as if the balls kept a constant separation would miss that change.
+
+**What remains to investigate.** A single reading of weight cannot tell you whether you are standing on Earth or in an accelerating rocket. How far apart would two freely falling test masses have to be, given a particular instrument’s precision and observation time, to detect the small difference in their paths? Specify the precision and the sources of noise before proposing a distance.
+
+[Einstein Online on tidal effects](https://www.einstein-online.info/en/spotlight/geometry_force/) · [Field guide, chapter 6](/guide#h6) · [Suggest a measurement](/contribute)

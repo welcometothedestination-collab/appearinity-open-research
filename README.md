@@ -4,6 +4,12 @@
 
 Source, papers and reproducible studies for the free research publication of Appearinity Private Limited. The first edition covers AI systems, cognition, fundamental physics and astronomy. These AI-assisted working drafts have not undergone independent peer review.
 
+## Full-text archive
+
+[Search the archive](https://research.appearinity.com/archive) · [Plain text](https://research.appearinity.com/full-text.txt) · [JSON](https://research.appearinity.com/full-text.json)
+
+The archive includes the field guide, every paper and the edited discussions. Each record links to the published text. The JSON file includes direct PDF and BibTeX links for publications. The archive is generated from public pages, with reading questions maintained in content/questions.json. Use the linked HTML editions for interactive figures.
+
 ## AR-P02 · Is there a final why?
 
 [Read the featured essay](https://research.appearinity.com/final-why) · [Source](content/final-why.md) · [PDF](public/papers/final-why.pdf) · [Debate D-06](https://research.appearinity.com/debates#final-why)

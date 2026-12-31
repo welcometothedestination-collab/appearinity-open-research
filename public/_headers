@@ -17,7 +17,38 @@
   Content-Disposition: attachment
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
+# Article canonical URLs
+/papers/experience.pdf
+  Link: <https://research.appearinity.com/experience>; rel="canonical"
+/papers/continuity.pdf
+  Link: <https://research.appearinity.com/continuity>; rel="canonical"
+/papers/light.pdf
+  Link: <https://research.appearinity.com/light>; rel="canonical"
+/papers/time.pdf
+  Link: <https://research.appearinity.com/time>; rel="canonical"
+/papers/silence.pdf
+  Link: <https://research.appearinity.com/silence>; rel="canonical"
+/papers/gravity.pdf
+  Link: <https://research.appearinity.com/gravity>; rel="canonical"
+/papers/water.pdf
+  Link: <https://research.appearinity.com/water>; rel="canonical"
+/papers/life.pdf
+  Link: <https://research.appearinity.com/life>; rel="canonical"
+/papers/loop.pdf
+  Link: <https://research.appearinity.com/loop>; rel="canonical"
+/papers/consciousness.pdf
+  Link: <https://research.appearinity.com/consciousness>; rel="canonical"
+/papers/handoff.pdf
+  Link: <https://research.appearinity.com/handoff>; rel="canonical"
+/papers/transit.pdf
+  Link: <https://research.appearinity.com/transit>; rel="canonical"
+/papers/scent.pdf
+  Link: <https://research.appearinity.com/scent>; rel="canonical"
+/papers/memory.pdf
+  Link: <https://research.appearinity.com/memory>; rel="canonical"
 /papers/nothingness.pdf
   Link: <https://research.appearinity.com/nothingness>; rel="canonical"
 /papers/final-why.pdf
   Link: <https://research.appearinity.com/final-why>; rel="canonical"
+/papers/guide.pdf
+  Link: <https://research.appearinity.com/guide>; rel="canonical"

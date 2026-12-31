@@ -241,3 +241,43 @@ if (share) {
     }
   };
 }
+
+const archiveQuery = $('#archive-query');
+if (archiveQuery) {
+ const panel = $('.archive-search');
+ const entries = [...document.querySelectorAll('.archive .entry')];
+ const status = $('#archive-count');
+ fetch('/full-text.json').then(response=>response.json()).then(({records})=>{
+  const byUrl = new Map(records.map(r=>[r.url,r]));
+  const rows = entries.map(el=>{
+   const url = new URL(el.querySelector('h2 a').getAttribute('href'),'https://research.appearinity.com/');
+   const r = byUrl.get(url.href);
+   const passage = r.text.replace(/\s+/g,' ');
+   return {el, passage, index:(el.textContent+' '+passage).toLowerCase().replace(/\s+/g,' ')};
+  });
+  function findText(){
+   const term = archiveQuery.value.trim().toLowerCase().replace(/\s+/g,' ');
+   let hits=0;
+   for(const {el,index,passage} of rows){
+    el.hidden=!index.includes(term);
+    if(el.hidden) continue;
+    hits++;
+    const snippet = el.querySelector('.excerpt');
+    const pos = term ? passage.toLowerCase().indexOf(term) : -1;
+    snippet.hidden = pos<0;
+    if(pos<0) continue;
+    const start=Math.max(0,pos-70), end=Math.min(passage.length,pos+term.length+95);
+    const mark=document.createElement('mark');
+    mark.textContent=passage.slice(pos,pos+term.length);
+    snippet.replaceChildren((start?'…':'')+passage.slice(start,pos),mark,passage.slice(pos+term.length,end)+(end<passage.length?'…':''));
+   }
+   status.textContent=hits ? hits+' of '+rows.length+' entries' : 'No matches. Try a shorter phrase or clear the search.';
+  }
+  archiveQuery.addEventListener('input',findText);
+  findText();
+  panel.hidden=false;
+ }).catch(()=>{
+  panel.textContent='Search unavailable. Open the text edition above and use Find to search every article.';
+  panel.hidden=false;
+ });
+}

@@ -281,5 +281,13 @@
     "version": "1.0",
     "published": "2026-12-24",
     "modified": "2026-12-24"
+  },
+  "archive": {
+    "title": "Research archive",
+    "desc": "Search full articles, study results and unresolved questions across five research programs. Read the discussions or download the complete text.",
+    "ident": null,
+    "kind": "loop",
+    "typ": "",
+    "url": "https://research.appearinity.com/archive"
   }
 }

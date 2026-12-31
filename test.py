@@ -118,6 +118,13 @@ def validate():
     papers=[s for s in catalog if catalog[s]['ident']]
     assert len(ET.parse(ROOT/'sitemap.xml').getroot())==len(catalog)
     assert len(ET.parse(ROOT/'feed.xml').findall('channel/item'))==len(papers)
+    records=json.loads((ROOT/'full-text.json').read_text())['records']
+    by_url={r['url']:r for r in records}
+    assert len(by_url)==len(records)
+    plain=(ROOT/'full-text.txt').read_text()
+    for rec in records:
+        assert rec['title'] in plain and rec['text'] in plain
+    assert 'Chapter 13' in by_url[HOST+'guide']['text']
     for f in ROOT.glob('*.html'):
         soup=BeautifulSoup(f.read_text(),'html.parser')
         assert len(soup.select('h1'))==1,f
@@ -137,7 +144,19 @@ def validate():
                 record=json.loads(paper.select_one('[type="application/ld+json"]').string)
                 assert c.select_one('time')['datetime']==record['datePublished']
                 assert c.select_one('.paper-date span').text=='Working draft'
+        if f.stem=='archive':
+            assert metadata['mainEntity']['numberOfItems']==len(records)==len(soup.select('.entry'))
+        if f.stem=='debates':
+            for heading in soup.select('article h2'):
+                assert by_url[HOST+'debates#'+heading['id']]['title']==heading.get_text(strip=True)
         if f.stem in papers:
+            entry=by_url[metadata['url']]
+            assert entry['title']==metadata['headline']==soup.h1.text==soup.select_one('[name=citation_title]')['content']
+            assert entry['pdf']==soup.select_one('[name=citation_pdf_url]')['content']
+            assert entry['question'] and len(entry['text'])>500
+            if metadata['@type']=='ScholarlyArticle':
+                assert metadata['abstract']==soup.select_one('p.intro').text
+
             assert (ROOT/'papers'/(f.stem+'.pdf')).read_bytes().startswith(b'%PDF')
             assert soup.select_one('meta[name="citation_pdf_url"]')
             v=metadata['version']
@@ -209,6 +228,15 @@ def validate():
                 assert tab.locator('.menu').is_visible()==(width<960),(item['url'],width)
                 if width>=960:
                     assert tab.locator('#nav').evaluate('e=>e.getBoundingClientRect().right<=innerWidth && e.getBoundingClientRect().left>document.querySelector("header .brand").getBoundingClientRect().right'),(item['url'],width)
+        tab.goto(HOST+'archive')
+        tab.fill('#archive-query','truthmaker maximalism')
+        assert tab.locator('#nothingness mark').count()==1
+        tab.fill('#archive-query','two falling balls')
+        assert tab.locator('#debates-earth-radius mark').count()==1
+        tab.fill('#archive-query','_____')
+        assert tab.locator('.entry:visible').count()==0
+        tab.fill('#archive-query','')
+        assert tab.locator('.entry:visible').count()==len(records)
         tab.goto(HOST)
         tab.locator('.menu').click()
         assert tab.locator('nav').is_visible()

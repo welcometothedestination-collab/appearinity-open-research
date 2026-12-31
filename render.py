@@ -22,12 +22,14 @@ def route_local(route):
 def launch(p):
     return p.chromium.launch(executable_path=os.getenv('CHROME_PATH') or shutil.which('google-chrome'))
 
-def render():
+def render(only=None):
     with sync_playwright() as p:
         browser=launch(p)
         tab=browser.new_page(viewport={'width':1200,'height':630}, reduced_motion='reduce')
         tab.route('**/*',route_local)
         for slug,item in json.loads((ROOT/'catalog.json').read_text()).items():
+            if only and slug not in only:
+                continue
             tab.goto(item['url'])
             tab.evaluate('document.fonts.ready')
             if item['ident']:

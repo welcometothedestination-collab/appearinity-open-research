@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import markdown
+from archive import ABSTRACTS, build_archive
 base='https://research.appearinity.com'
 out=Path('public')
 for directory in ("papers","social"):
@@ -34,7 +35,7 @@ current='2026-12-28'
 revisions={'nothingness','silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
 def modified(slug):
-    if slug in {'final-why','index','updates','programs','about','debates','muqarrab-ali'}:
+    if slug in {'archive','final-why','index','updates','programs','about','debates','muqarrab-ali'}:
         return why_date
     if slug in {'nothingness','journey'}:
         return feature_date
@@ -141,7 +142,7 @@ head=f'''<a class="skip" href="#main">Skip to content</a><header><div class="wra
 <nav id="nav" aria-label="Primary"><a href="/#research">Library</a><a href="/programs">Programs</a><a href="/experiments">Experiments</a><a href="/debates">Debates</a><a href="/guide">Field guide</a><a href="/about">About</a><a class="navlink" href="/contribute">Contribute {arrow}</a></nav></div></header>'''
 foot=f'''<footer><div class="wrap">
 <div class="bottom"><div>{brand}<p>An open research publication of<br><a href="https://appearinity.com/">Appearinity Private Limited ↗</a></p></div>
-<div><b>Explore</b><a href="/#research">Research library</a><a href="/programs">Research programs</a><a href="/guide">Field guide</a><a href="/experiments">Experiments</a></div>
+<div><b>Explore</b><a href="/archive">Full-text archive</a><a href="/#research">Research library</a><a href="/programs">Research programs</a><a href="/guide">Field guide</a><a href="/experiments">Experiments</a></div>
 <div><b>Participate</b><a href="/debates">Open debates</a><a href="/contribute">Contribute</a><a href="/data">Data and code</a><a href="{repo}">GitHub ↗</a></div>
 <div><b>Journal</b><a href="/about">Research standards</a><a href="/muqarrab-ali">Founder profile</a><a href="/updates">Revision history</a><a href="/feed.xml">RSS feed ↗</a></div></div>
 <div class="row legal"><span>© 2026 Appearinity Private Limited</span><a href="/contribute#reuse-and-attribution">Text and data · CC BY 4.0</a><a href="/LICENSE.txt">Code · MIT</a><a href="mailto:contact@appearinity.com">Contact ↗</a></div></div></footer>'''
@@ -152,7 +153,7 @@ org={"@type":"Organization","@id":base+"/#organization","name":"Appearinity Rese
      "url":base+"/","parentOrganization":company,"sameAs":[repo]}
 css_version=hashlib.sha256((out/'site.css').read_bytes()).hexdigest()[:10]
 js_version=hashlib.sha256((out/'figures.js').read_bytes()).hexdigest()[:10]
-def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
+def page(slug,title,desc,body,ident=None,kind='mind',typ='',extra=None):
     path='' if slug=='index' else slug
     url=base+'/'+path
     image=base+'/social/'+slug+'.jpg'
@@ -166,13 +167,19 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
         date=publication(slug)
         meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent','memory'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
         tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
+        soup=BeautifulSoup(body,'html.parser')
+        meta.update({'@id':url+'#article','mainEntityOfPage':url,
+                     'isPartOf':{'@type':'WebSite','name':'Appearinity Research','url':base+'/'},
+                     'contributor':{'@type':'Person','name':'Muqarrab Ali','url':base+'/muqarrab-ali'},
+                     'citation':list(dict.fromkeys(a['href'] for a in soup.select('ol.refs a[href],.chapter a[href^="https://"]'))),
+                     'abstract':ABSTRACTS.get(slug,desc)})
+        tags.update({'citation_abstract':meta['abstract'],'robots':'max-image-preview:large'})
+    if extra:
+        meta.update(extra)
     search_title=title
     if slug in philosophy:
         _,search_title,topics,debate=philosophy[slug]
-        contributor={'@type':'Person','name':'Muqarrab Ali','url':base+'/muqarrab-ali'}
-        sources=list(dict.fromkeys(a['href'] for a in BeautifulSoup(body,'html.parser').select('ol.refs a[href]')))
-        meta.update({'@id':url+'#article','mainEntityOfPage':url,'articleSection':'Philosophy',
-                     'contributor':contributor,'citation':sources,'isPartOf':{'@type':'WebSite','name':'Appearinity Research','url':base+'/'},
+        meta.update({'articleSection':'Philosophy',
                      'about':[{'@type':'Thing','name':topic} for topic in topics],
                      'discussionUrl':base+'/debates#'+debate})
         tags.update({'twitter:title':search_title,'twitter:image:alt':title,'robots':'max-image-preview:large'})
@@ -186,8 +193,11 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ=''):
             catalog[slug].update(version=version(slug),published=date,modified=meta['dateModified'])
     og={'title':title+' · Appearinity Research','url':url,'description':desc,'image':image,'image:width':'1200','image:height':'630','image:alt':title,'type':'article' if ident else 'website','site_name':'Appearinity Research'}
     if slug in philosophy:
-        og.update({'title':search_title,'article:published_time':date,'article:modified_time':modified(slug),'article:section':'Philosophy'})
-    fields=''.join(f'<meta name="{k}" content="{escape(v)}">' for k,v in tags.items())+''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in og.items())
+        og.update({'title':search_title})
+    if ident:
+        og.update({'article:published_time':date,'article:modified_time':meta['dateModified'],'article:section':meta['articleSection']})
+    og={k if k.startswith('article:') else 'og:'+k:v for k,v in og.items()}
+    fields=''.join(f'<meta name="{k}" content="{escape(v)}">' for k,v in tags.items())+''.join(f'<meta property="{prop}" content="{escape(v)}">' for prop,v in og.items())
     (out/(slug+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(search_title)} — Appearinity Research</title>{fields}
 <link rel="canonical" href="{url}"><link rel="alternate" type="application/rss+xml" title="Appearinity Research" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css?v={css_version}"><script type="application/ld+json">{json.dumps(meta,ensure_ascii=False)}</script><script src="/figures.js?v={js_version}" defer></script></head>
 <body>{head}<main id="main">{body}</main>{foot}</body></html>''')
@@ -270,7 +280,7 @@ home=f'''<div class="hero"><div class="wrap"><div class="copy"><div class="label
 <div class="actions"><a class="btn" href="/final-why">Read the essay {arrow}</a><a class="txt" href="#research">Explore the library ↓</a></div></div>
 <figure class="labart"><canvas id="hero" tabindex="0" aria-label="A spiral of points returning at a different radius on each turn. Drag or use the arrow keys to rotate."></canvas><figcaption class="fig">Fig. 01 &nbsp; / &nbsp; Spiral of inquiry <button id="motion" aria-label="Pause figure">Ⅱ</button></figcaption></figure></div></div>
 <div class="wrap"><div class="entryways"><a href="/programs"><b>Explore the universe {arrow}</b><span>Philosophy, physics, astronomy and the mind</span></a><a href="/experiments"><b>Run an experiment {arrow}</b><span>Interactive models of light, time and AI memory</span></a></div>{path_banner}</div>
-<section class="wrap" id="research"><div class="row"><h2>Research library</h2><label class="lookup"><span class="sr">Search papers</span><input id="query" type="search" placeholder="Search publications" autocomplete="off"></label></div><div class="row filter"><div class="options" aria-label="Filter by topic">'''
+<section class="wrap" id="research"><div class="row"><h2>Research library</h2><label class="lookup"><span class="sr">Search papers</span><input id="query" type="search" placeholder="Search publications" autocomplete="off"></label></div><a class="archive-link" href="/archive">Search full articles and open questions →</a><div class="row filter"><div class="options" aria-label="Filter by topic">'''
 for topic in ['All', *programs]:
     home+=f'<button data-topic="{topic}" aria-pressed="{str(topic=="All").lower()}">{topic}</button>'
 home+=f'</div><span id="count" role="status">{len(items)} publications</span></div><div class="grid">'
@@ -298,9 +308,10 @@ for i,num in enumerate(order):
     lab_links='<div class="tools"><a class="download" href="/scent-lab">Run experiment →</a><a href="#results">View results</a><a href="/data/ar13.zip" download>Code and data ↓</a></div>' if slug=='scent' else ''
     if slug=='memory':
         lab_links='<div class="tools"><a class="download" href="/memory-lab">Run all three phases →</a><a href="#results">View results</a><a href="/data/ar14.zip" download>Code and logs ↓</a></div>'
-    abstract='<h2 class="abstract">Abstract</h2>' if num in (2,8,11,12,13,14) else ''
+    abstract='<h2 class="abstract">Abstract</h2>' if slug in ABSTRACTS else ''
     back='<a class="back" href="/#research">← Research library</a>'
-    lead=f'<p class="intro">{escape(desc)}</p><figure class="cover">{art}</figure>'
+    lead=f'<p class="intro">{escape(ABSTRACTS.get(slug,desc))}</p>'
+    cover=f'<figure class="cover">{art}</figure>'
     if slug in philosophy:
         back='<div class="crumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">'
         for pos,(label,href) in enumerate([('Research library','/#research'),('Philosophy','/programs#philosophy'),(ident,'/'+slug)],1):
@@ -310,8 +321,9 @@ for i,num in enumerate(order):
         if slug=='final-why':
             lead='<div class="essay-links"><a href="#answer">The lamp</a><a href="#reason">Reasons</a><a href="#meaning">Meaning</a><a href="#court">The courtroom</a><a href="#circle">The circle</a><a href="#creator">The Creator</a><a href="#fitrah">Fitrah</a></div>'
         body+='<div class="tools" id="share" hidden><button type="button" class="download">Share this essay ↗</button><span role="status"></span></div>'
+        cover=''
     page(slug,title,desc,f'''<article class="article{' '+slug if slug in philosophy else ''}">{back}{m}<h1>{escape(title)}</h1>{record(slug,ident,title)}
-    {lab_links}{abstract}{lead}{body}
+    {abstract}{lead}{lab_links}{cover}{body}
     {notes(slug,ident,title,body)}<div class="end"><a class="txt" href="/#research">← All research</a><a class="txt" href="/{nxt}">Next publication {arrow}</a></div></article>''',ident,kind,typ)
 home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear search and filters</button></p></section>
 <div class="band"><section class="wrap"><div class="label">Field guide · 13 chapters</div><div class="row"><div><h2>A field guide to the universe</h2><p>Follow light from a distant galaxy, compare clocks in motion and explore how astronomers search for life beyond Earth.</p></div><a class="btn" href="/guide">Read the guide →</a></div></section></div>
@@ -372,7 +384,12 @@ title='A field guide to the universe'
 guide=re.sub('<div class="by">.*?</div>',record('guide','AR-G01',title),guide,count=1)
 guide=guide.replace('<div class="end">',notes('guide','AR-G01',title,guide)+'<div class="end">')
 page('guide',title,'Explore light, spacetime, quantum physics and the search for life in 13 chapters with interactive models and primary sources.',guide,'AR-G01','cosmos','Field guide')
-(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{modified(slug)}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
+build_archive(out,catalog,base,page)
+header=out/'_headers'
+common=header.read_text().split('# Article canonical URLs')[0].rstrip()
+header.write_text(common+'\n# Article canonical URLs\n'+''.join(
+    f'/papers/{slug}.pdf\n  Link: <{r["url"]}>; rel="canonical"\n' for slug,r in catalog.items() if r['ident']))
+(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{max(why_date,modified(slug)) if p["ident"] else modified(slug)}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
 feed=''.join(f'<item><title>{escape(r["title"])}</title><link>{r["url"]}</link><description>{escape(r["desc"])}</description><guid>{r["url"]}</guid><pubDate>{rss_date(r["published"])}</pubDate></item>' for r in sorted(catalog.values(),key=lambda p:p.get('published',''),reverse=True) if r['ident'])
 (out/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Appearinity Research</title><link>{base}/</link><description>Working papers, simulations and open questions</description><atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>{feed}</channel></rss>')
 (out/'catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
