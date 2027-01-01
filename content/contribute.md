@@ -2,6 +2,8 @@
 
 A useful contribution can be as small as one counterexample. All articles, code and data on this site are free to read and download. You can participate without a GitHub account by emailing [contact@appearinity.com](mailto:contact@appearinity.com).
 
+[Review a working paper](/review) or [submit a public review report](REPO/issues/new?template=academic-review.md).
+
 ## Challenge an argument
 
 Pick an [open debate](/debates). Identify the premise you question, give the strongest reason for your objection and explain what observation or argument could change your view. [Open an argument on GitHub](REPO/issues/new?template=argument.md) or [browse existing contributions](REPO/issues).

@@ -1,5 +1,9 @@
 # Publication history
 
+## 1 January 2027 · Open call for independent review
+
+[Version 1.7.0](REPO/releases/tag/v1.7.0) opens [independent review](/review) of AR-13 and AR-14. Each paper now links directly to a PDF alongside its article page. Earlier PDF links remain available. No conclusions or study data changed.
+
 ## 31 December 2026 · Full-text archive
 
 [Version 1.6.0](REPO/releases/tag/v1.6.0) brings the publications, their questions and the edited discussions into a [searchable archive](/archive). The [text edition](/full-text.txt) includes all 13 guide chapters. Six studies and proposals now open with expanded abstracts. The new [gravity discussion](/debates#earth-radius) explains how two observers can measure outward acceleration while Earth’s radius stays constant. This edition leaves the experimental results unchanged.

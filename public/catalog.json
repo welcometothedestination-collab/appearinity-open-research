@@ -215,6 +215,14 @@
     "typ": "",
     "url": "https://research.appearinity.com/experiments"
   },
+  "review": {
+    "title": "Independent review",
+    "desc": "Review the AR-13 and AR-14 simulations, check the evidence or challenge an argument. Find the methods, logs and report form.",
+    "ident": null,
+    "kind": "checks",
+    "typ": "",
+    "url": "https://research.appearinity.com/review"
+  },
   "about": {
     "title": "About the journal",
     "desc": "Our standards for publication, review and corrections.",

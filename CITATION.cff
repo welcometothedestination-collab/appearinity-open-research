@@ -3,8 +3,8 @@ message: "Use this reference for the software. Cite individual papers using thei
 title: "Appearinity Open Research"
 authors:
   - name: "Appearinity Research"
-version: "1.6.0"
-date-released: 2026-12-31
+version: "1.7.0"
+date-released: 2027-01-01
 url: "https://research.appearinity.com/"
 repository-code: "https://github.com/welcometothedestination-collab/appearinity-open-research"
 license: MIT

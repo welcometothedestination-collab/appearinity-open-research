@@ -153,6 +153,12 @@ def validate():
             entry=by_url[metadata['url']]
             assert entry['title']==metadata['headline']==soup.h1.text==soup.select_one('[name=citation_title]')['content']
             assert entry['pdf']==soup.select_one('[name=citation_pdf_url]')['content']
+            assert entry['pdf']==metadata['url']+'.pdf'==metadata['encoding']['contentUrl']
+            assert soup.select_one('.citation_author').get_text(strip=True)==soup.select_one('[name=citation_author]')['content']
+            pdf=ROOT/(f.stem+'.pdf')
+            assert 0<pdf.stat().st_size<5_000_000
+            assert pdf.read_bytes()==(ROOT/'papers'/pdf.name).read_bytes()
+            assert soup.select_one(f'a[href="/{pdf.name}"]')
             assert entry['question'] and len(entry['text'])>500
             if metadata['@type']=='ScholarlyArticle':
                 assert metadata['abstract']==soup.select_one('p.intro').text

@@ -4,6 +4,10 @@
 
 Source, papers and reproducible studies for the free research publication of Appearinity Private Limited. The first edition covers AI systems, cognition, fundamental physics and astronomy. These AI-assisted working drafts have not undergone independent peer review.
 
+## Open call for independent review
+
+We invite reports on the controls, statistical analysis and interpretation of AR-13 and AR-14. Read the [review questions and independence criteria](https://research.appearinity.com/review), [file a public report](https://github.com/welcometothedestination-collab/appearinity-open-research/issues/new?template=academic-review.md) or email contact@appearinity.com. Both studies remain working drafts.
+
 ## Full-text archive
 
 [Search the archive](https://research.appearinity.com/archive) · [Plain text](https://research.appearinity.com/full-text.txt) · [JSON](https://research.appearinity.com/full-text.json)

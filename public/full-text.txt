@@ -7,7 +7,7 @@ https://creativecommons.org/licenses/by/4.0/
 AR-P02 · Is there a final why?
 https://research.appearinity.com/final-why
 2026-12-31 · v1.0
-https://research.appearinity.com/papers/final-why.pdf
+https://research.appearinity.com/final-why.pdf
 Does a final explanation have to account for our desire to find it?
 
 Is there a final why?
@@ -105,7 +105,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the questions, the courtroom and circle analogies, and the personal reflections on the Creator. Appearinity Research is the institutional author. AI assisted with drafting, editing and critical responses. The founder’s perspectives are paraphrases. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Is there a final why? AR-P02, version 1.0. Working draft. https://research.appearinity.com/final-why
 
@@ -113,7 +113,7 @@ Appearinity Research (2026). Is there a final why? AR-P02, version 1.0. Working 
 AR-P01 · Could there be nothing?
 https://research.appearinity.com/nothingness
 2026-12-30 · v1.1
-https://research.appearinity.com/papers/nothingness.pdf
+https://research.appearinity.com/nothingness.pdf
 If every witness disappeared, would a true statement of absence still need something to make it true?
 
 Could there be nothing?
@@ -197,7 +197,7 @@ Publication record
 Contributions. Muqarrab Ali proposed the observer-independent hypothesis and the two-point diagram. Appearinity Research is the institutional author. AI assisted in reconstructing, challenging and editing the argument. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Could there be nothing? AR-P01, version 1.1. Working draft. https://research.appearinity.com/nothingness
 
@@ -205,7 +205,7 @@ Appearinity Research (2026). Could there be nothing? AR-P01, version 1.1. Workin
 AR-14 · When memories matter
 https://research.appearinity.com/memory
 2026-12-29 · v1.0
-https://research.appearinity.com/papers/memory.pdf
+https://research.appearinity.com/memory.pdf
 When would evidence of learned preference justify an inference about felt emotion?
 
 When memories matter
@@ -326,7 +326,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. AI also assisted programming and analysis. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Browser experiment · Source and logs (ZIP) · Replication instructions. Both runs use synthetic inputs.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). When memories matter AR-14, version 1.0. Working draft. https://research.appearinity.com/memory
 
@@ -334,7 +334,7 @@ Appearinity Research (2026). When memories matter AR-14, version 1.0. Working dr
 AR-13 · Can a machine remember a scent?
 https://research.appearinity.com/scent
 2026-12-28 · v1.1
-https://research.appearinity.com/papers/scent.pdf
+https://research.appearinity.com/scent.pdf
 If a lookup table makes the same choices as a trained model, which new test could distinguish them?
 
 Can a machine remember a scent?
@@ -423,7 +423,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. First-person passages are edited adaptations of the founder’s reflections. AI also assisted programming and analysis. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Browser experiment · Python and data (ZIP) · Replication instructions. All signals are synthetic.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Can a machine remember a scent? AR-13, version 1.1. Working draft. https://research.appearinity.com/scent
 
@@ -431,7 +431,7 @@ Appearinity Research (2026). Can a machine remember a scent? AR-13, version 1.1.
 AR-01 · Can experiences combine into a single point of view?
 https://research.appearinity.com/experience
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/experience.pdf
+https://research.appearinity.com/experience.pdf
 If the same particles are rearranged, what determines how many points of view there are?
 
 Can experiences combine into a single point of view?
@@ -456,7 +456,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Can experiences combine into a single point of view? AR-01, version 1.0. Working draft. https://research.appearinity.com/experience
 
@@ -464,7 +464,7 @@ Appearinity Research (2026). Can experiences combine into a single point of view
 AR-02 · Memory across AI model switches
 https://research.appearinity.com/continuity
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/continuity.pdf
+https://research.appearinity.com/continuity.pdf
 Can a second model reliably distinguish a revised rule from the one it replaced?
 
 Memory across AI model switches
@@ -493,7 +493,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Memory across AI model switches AR-02, version 1.0. Working draft. https://research.appearinity.com/continuity
 
@@ -501,7 +501,7 @@ Appearinity Research (2026). Memory across AI model switches AR-02, version 1.0.
 AR-03 · How cosmic expansion changes light
 https://research.appearinity.com/light
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/light.pdf
+https://research.appearinity.com/light.pdf
 What can a redshifted photon tell us about its source, and which later events remain beyond our view?
 
 How cosmic expansion changes light
@@ -528,7 +528,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Download Python models for the illustrative calculations.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). How cosmic expansion changes light AR-03, version 1.0. Working draft. https://research.appearinity.com/light
 
@@ -536,7 +536,7 @@ Appearinity Research (2026). How cosmic expansion changes light AR-03, version 1
 AR-04 · One journey, two clocks
 https://research.appearinity.com/time
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/time.pdf
+https://research.appearinity.com/time.pdf
 Which events can two observers put in a different order without disagreeing about cause and effect?
 
 One journey, two clocks
@@ -557,7 +557,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Download Python models for the illustrative calculations.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). One journey, two clocks AR-04, version 1.0. Working draft. https://research.appearinity.com/time
 
@@ -565,7 +565,7 @@ Appearinity Research (2026). One journey, two clocks AR-04, version 1.0. Working
 AR-05 · The limits of an outside observer
 https://research.appearinity.com/silence
 2026-12-24 · v1.1
-https://research.appearinity.com/papers/silence.pdf
+https://research.appearinity.com/silence.pdf
 What evidence could distinguish a wall with an unfamiliar form of experience from a wall with none?
 
 The limits of an outside observer
@@ -601,7 +601,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. First-person passages are edited adaptations of the founder’s reflections. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). The limits of an outside observer AR-05, version 1.1. Working draft. https://research.appearinity.com/silence
 
@@ -609,7 +609,7 @@ Appearinity Research (2026). The limits of an outside observer AR-05, version 1.
 AR-06 · Testing the quantum nature of gravity
 https://research.appearinity.com/gravity
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/gravity.pdf
+https://research.appearinity.com/gravity.pdf
 What could a detector record that a classical gravitational field could not explain?
 
 Testing the quantum nature of gravity
@@ -631,7 +631,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Testing the quantum nature of gravity AR-06, version 1.0. Working draft. https://research.appearinity.com/gravity
 
@@ -639,7 +639,7 @@ Appearinity Research (2026). Testing the quantum nature of gravity AR-06, versio
 AR-07 · What ice crystal studies measured
 https://research.appearinity.com/water
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/water.pdf
+https://research.appearinity.com/water.pdf
 Would an effect remain if the replication accounted for every image and treated each water sample as the unit of analysis?
 
 What ice crystal studies measured
@@ -659,7 +659,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). What ice crystal studies measured AR-07, version 1.0. Working draft. https://research.appearinity.com/water
 
@@ -667,7 +667,7 @@ Appearinity Research (2026). What ice crystal studies measured AR-07, version 1.
 AR-08 · The search for an atmosphere on TRAPPIST-1 e
 https://research.appearinity.com/life
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/life.pdf
+https://research.appearinity.com/life.pdf
 Can paired transits separate a planetary atmosphere from changes on the star itself?
 
 The search for an atmosphere on TRAPPIST-1 e
@@ -691,7 +691,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). The search for an atmosphere on TRAPPIST-1 e AR-08, version 1.0. Working draft. https://research.appearinity.com/life
 
@@ -699,7 +699,7 @@ Appearinity Research (2026). The search for an atmosphere on TRAPPIST-1 e AR-08,
 AR-09 · A system that studies itself
 https://research.appearinity.com/loop
 2026-12-24 · v1.1
-https://research.appearinity.com/papers/loop.pdf
+https://research.appearinity.com/loop.pdf
 Could an agent discover a false memory by checking an independent record of its own actions?
 
 A system that studies itself
@@ -735,7 +735,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. First-person passages are edited adaptations of the founder’s reflections. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). A system that studies itself AR-09, version 1.1. Working draft. https://research.appearinity.com/loop
 
@@ -743,7 +743,7 @@ Appearinity Research (2026). A system that studies itself AR-09, version 1.1. Wo
 AR-10 · Consciousness and the limits of observation
 https://research.appearinity.com/consciousness
 2026-12-24 · v1.1
-https://research.appearinity.com/papers/consciousness.pdf
+https://research.appearinity.com/consciousness.pdf
 Could experience persist without change, even if there were no way to report it?
 
 Consciousness and the limits of observation
@@ -804,7 +804,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. First-person passages are edited adaptations of the founder’s reflections. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. The source text and revision record are available above. This publication reports no new measurements.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Consciousness and the limits of observation AR-10, version 1.1. Working draft. https://research.appearinity.com/consciousness
 
@@ -812,7 +812,7 @@ Appearinity Research (2026). Consciousness and the limits of observation AR-10, 
 AR-11 · Which mistakes survive a passing test?
 https://research.appearinity.com/handoff
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/handoff.pdf
+https://research.appearinity.com/handoff.pdf
 Which faults would still escape a test suite designed by an independent team?
 
 Which mistakes survive a passing test?
@@ -844,7 +844,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. AI also assisted programming and analysis. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Results CSV · Python script · Replication instructions. The inputs are synthetic.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). Which mistakes survive a passing test? AR-11, version 1.0. Working draft. https://research.appearinity.com/handoff
 
@@ -852,7 +852,7 @@ Appearinity Research (2026). Which mistakes survive a passing test? AR-11, versi
 AR-12 · When weighting a signal backfires
 https://research.appearinity.com/transit
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/transit.pdf
+https://research.appearinity.com/transit.pdf
 How reliable must a noise estimate be before weighting helps recover a faint signal?
 
 When weighting a signal backfires
@@ -889,7 +889,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. AI also assisted programming and analysis. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Results CSV · Python script · Replication instructions. The inputs are synthetic.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). When weighting a signal backfires AR-12, version 1.0. Working draft. https://research.appearinity.com/transit
 
@@ -897,7 +897,7 @@ Appearinity Research (2026). When weighting a signal backfires AR-12, version 1.
 AR-G01 · A field guide to the universe
 https://research.appearinity.com/guide
 2026-12-24 · v1.0
-https://research.appearinity.com/papers/guide.pdf
+https://research.appearinity.com/guide.pdf
 Where does an observation end and an assumption about the universe begin?
 
 Field guide · Physics and perception
@@ -1294,7 +1294,7 @@ Publication record
 Contributions. Muqarrab Ali contributed the founding questions. Appearinity Research is the institutional author. AI assisted drafting and editing. Contributor profile.
 Interests. Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.
 Data and code. Download Python models for the illustrative calculations.
-Original text and data · CC BY 4.0 · Review or correct this publication
+Original text and data · CC BY 4.0 · Review this publication · Report a correction
 Cite this work
 Appearinity Research (2026). A field guide to the universe AR-G01, version 1.0. Working draft. https://research.appearinity.com/guide
 

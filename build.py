@@ -1,6 +1,6 @@
 from pathlib import Path
 from html import escape
-import markdown
+import markdown, shutil
 from archive import ABSTRACTS, build_archive
 base='https://research.appearinity.com'
 out=Path('public')
@@ -34,7 +34,10 @@ initial='2026-12-24'
 current='2026-12-28'
 revisions={'nothingness','silence','loop','consciousness','scent'}
 updated=revisions | {'scent','index','journey','programs','updates','debates','about','muqarrab-ali','experience'}
+review_date='2027-01-01'
 def modified(slug):
+    if slug in {'review','contribute','updates','archive','index'}:
+        return review_date
     if slug in {'archive','final-why','index','updates','programs','about','debates','muqarrab-ali'}:
         return why_date
     if slug in {'nothingness','journey'}:
@@ -143,9 +146,9 @@ head=f'''<a class="skip" href="#main">Skip to content</a><header><div class="wra
 foot=f'''<footer><div class="wrap">
 <div class="bottom"><div>{brand}<p>An open research publication of<br><a href="https://appearinity.com/">Appearinity Private Limited ↗</a></p></div>
 <div><b>Explore</b><a href="/archive">Full-text archive</a><a href="/#research">Research library</a><a href="/programs">Research programs</a><a href="/guide">Field guide</a><a href="/experiments">Experiments</a></div>
-<div><b>Participate</b><a href="/debates">Open debates</a><a href="/contribute">Contribute</a><a href="/data">Data and code</a><a href="{repo}">GitHub ↗</a></div>
+<div><b>Participate</b><a href="/review">Independent review</a><a href="/debates">Open debates</a><a href="/contribute">Contribute</a><a href="/data">Data and code</a><a href="{repo}">GitHub ↗</a></div>
 <div><b>Journal</b><a href="/about">Research standards</a><a href="/muqarrab-ali">Founder profile</a><a href="/updates">Revision history</a><a href="/feed.xml">RSS feed ↗</a></div></div>
-<div class="row legal"><span>© 2026 Appearinity Private Limited</span><a href="/contribute#reuse-and-attribution">Text and data · CC BY 4.0</a><a href="/LICENSE.txt">Code · MIT</a><a href="mailto:contact@appearinity.com">Contact ↗</a></div></div></footer>'''
+<div class="row legal"><span>© 2026–2027 Appearinity Private Limited</span><a href="/contribute#reuse-and-attribution">Text and data · CC BY 4.0</a><a href="/LICENSE.txt">Code · MIT</a><a href="mailto:contact@appearinity.com">Contact ↗</a></div></div></footer>'''
 catalog={}
 company={"@type":"Organization","@id":"https://appearinity.com/#organization",
          "name":"Appearinity Private Limited","url":"https://appearinity.com/"}
@@ -165,8 +168,8 @@ def page(slug,title,desc,body,ident=None,kind='mind',typ='',extra=None):
         meta.update({'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Muqarrab Ali','jobTitle':'Founder','worksFor':company}})
     if ident:
         date=publication(slug)
-        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent','memory'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/papers/'+slug+'.pdf'}})
-        tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/papers/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
+        meta.update({'@type':'ScholarlyArticle' if slug in ['transit','handoff','continuity','life','scent','memory'] else 'Article','headline':title,'author':org,'identifier':ident,'datePublished':date,'dateModified':modified(slug) if slug in revisions else date,'version':version(slug),'articleSection':typ,'license':'https://creativecommons.org/licenses/by/4.0/','encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+'/'+slug+'.pdf'}})
+        tags.update({'citation_title':title,'citation_author':org['name'],'citation_publication_date':date.replace('-','/'),'citation_technical_report_institution':'Appearinity Private Limited','citation_technical_report_number':ident,'citation_pdf_url':base+'/'+slug+'.pdf','citation_abstract_html_url':url,'citation_language':'en'})
         soup=BeautifulSoup(body,'html.parser')
         meta.update({'@id':url+'#article','mainEntityOfPage':url,
                      'isPartOf':{'@type':'WebSite','name':'Appearinity Research','url':base+'/'},
@@ -217,8 +220,8 @@ def record(slug,ident,title):
     tag=edition if slug=='final-why' else 'v1.4.1' if slug=='nothingness' else 'v1.3.0' if slug=='memory' else 'v1.2.0' if slug=='scent' else 'v1.1.0' if slug in revisions else 'v1.0.0'
     bib='@techreport{Appearinity'+ident.replace('-','')+'2026,\n  author = {{Appearinity Research}},\n  title = {'+title+'},\n  institution = {Appearinity Private Limited},\n  year = {2026},\n  number = {'+ident+'},\n  note = {Version '+v+', working draft},\n  url = {'+base+'/'+slug+'}\n}\n'
     (out/'papers'/(slug+'.bib')).write_text(bib)
-    return f'''<div class="by"><a href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
-<div class="tools"><a class="download" href="/papers/{slug}.pdf" download>Download PDF ↓</a><a href="#cite">Cite</a><a href="{repo}/blob/{tag}/content/{slug}.md">Source ↗</a><a href="/updates">History</a></div>
+    return f'''<div class="by"><a class="citation_author" href="/about">Appearinity Research</a> · {dates} · {ident} · v{v}</div>
+<div class="tools"><a class="download" href="/{slug}.pdf" download>Download PDF ↓</a><a href="#cite">Cite</a><a href="{repo}/blob/{tag}/content/{slug}.md">Source ↗</a><a href="/updates">History</a></div>
 <div class="status">Working draft · AI-assisted · No external peer review</div>'''
 
 def notes(slug,ident,title,body):
@@ -251,8 +254,8 @@ def notes(slug,ident,title,body):
     return f'''{refs}<section class="disclosure"><h2>Publication record</h2><p><strong>Contributions.</strong> {credit} <a href="/muqarrab-ali">Contributor profile</a>.</p>
 <p><strong>Interests.</strong> Appearinity develops commercial AI tools, including Workspace and OIDUTS IDE. The company publishes this journal.</p>
 <p><strong>Data and code.</strong> {data}</p>
-<p>Original text and data · <a href="/contribute#reuse-and-attribution">CC BY 4.0</a> · <a href="/contribute">Review or correct this publication</a></p></section>
-<section id="cite"><h2>Cite this work</h2><p class="citation">Appearinity Research (2026). {escape(title)} {ident}, version {version(slug)}. Working draft. {base}/{slug}</p><div class="tools"><button id="copycite">Copy citation</button><a href="/papers/{slug}.bib" download>BibTeX ↓</a><a href="/papers/{slug}.pdf" download>PDF ↓</a><a href="{repo}/issues/new?template=correction.md&amp;title={ident}%20">Report an issue ↗</a></div><span role="status" id="copymsg"></span></section>'''
+<p>Original text and data · <a href="/contribute#reuse-and-attribution">CC BY 4.0</a> · <a href="/review">Review this publication</a> · <a href="/contribute">Report a correction</a></p></section>
+<section id="cite"><h2>Cite this work</h2><p class="citation">Appearinity Research (2026). {escape(title)} {ident}, version {version(slug)}. Working draft. {base}/{slug}</p><div class="tools"><button id="copycite">Copy citation</button><a href="/papers/{slug}.bib" download>BibTeX ↓</a><a href="/{slug}.pdf" download>PDF ↓</a><a href="{repo}/issues/new?template=correction.md&amp;title={ident}%20">Report an issue ↗</a></div><span role="status" id="copymsg"></span></section>'''
 
 def results(slug):
     rows=list(csv.DictReader((out/'data'/(slug+'.csv')).open()))
@@ -330,7 +333,7 @@ home+='''</div><p hidden id="empty">No matches in this selection. <button>Clear 
 <section class="wrap participate"><div class="label">Participate</div><h2>Research in the open</h2><div class="grid">
 <a href="/data"><h3>Reproduce a result ↗</h3><p>Run the Python studies and compare your output with our published data.</p></a>
 <a href="/debates"><h3>Challenge an idea ↗</h3><p>Examine a premise, follow the objections and propose a way to settle the question.</p></a>
-<a href="/contribute"><h3>Contribute a study ↗</h3><p>Suggest a protocol, submit a correction or review the source on GitHub.</p></a></div></section>'''
+<a href="/review"><h3>Review a study ↗</h3><p>Check a result or challenge a claim in our memory simulations. We welcome independent reports.</p></a></div></section>'''
 page('index','Philosophy, the universe and intelligence','Explore philosophy, physics and intelligence. Begin with a question about the limits of explanation, human curiosity and the Creator.',home,None,'spiral')
 rows=''.join(f'<li><a href="{path}"><span class="idx">{i:02}</span><span><b>{label}</b><small>{question}</small></span>{arrow}</a></li>' for i,(path,label,question) in enumerate(steps,1))
 journey=f'''<article class="article journey"><div class="label">Guided reading · 7 steps</div>
@@ -366,6 +369,7 @@ page('memory-lab','When memories matter · Interactive lab','Rerun three phases 
 page('experiments','Interactive experiments','Run a memory simulation, compare clocks and photon energies or explore the order of events.',Path('content/lab.html').read_text(),'','time')
 page('404','Page not found','Return to the library.','<article class="article"><h1>Page not found</h1><a class="btn" href="/">Return home</a></article>')
 for slug,title,desc,shape in [
+ ('review','Independent review','Review the AR-13 and AR-14 simulations, check the evidence or challenge an argument. Find the methods, logs and report form.','checks'),
  ('about','About the journal','Our standards for publication, review and corrections.','mind'),
  ('data','Data and code','Download scripts and reproducible tables for each computational study.','agent'),
  ('contribute','Contribute to the research','Submit a correction, propose a test or replicate a published result.','loop'),
@@ -388,8 +392,14 @@ build_archive(out,catalog,base,page)
 header=out/'_headers'
 common=header.read_text().split('# Article canonical URLs')[0].rstrip()
 header.write_text(common+'\n# Article canonical URLs\n'+''.join(
-    f'/papers/{slug}.pdf\n  Link: <{r["url"]}>; rel="canonical"\n' for slug,r in catalog.items() if r['ident']))
-(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{max(why_date,modified(slug)) if p["ident"] else modified(slug)}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
+    f'/{prefix}{slug}.pdf\n  Link: <{r["url"]}>; rel="canonical"\n'
+    for slug,r in catalog.items() if r['ident'] for prefix in ('','papers/')))
+# Scholar expects a PDF beside its HTML page. Keep the previous public paths working.
+for slug,r in catalog.items():
+    source=out/'papers'/(slug+'.pdf')
+    if r['ident'] and source.is_file():
+        shutil.copyfile(source,out/source.name)
+(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{p["url"]}</loc><lastmod>{max(review_date,modified(slug)) if p["ident"] else modified(slug)}</lastmod></url>' for slug,p in catalog.items())+'</urlset>')
 feed=''.join(f'<item><title>{escape(r["title"])}</title><link>{r["url"]}</link><description>{escape(r["desc"])}</description><guid>{r["url"]}</guid><pubDate>{rss_date(r["published"])}</pubDate></item>' for r in sorted(catalog.values(),key=lambda p:p.get('published',''),reverse=True) if r['ident'])
 (out/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Appearinity Research</title><link>{base}/</link><description>Working papers, simulations and open questions</description><atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>{feed}</channel></rss>')
 (out/'catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')

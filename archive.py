@@ -35,7 +35,7 @@ def build_archive(out, catalog, base, page):
             continue
         article=BeautifulSoup((out/(slug+'.html')).read_text(),'html.parser').article
         records.append(dict(item,question=QUESTIONS[slug],text=plain_text(article),
-                            pdf=base+'/papers/'+slug+'.pdf',bib=base+'/papers/'+slug+'.bib'))
+                            pdf=base+'/'+slug+'.pdf',bib=base+'/papers/'+slug+'.bib'))
     assert set(QUESTIONS)=={row['url'].split('/')[-1] for row in records}
     records.sort(key=lambda row:row['published'],reverse=True)
     debates=BeautifulSoup((out/'debates.html').read_text(),'html.parser').article
@@ -63,7 +63,7 @@ def build_archive(out, catalog, base, page):
         if 'pdf' in rec:
             lines.extend([rec['published']+' · v'+rec['version'],rec['pdf'],rec['question']])
             slug=url.split('/')[-1]
-            links=f'<a href="/papers/{slug}.pdf">PDF</a><a href="/papers/{slug}.bib" download>BibTeX</a>'
+            links=f'<a href="/{slug}.pdf">PDF</a><a href="/papers/{slug}.bib" download>BibTeX</a>'
             label=rec['typ']+' · '+rec['published']
             detail=f'<p>{escape(rec["desc"])}</p><p><b>Question</b> {escape(rec["question"])}</p>'
         else:
